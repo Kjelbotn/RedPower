@@ -57,14 +57,17 @@ public final class CoreGameTests {
     public static void microblockCoverUsesOneEighthThickness(GameTestHelper helper) {
         BlockPos relativePos = new BlockPos(1, 1, 1);
         var state = ModContent.MICROBLOCK_COVER.get().defaultBlockState()
-                .setValue(MicroblockCoverBlock.FACING, Direction.UP);
+                .setValue(MicroblockCoverBlock.UP, true)
+                .setValue(MicroblockCoverBlock.DOWN, true);
         helper.setBlock(relativePos, state);
 
         VoxelShape shape = state.getShape(helper.getLevel(), helper.absolutePos(relativePos));
         helper.assertTrue(
-                Math.abs(shape.bounds().minY - 0.875D) < 0.0001D
+                Math.abs(shape.bounds().minY - 0.0D) < 0.0001D
                         && Math.abs(shape.bounds().maxY - 1.0D) < 0.0001D,
-                "An upward-facing cover must occupy the top one-eighth of its cell");
+                "Opposing covers must occupy both outer one-eighth faces");
+        helper.assertTrue(shape.toAabbs().size() == 2,
+                "Two covers must coexist as separate collision components in one cell");
         helper.succeed();
     }
 
