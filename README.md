@@ -10,22 +10,24 @@ This is a community project and is not affiliated with or endorsed by the origin
 - Java 21
 - Dedicated-server compatible
 
-## Implemented foundation
-- NeoForge entry point and deferred registration foundation.
+## Implemented so far
+- NeoForge entry point, deferred registries and a pinned Gradle/Java 21 CI build.
 - RedPower creative tab.
 - Initial Core material, ore, storage-block and decorative-block registrations.
-- English and Norwegian localization.
-- Basic vanilla smelting and storage-block crafting data.
-- Basic block models, blockstates, loot tables and mining tags.
+- English and Norwegian localization and base data resources.
+- Alloy Furnace block, oriented placement, block entity, persistent 11-slot inventory, sided inventory access, menu and initial client GUI.
+- Fuel-powered server-side processing with nine unordered ingredient slots and output capacity checks.
+- Datapack-driven shapeless recipes for Brass, Red Alloy and Blue Alloy. Alloy recipes are deliberately isolated under the `redpower:alloy/` recipe ID path so unrelated vanilla crafting recipes cannot run in the machine.
+- Alloy Furnace crafting recipe: eight bricks in a ring.
 
-**Status: early development. Not a complete or release-ready recreation.** Alloy Furnace, microblocks, wires, logic gates, pneumatic tubes, machine behavior, energy networks, world generation, plants and computers are still outstanding.
+**Status: early development. Not a complete or release-ready recreation.** The Alloy Furnace code is awaiting in-game runtime testing for client/server interaction, reload/persistence and recipe behavior. Its current block textures and GUI panel are temporary vanilla/primitive placeholders, not final original artwork.
 
 ## Fidelity approach
 - Reproduce documented original behavior where it can be independently specified.
 - Prefer original interaction and recipe semantics over redesign.
 - Maintain regression tests for signal propagation, item routing, machine processing and world persistence.
 - Document every adaptation made for modern Minecraft.
-- Custom, original assets will replace the temporary vanilla-texture placeholders before release.
+- Create original textures, models, sounds and GUI artwork before release.
 
 ## Planned modules
 - Core: materials, Alloy Furnace, Handsaws, microblocks and multipart foundations.
