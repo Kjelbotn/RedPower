@@ -101,7 +101,13 @@ public final class MicroblockCoverBlock extends Block {
 
     @Override
     public BlockState mirror(BlockState state, Mirror mirror) {
-        return rotate(state, mirror.getRotation(Direction.NORTH));
+        BlockState mirrored = defaultBlockState();
+        for (Direction direction : Direction.values()) {
+            if (state.getValue(FACE_PROPERTIES.get(direction))) {
+                mirrored = mirrored.setValue(FACE_PROPERTIES.get(mirror.mirror(direction)), true);
+            }
+        }
+        return mirrored;
     }
 
     @Override
