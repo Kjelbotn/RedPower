@@ -2,6 +2,8 @@ package com.kjelbotn.redpower.content;
 
 import com.kjelbotn.redpower.RedPowerMod;
 import com.kjelbotn.redpower.content.block.AlloyFurnaceBlock;
+import com.kjelbotn.redpower.content.block.MicroblockCoverBlock;
+import com.kjelbotn.redpower.content.item.HandsawItem;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.BlockItem;
@@ -48,6 +50,7 @@ public final class ModContent {
     public static final DeferredItem<Item> BLUE_ALLOY_INGOT = item("blue_alloy_ingot");
     public static final DeferredItem<Item> BRASS_INGOT = item("brass_ingot");
     public static final DeferredItem<Item> TINPLATE = item("tinplate");
+    public static final DeferredItem<Item> HANDSAW = ITEMS.register("handsaw", () -> new HandsawItem(new Item.Properties().durability(128)));
 
     // Ores. Deepslate variants are a 1.21.1 world-generation adaptation.
     public static final DeferredBlock<Block> COPPER_ORE = ore("copper_ore", MapColor.STONE, 3.0F);
@@ -78,6 +81,10 @@ public final class ModContent {
             "alloy_furnace", AlloyFurnaceBlock::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.5F, 6.0F).requiresCorrectToolForDrops());
     public static final DeferredItem<BlockItem> ALLOY_FURNACE_ITEM = ITEMS.registerSimpleBlockItem("alloy_furnace", ALLOY_FURNACE);
+    public static final DeferredBlock<Block> MICROBLOCK_COVER = BLOCKS.registerBlock(
+            "microblock_cover", MicroblockCoverBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(0.5F, 0.5F).noOcclusion());
+    public static final DeferredItem<BlockItem> MICROBLOCK_COVER_ITEM = ITEMS.registerSimpleBlockItem("microblock_cover", MICROBLOCK_COVER);
 
     // Decorative stone families.
     public static final DeferredBlock<Block> MARBLE = solid("marble", MapColor.QUARTZ, 1.5F);
@@ -125,6 +132,8 @@ public final class ModContent {
                         output.accept(DEEPSLATE_SAPPHIRE_ORE.get());
                         output.accept(SAPPHIRE_BLOCK.get());
                         output.accept(ALLOY_FURNACE_ITEM.get());
+                        output.accept(HANDSAW.get());
+                        output.accept(MICROBLOCK_COVER_ITEM.get());
 
                         output.accept(NIKOLITE.get());
                         output.accept(NIKOLITE_ORE.get());
