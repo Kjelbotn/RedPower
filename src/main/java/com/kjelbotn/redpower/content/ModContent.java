@@ -1,6 +1,7 @@
 package com.kjelbotn.redpower.content;
 
 import com.kjelbotn.redpower.RedPowerMod;
+import com.kjelbotn.redpower.content.block.AlloyFurnaceBlock;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.BlockItem;

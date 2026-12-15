@@ -228,7 +228,7 @@ public final class AlloyFurnaceBlockEntity extends BaseContainerBlockEntity impl
         }
         CraftingInput input = CraftingInput.of(3, 3, grid);
         return level.getServer().getRecipeManager()
-                .getAllMatches(RecipeType.CRAFTING, input, level)
+                .getRecipesFor(RecipeType.CRAFTING, input, level)
                 .stream()
                 .filter(holder -> holder.id().getNamespace().equals("redpower"))
                 .filter(holder -> holder.id().getPath().startsWith("alloy/"))
