@@ -12,6 +12,8 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.block.Rotation;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -68,6 +70,33 @@ public final class CoreGameTests {
                 "Opposing covers must occupy both outer one-eighth faces");
         helper.assertTrue(shape.toAabbs().size() == 2,
                 "Two covers must coexist as separate collision components in one cell");
+        helper.assertTrue(ModContent.MICROBLOCK_COVER.get().getOccupiedFaceCount(state) == 2,
+                "A combined cell must retain the count of its individual cover pieces");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", templateNamespace = "minecraft")
+    public static void microblockCoverRotationAndMirrorPreserveFaces(GameTestHelper helper) {
+        var block = ModContent.MICROBLOCK_COVER.get();
+        var state = block.defaultBlockState()
+                .setValue(MicroblockCoverBlock.UP, true)
+                .setValue(MicroblockCoverBlock.NORTH, true);
+
+        var rotated = block.rotate(state, Rotation.CLOCKWISE_90);
+        helper.assertTrue(rotated.getValue(MicroblockCoverBlock.UP),
+                "Rotating a cover cell must preserve its vertical face");
+        helper.assertTrue(rotated.getValue(MicroblockCoverBlock.EAST),
+                "A north cover must rotate to the east");
+        helper.assertTrue(!rotated.getValue(MicroblockCoverBlock.NORTH),
+                "Rotation must clear the original north face when it moves");
+
+        var mirrored = block.mirror(state, Mirror.FRONT_BACK);
+        helper.assertTrue(mirrored.getValue(MicroblockCoverBlock.UP),
+                "Mirroring a cover cell must preserve its vertical face");
+        helper.assertTrue(mirrored.getValue(MicroblockCoverBlock.SOUTH),
+                "Front-back mirroring must move a north cover to the south");
+        helper.assertTrue(!mirrored.getValue(MicroblockCoverBlock.NORTH),
+                "Mirroring must clear the original north face when it moves");
         helper.succeed();
     }
 

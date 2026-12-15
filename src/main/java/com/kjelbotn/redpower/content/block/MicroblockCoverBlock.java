@@ -3,7 +3,9 @@ package com.kjelbotn.redpower.content.block;
 import com.kjelbotn.redpower.content.ModContent;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Mirror;
@@ -18,6 +20,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.EnumMap;
 import java.util.Map;
+import java.util.List;
 
 /**
  * A face-cover microblock cell. Each of the six faces is independently
@@ -75,6 +78,24 @@ public final class MicroblockCoverBlock extends Block {
             return existing.setValue(face, true);
         }
         return defaultBlockState().setValue(face, true);
+    }
+
+    /** Returns how many individual cover pieces occupy this cell. */
+    public int getOccupiedFaceCount(BlockState state) {
+        int count = 0;
+        for (Direction direction : Direction.values()) {
+            if (state.getValue(FACE_PROPERTIES.get(direction))) {
+                count++;
+            }
+        }
+        return count;
+    }
+
+    /** Each stored face is a separate item, so breaking a combined cell must not destroy pieces. */
+    @Override
+    public List<ItemStack> getDrops(BlockState state, LootParams.Builder builder) {
+        int count = getOccupiedFaceCount(state);
+        return count == 0 ? List.of() : List.of(new ItemStack(ModContent.MICROBLOCK_COVER_ITEM.get(), count));
     }
 
     @Override
