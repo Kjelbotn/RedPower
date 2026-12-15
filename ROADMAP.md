@@ -1,0 +1,60 @@
+# Roadmap
+
+## Phase 0 — Foundation
+- [ ] NeoForge 1.21.1 / Java 21 Gradle build
+- [ ] Mod entrypoint and metadata
+- [ ] Common/client separation
+- [ ] Deferred registries and conventions
+- [ ] Versioned networking
+- [ ] GameTest and CI
+- [ ] Dedicated-server smoke test
+- [ ] License/provenance audit
+
+## Phase 1 — Core
+- [ ] Materials and item registry
+- [ ] Alloy Furnace recipes, fuel/heat, inventory, GUI and persistence
+- [ ] Handsaws
+- [ ] Microblocks: placement, selection, collision, lighting and drops
+- [ ] Multiplayer and save/load tests
+
+## Phase 2 — Digital
+- [ ] Red Alloy Wire
+- [ ] Insulated wire variants
+- [ ] Bundled and jacketed cable
+- [ ] Signal propagation/update semantics
+- [ ] Logic gates and compact circuits
+- [ ] Timers, sequencers and lamps
+- [ ] Rotation, placement, edge-case and chunk-boundary tests
+
+## Phase 3 — Mechanical transport
+- [ ] Pneumatic tube network
+- [ ] Connection and routing rules
+- [ ] Item insertion/extraction/filtering/sorting
+- [ ] Transposers, Filters and Sorting Machine behavior
+- [ ] Fluid transport where specified
+- [ ] Chunk unload/reload and restart recovery
+
+## Phase 4 — Mechanical machines and power
+- [ ] Deployers and Block Breakers
+- [ ] Frames and Frame Motors
+- [ ] Blutricity network and power units
+- [ ] Solar/wind generation and batteries
+- [ ] Engines and optional compatibility bridges
+- [ ] Computer components and programs
+
+## Phase 5 — World and polish
+- [ ] Ores, geology and volcano generation
+- [ ] Plants and crops
+- [ ] Tools, recipes, loot and advancements
+- [ ] Original models, blockstates, sounds and textures
+- [ ] Tags, data generation and translations
+
+## Phase 6 — Release
+- [ ] Client, dedicated-server and multiplayer test matrix
+- [ ] Save migration/corruption tests
+- [ ] Network performance profiling
+- [ ] Modrinth packaging and documentation
+- [ ] Release candidate and changelog
+
+## Fidelity policy
+For each feature, specify observed legacy behavior and add regression tests. Preserve quirks only when they are demonstrably part of expected gameplay and do not risk data loss, security or severe instability.
