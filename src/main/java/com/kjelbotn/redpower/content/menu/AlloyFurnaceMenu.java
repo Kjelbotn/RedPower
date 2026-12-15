@@ -4,10 +4,10 @@ import com.kjelbotn.redpower.content.ModContent;
 import com.kjelbotn.redpower.content.ModMenus;
 import com.kjelbotn.redpower.content.block.entity.AlloyFurnaceBlockEntity;
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.Container;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.inventory.SimpleContainer;
 import net.minecraft.world.inventory.SimpleContainerData;
@@ -39,7 +39,6 @@ public final class AlloyFurnaceMenu extends AbstractContainerMenu {
         container.startOpen(inventory.player);
         addDataSlots(data);
 
-        // Fuel — left side.
         addSlot(new Slot(container, AlloyFurnaceBlockEntity.FUEL_SLOT, 8, 35) {
             @Override
             public boolean mayPlace(ItemStack stack) {
@@ -47,7 +46,6 @@ public final class AlloyFurnaceMenu extends AbstractContainerMenu {
             }
         });
 
-        // Nine unordered alloy ingredients — the centre 3x3 grid.
         for (int row = 0; row < 3; row++) {
             for (int column = 0; column < 3; column++) {
                 int inventorySlot = AlloyFurnaceBlockEntity.INPUT_START + row * 3 + column;
@@ -55,7 +53,6 @@ public final class AlloyFurnaceMenu extends AbstractContainerMenu {
             }
         }
 
-        // Output — right side.
         addSlot(new Slot(container, AlloyFurnaceBlockEntity.OUTPUT_SLOT, 134, 35) {
             @Override
             public boolean mayPlace(ItemStack stack) {
@@ -63,14 +60,12 @@ public final class AlloyFurnaceMenu extends AbstractContainerMenu {
             }
         });
 
-        // Player inventory.
         for (int row = 0; row < 3; row++) {
             for (int column = 0; column < 9; column++) {
                 addSlot(new Slot(inventory, column + row * 9 + 9, 8 + column * 18, 84 + row * 18));
             }
         }
 
-        // Hotbar.
         for (int column = 0; column < 9; column++) {
             addSlot(new Slot(inventory, column, 8 + column * 18, 142));
         }
@@ -97,7 +92,7 @@ public final class AlloyFurnaceMenu extends AbstractContainerMenu {
         ItemStack source = slot.getItem();
         ItemStack original = source.copy();
 
-        if (index == 10) {
+        if (index == AlloyFurnaceBlockEntity.OUTPUT_SLOT) {
             if (!moveItemStackTo(source, 11, slots.size(), true)) {
                 return ItemStack.EMPTY;
             }
@@ -123,6 +118,12 @@ public final class AlloyFurnaceMenu extends AbstractContainerMenu {
         }
         slot.onTake(player, source);
         return original;
+    }
+
+    @Override
+    public void removed(Player player) {
+        super.removed(player);
+        container.stopOpen(player);
     }
 
     @Override
