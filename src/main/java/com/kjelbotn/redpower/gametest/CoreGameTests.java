@@ -70,19 +70,19 @@ public final class CoreGameTests {
                 "Opposing covers must occupy both outer one-eighth faces");
         helper.assertTrue(shape.toAabbs().size() == 2,
                 "Two covers must coexist as separate collision components in one cell");
-        helper.assertTrue(ModContent.MICROBLOCK_COVER.get().getOccupiedFaceCount(state) == 2,
+        helper.assertTrue(((MicroblockCoverBlock) ModContent.MICROBLOCK_COVER.get()).getOccupiedFaceCount(state) == 2,
                 "A combined cell must retain the count of its individual cover pieces");
         helper.succeed();
     }
 
     @GameTest(template = "empty", templateNamespace = "minecraft")
     public static void microblockCoverRotationAndMirrorPreserveFaces(GameTestHelper helper) {
-        var block = ModContent.MICROBLOCK_COVER.get();
+        var block = (MicroblockCoverBlock) ModContent.MICROBLOCK_COVER.get();
         var state = block.defaultBlockState()
                 .setValue(MicroblockCoverBlock.UP, true)
                 .setValue(MicroblockCoverBlock.NORTH, true);
 
-        var rotated = block.rotate(state, Rotation.CLOCKWISE_90);
+        var rotated = block.rotateFaces(state, Rotation.CLOCKWISE_90);
         helper.assertTrue(rotated.getValue(MicroblockCoverBlock.UP),
                 "Rotating a cover cell must preserve its vertical face");
         helper.assertTrue(rotated.getValue(MicroblockCoverBlock.EAST),
@@ -90,7 +90,7 @@ public final class CoreGameTests {
         helper.assertTrue(!rotated.getValue(MicroblockCoverBlock.NORTH),
                 "Rotation must clear the original north face when it moves");
 
-        var mirrored = block.mirror(state, Mirror.FRONT_BACK);
+        var mirrored = block.mirrorFaces(state, Mirror.FRONT_BACK);
         helper.assertTrue(mirrored.getValue(MicroblockCoverBlock.UP),
                 "Mirroring a cover cell must preserve its vertical face");
         helper.assertTrue(mirrored.getValue(MicroblockCoverBlock.SOUTH),

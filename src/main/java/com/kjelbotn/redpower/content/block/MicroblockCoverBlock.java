@@ -109,6 +109,14 @@ public final class MicroblockCoverBlock extends Block {
         return shape;
     }
 
+    public BlockState rotateFaces(BlockState state, Rotation rotation) {
+        return rotate(state, rotation);
+    }
+
+    public BlockState mirrorFaces(BlockState state, Mirror mirror) {
+        return mirror(state, mirror);
+    }
+
     @Override
     public BlockState rotate(BlockState state, Rotation rotation) {
         BlockState rotated = defaultBlockState();
