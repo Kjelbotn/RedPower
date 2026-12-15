@@ -1,22 +1,52 @@
 {
-  "variants": {
-    "facing=down": {
-      "model": "redpower:block/microblock_cover_down"
+  "multipart": [
+    {
+      "when": {
+        "down": "true"
+      },
+      "apply": {
+        "model": "redpower:block/microblock_cover_down"
+      }
     },
-    "facing=up": {
-      "model": "redpower:block/microblock_cover_up"
+    {
+      "when": {
+        "up": "true"
+      },
+      "apply": {
+        "model": "redpower:block/microblock_cover_up"
+      }
     },
-    "facing=north": {
-      "model": "redpower:block/microblock_cover_north"
+    {
+      "when": {
+        "north": "true"
+      },
+      "apply": {
+        "model": "redpower:block/microblock_cover_north"
+      }
     },
-    "facing=south": {
-      "model": "redpower:block/microblock_cover_south"
+    {
+      "when": {
+        "south": "true"
+      },
+      "apply": {
+        "model": "redpower:block/microblock_cover_south"
+      }
     },
-    "facing=west": {
-      "model": "redpower:block/microblock_cover_west"
+    {
+      "when": {
+        "west": "true"
+      },
+      "apply": {
+        "model": "redpower:block/microblock_cover_west"
+      }
     },
-    "facing=east": {
-      "model": "redpower:block/microblock_cover_east"
+    {
+      "when": {
+        "east": "true"
+      },
+      "apply": {
+        "model": "redpower:block/microblock_cover_east"
+      }
     }
-  }
+  ]
 }
