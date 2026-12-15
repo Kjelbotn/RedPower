@@ -35,6 +35,9 @@ jobs:
       - name: Build mod
         run: gradle clean build --no-daemon --stacktrace
 
+      - name: Run server GameTests
+        run: gradle runGameTestServer --no-daemon --stacktrace
+
       - name: Upload build artifacts
         if: success()
         uses: actions/upload-artifact@v4

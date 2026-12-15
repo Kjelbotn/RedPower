@@ -25,7 +25,10 @@ runs {
         systemProperty 'neoforge.enabledGameTestNamespaces', mod_id
         programArgument '--nogui'
     }
-    gameTestServer { systemProperty 'neoforge.enabledGameTestNamespaces', mod_id }
+    gameTestServer {
+        systemProperty 'neoforge.enabledGameTestNamespaces', mod_id
+        setForceExit false
+    }
     data {
         arguments.addAll '--mod', mod_id, '--all', '--output', file('src/generated/resources/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath()
     }
