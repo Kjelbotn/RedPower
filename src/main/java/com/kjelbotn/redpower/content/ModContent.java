@@ -3,7 +3,6 @@ package com.kjelbotn.redpower.content;
 import com.kjelbotn.redpower.RedPowerMod;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
@@ -17,9 +16,9 @@ import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 /**
- * Central registration for the first RedPower Core content.
+ * Central registration for RedPower Core content.
  *
- * Keep registration declarative: game objects are created only by DeferredRegister
+ * Keep registration declarative: game objects are created by DeferredRegister
  * while registries are open, never from gameplay code.
  */
 public final class ModContent {
@@ -28,36 +27,60 @@ public final class ModContent {
     public static final DeferredRegister<CreativeModeTab> TABS =
             DeferredRegister.create(Registries.CREATIVE_MODE_TAB, RedPowerMod.MOD_ID);
 
-    // Raw materials and processed resources.
+    // Base metals and mineral resources.
+    public static final DeferredItem<Item> RAW_COPPER = item("raw_copper");
+    public static final DeferredItem<Item> COPPER_INGOT = item("copper_ingot");
     public static final DeferredItem<Item> RAW_TIN = item("raw_tin");
     public static final DeferredItem<Item> TIN_INGOT = item("tin_ingot");
     public static final DeferredItem<Item> RAW_SILVER = item("raw_silver");
     public static final DeferredItem<Item> SILVER_INGOT = item("silver_ingot");
-    public static final DeferredItem<Item> RAW_LEAD = item("raw_lead");
-    public static final DeferredItem<Item> LEAD_INGOT = item("lead_ingot");
-    public static final DeferredItem<Item> NIKOLITE_DUST = item("nikolite_dust");
+    public static final DeferredItem<Item> RAW_TUNGSTEN = item("raw_tungsten");
+    public static final DeferredItem<Item> TUNGSTEN_INGOT = item("tungsten_ingot");
+    public static final DeferredItem<Item> NIKOLITE = item("nikolite");
+
+    // Gems and alloy products.
+    public static final DeferredItem<Item> RUBY = item("ruby");
+    public static final DeferredItem<Item> GREEN_SAPPHIRE = item("green_sapphire");
+    public static final DeferredItem<Item> SAPPHIRE = item("sapphire");
     public static final DeferredItem<Item> RED_ALLOY_INGOT = item("red_alloy_ingot");
     public static final DeferredItem<Item> BLUE_ALLOY_INGOT = item("blue_alloy_ingot");
-    public static final DeferredItem<Item> RUBY = item("ruby");
-    public static final DeferredItem<Item> SAPPHIRE = item("sapphire");
-    public static final DeferredItem<Item> PERIDOT = item("peridot");
+    public static final DeferredItem<Item> BRASS_INGOT = item("brass_ingot");
+    public static final DeferredItem<Item> TINPLATE = item("tinplate");
 
-    // Ore blocks. World generation is added in the world-content milestone.
+    // Ores. Deepslate variants are a 1.21.1 world-generation adaptation.
+    public static final DeferredBlock<Block> COPPER_ORE = ore("copper_ore", MapColor.STONE, 3.0F);
+    public static final DeferredBlock<Block> DEEPSLATE_COPPER_ORE = ore("deepslate_copper_ore", MapColor.DEEPSLATE, 4.5F);
     public static final DeferredBlock<Block> TIN_ORE = ore("tin_ore", MapColor.STONE, 3.0F);
     public static final DeferredBlock<Block> DEEPSLATE_TIN_ORE = ore("deepslate_tin_ore", MapColor.DEEPSLATE, 4.5F);
     public static final DeferredBlock<Block> SILVER_ORE = ore("silver_ore", MapColor.STONE, 3.0F);
     public static final DeferredBlock<Block> DEEPSLATE_SILVER_ORE = ore("deepslate_silver_ore", MapColor.DEEPSLATE, 4.5F);
-    public static final DeferredBlock<Block> LEAD_ORE = ore("lead_ore", MapColor.STONE, 3.0F);
-    public static final DeferredBlock<Block> DEEPSLATE_LEAD_ORE = ore("deepslate_lead_ore", MapColor.DEEPSLATE, 4.5F);
+    public static final DeferredBlock<Block> RUBY_ORE = ore("ruby_ore", MapColor.STONE, 3.0F);
+    public static final DeferredBlock<Block> DEEPSLATE_RUBY_ORE = ore("deepslate_ruby_ore", MapColor.DEEPSLATE, 4.5F);
+    public static final DeferredBlock<Block> GREEN_SAPPHIRE_ORE = ore("green_sapphire_ore", MapColor.STONE, 3.0F);
+    public static final DeferredBlock<Block> DEEPSLATE_GREEN_SAPPHIRE_ORE = ore("deepslate_green_sapphire_ore", MapColor.DEEPSLATE, 4.5F);
+    public static final DeferredBlock<Block> SAPPHIRE_ORE = ore("sapphire_ore", MapColor.STONE, 3.0F);
+    public static final DeferredBlock<Block> DEEPSLATE_SAPPHIRE_ORE = ore("deepslate_sapphire_ore", MapColor.DEEPSLATE, 4.5F);
     public static final DeferredBlock<Block> NIKOLITE_ORE = ore("nikolite_ore", MapColor.STONE, 3.0F);
     public static final DeferredBlock<Block> DEEPSLATE_NIKOLITE_ORE = ore("deepslate_nikolite_ore", MapColor.DEEPSLATE, 4.5F);
+    public static final DeferredBlock<Block> TUNGSTEN_ORE = ore("tungsten_ore", MapColor.STONE, 3.0F);
+    public static final DeferredBlock<Block> DEEPSLATE_TUNGSTEN_ORE = ore("deepslate_tungsten_ore", MapColor.DEEPSLATE, 4.5F);
 
-    // Resource storage blocks.
+    // Resource storage blocks documented for the original Core module.
+    public static final DeferredBlock<Block> COPPER_BLOCK = storage("copper_block", MapColor.METAL);
     public static final DeferredBlock<Block> TIN_BLOCK = storage("tin_block", MapColor.METAL);
     public static final DeferredBlock<Block> SILVER_BLOCK = storage("silver_block", MapColor.METAL);
-    public static final DeferredBlock<Block> LEAD_BLOCK = storage("lead_block", MapColor.METAL);
-    public static final DeferredBlock<Block> RED_ALLOY_BLOCK = storage("red_alloy_block", MapColor.COLOR_RED);
-    public static final DeferredBlock<Block> BLUE_ALLOY_BLOCK = storage("blue_alloy_block", MapColor.COLOR_BLUE);
+    public static final DeferredBlock<Block> RUBY_BLOCK = storage("ruby_block", MapColor.COLOR_RED);
+    public static final DeferredBlock<Block> GREEN_SAPPHIRE_BLOCK = storage("green_sapphire_block", MapColor.COLOR_GREEN);
+    public static final DeferredBlock<Block> SAPPHIRE_BLOCK = storage("sapphire_block", MapColor.COLOR_BLUE);
+
+    // Decorative stone families.
+    public static final DeferredBlock<Block> MARBLE = solid("marble", MapColor.QUARTZ, 1.5F);
+    public static final DeferredBlock<Block> MARBLE_BRICK = solid("marble_brick", MapColor.QUARTZ, 1.5F);
+    public static final DeferredBlock<Block> BASALT = solid("basalt", MapColor.STONE, 1.5F);
+    public static final DeferredBlock<Block> BASALT_COBBLESTONE = solid("basalt_cobblestone", MapColor.STONE, 2.0F);
+    public static final DeferredBlock<Block> BASALT_BRICK = solid("basalt_brick", MapColor.STONE, 1.5F);
+    public static final DeferredBlock<Block> CHISELED_BASALT_BRICK = solid("chiseled_basalt_brick", MapColor.STONE, 1.5F);
+    public static final DeferredBlock<Block> BASALT_PAVER = solid("basalt_paver", MapColor.STONE, 1.5F);
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> REDPOWER_TAB =
             TABS.register("main", () -> CreativeModeTab.builder()
@@ -65,6 +88,12 @@ public final class ModContent {
                     .withTabsBefore(CreativeModeTabs.REDSTONE_BLOCKS)
                     .icon(() -> BLUE_ALLOY_INGOT.get().getDefaultInstance())
                     .displayItems((parameters, output) -> {
+                        output.accept(RAW_COPPER.get());
+                        output.accept(COPPER_INGOT.get());
+                        output.accept(COPPER_ORE.get());
+                        output.accept(DEEPSLATE_COPPER_ORE.get());
+                        output.accept(COPPER_BLOCK.get());
+
                         output.accept(RAW_TIN.get());
                         output.accept(TIN_INGOT.get());
                         output.accept(TIN_ORE.get());
@@ -77,23 +106,39 @@ public final class ModContent {
                         output.accept(DEEPSLATE_SILVER_ORE.get());
                         output.accept(SILVER_BLOCK.get());
 
-                        output.accept(RAW_LEAD.get());
-                        output.accept(LEAD_INGOT.get());
-                        output.accept(LEAD_ORE.get());
-                        output.accept(DEEPSLATE_LEAD_ORE.get());
-                        output.accept(LEAD_BLOCK.get());
+                        output.accept(RUBY.get());
+                        output.accept(RUBY_ORE.get());
+                        output.accept(DEEPSLATE_RUBY_ORE.get());
+                        output.accept(RUBY_BLOCK.get());
+                        output.accept(GREEN_SAPPHIRE.get());
+                        output.accept(GREEN_SAPPHIRE_ORE.get());
+                        output.accept(DEEPSLATE_GREEN_SAPPHIRE_ORE.get());
+                        output.accept(GREEN_SAPPHIRE_BLOCK.get());
+                        output.accept(SAPPHIRE.get());
+                        output.accept(SAPPHIRE_ORE.get());
+                        output.accept(DEEPSLATE_SAPPHIRE_ORE.get());
+                        output.accept(SAPPHIRE_BLOCK.get());
 
-                        output.accept(NIKOLITE_DUST.get());
+                        output.accept(NIKOLITE.get());
                         output.accept(NIKOLITE_ORE.get());
                         output.accept(DEEPSLATE_NIKOLITE_ORE.get());
+                        output.accept(RAW_TUNGSTEN.get());
+                        output.accept(TUNGSTEN_INGOT.get());
+                        output.accept(TUNGSTEN_ORE.get());
+                        output.accept(DEEPSLATE_TUNGSTEN_ORE.get());
 
                         output.accept(RED_ALLOY_INGOT.get());
-                        output.accept(RED_ALLOY_BLOCK.get());
                         output.accept(BLUE_ALLOY_INGOT.get());
-                        output.accept(BLUE_ALLOY_BLOCK.get());
-                        output.accept(RUBY.get());
-                        output.accept(SAPPHIRE.get());
-                        output.accept(PERIDOT.get());
+                        output.accept(BRASS_INGOT.get());
+                        output.accept(TINPLATE.get());
+
+                        output.accept(MARBLE.get());
+                        output.accept(MARBLE_BRICK.get());
+                        output.accept(BASALT.get());
+                        output.accept(BASALT_COBBLESTONE.get());
+                        output.accept(BASALT_BRICK.get());
+                        output.accept(CHISELED_BASALT_BRICK.get());
+                        output.accept(BASALT_PAVER.get());
                     })
                     .build());
 
@@ -123,6 +168,18 @@ public final class ModContent {
                 BlockBehaviour.Properties.of()
                         .mapColor(mapColor)
                         .strength(5.0F, 6.0F)
+                        .requiresCorrectToolForDrops());
+        ITEMS.registerSimpleBlockItem(name, block);
+        return block;
+    }
+
+    private static DeferredBlock<Block> solid(String name, MapColor mapColor, float hardness) {
+        DeferredBlock<Block> block = BLOCKS.registerBlock(
+                name,
+                Block::new,
+                BlockBehaviour.Properties.of()
+                        .mapColor(mapColor)
+                        .strength(hardness, 6.0F)
                         .requiresCorrectToolForDrops());
         ITEMS.registerSimpleBlockItem(name, block);
         return block;
