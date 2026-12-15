@@ -3,6 +3,7 @@ package com.kjelbotn.redpower.content;
 import com.kjelbotn.redpower.RedPowerMod;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
@@ -72,6 +73,10 @@ public final class ModContent {
     public static final DeferredBlock<Block> RUBY_BLOCK = storage("ruby_block", MapColor.COLOR_RED);
     public static final DeferredBlock<Block> GREEN_SAPPHIRE_BLOCK = storage("green_sapphire_block", MapColor.COLOR_GREEN);
     public static final DeferredBlock<Block> SAPPHIRE_BLOCK = storage("sapphire_block", MapColor.COLOR_BLUE);
+    public static final DeferredBlock<Block> ALLOY_FURNACE = BLOCKS.registerBlock(
+            "alloy_furnace", AlloyFurnaceBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.5F, 6.0F).requiresCorrectToolForDrops());
+    public static final DeferredItem<BlockItem> ALLOY_FURNACE_ITEM = ITEMS.registerSimpleBlockItem("alloy_furnace", ALLOY_FURNACE);
 
     // Decorative stone families.
     public static final DeferredBlock<Block> MARBLE = solid("marble", MapColor.QUARTZ, 1.5F);
@@ -118,6 +123,7 @@ public final class ModContent {
                         output.accept(SAPPHIRE_ORE.get());
                         output.accept(DEEPSLATE_SAPPHIRE_ORE.get());
                         output.accept(SAPPHIRE_BLOCK.get());
+                        output.accept(ALLOY_FURNACE_ITEM.get());
 
                         output.accept(NIKOLITE.get());
                         output.accept(NIKOLITE_ORE.get());
