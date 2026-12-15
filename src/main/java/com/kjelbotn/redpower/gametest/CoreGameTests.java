@@ -6,8 +6,8 @@ import com.kjelbotn.redpower.content.block.entity.AlloyFurnaceBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.gametest.framework.GameTestHolder;
-import net.minecraft.gametest.framework.PrefixGameTestTemplate;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import net.minecraft.world.level.block.entity.BlockEntity;
 
 @GameTestHolder(RedPowerMod.MOD_ID)
