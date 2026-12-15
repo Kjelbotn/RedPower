@@ -19,8 +19,10 @@ This is a community project and is not affiliated with or endorsed by the origin
 - Fuel-powered server-side processing with nine unordered ingredient slots and output capacity checks.
 - Datapack-driven shapeless recipes for Brass, Red Alloy and Blue Alloy. Alloy recipes are deliberately isolated under the `redpower:alloy/` recipe ID path so unrelated vanilla crafting recipes cannot run in the machine.
 - Alloy Furnace crafting recipe: eight bricks in a ring.
+- Durable Handsaw with one durability consumed per crafting cut and a breakable crafting remainder.
+- First placeable stone microblock cover: six face orientations, one-eighth-block collision geometry, loot and a Handsaw recipe producing eight covers.
 
-**Status: early development. Not a complete or release-ready recreation.** The Alloy Furnace code is awaiting in-game runtime testing for client/server interaction, reload/persistence and recipe behavior. Its current block textures and GUI panel are temporary vanilla/primitive placeholders, not final original artwork.
+**Status: early development. Not a complete or release-ready recreation.** The Alloy Furnace has dedicated-server GameTests for registration and brass processing. The first Handsaw and one-eighth-thick stone-cover primitive are implemented with GameTest coverage. Multipart cohabitation, arbitrary source-material preservation, full microblock selection and lighting behavior remain outstanding. Current textures and GUI panel are temporary vanilla/primitive placeholders, not final original artwork.
 
 ## Fidelity approach
 - Reproduce documented original behavior where it can be independently specified.

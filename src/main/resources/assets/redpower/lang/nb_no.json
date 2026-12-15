@@ -46,5 +46,7 @@
   "block.redpower.chiseled_basalt_brick": "Chiseled Basalt Brick",
   "block.redpower.basalt_paver": "Basalt Paver",
   "block.redpower.alloy_furnace": "Legeringsovn",
-  "container.redpower.alloy_furnace": "Legeringsovn"
+  "container.redpower.alloy_furnace": "Legeringsovn",
+  "item.redpower.handsaw": "Håndsag",
+  "block.redpower.microblock_cover": "Steinmikroblokk – deksel"
 }

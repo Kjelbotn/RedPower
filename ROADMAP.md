@@ -13,8 +13,8 @@
 ## Phase 1 — Core
 - [ ] Materials and item registry
 - [ ] Alloy Furnace recipes, fuel/heat, inventory, GUI and persistence
-- [ ] Handsaws
-- [ ] Microblocks: placement, selection, collision, lighting and drops
+- [x] Handsaws (durability and crafting remainder)
+- [ ] Microblocks: placement, selection, collision, lighting and drops (first stone-cover primitive implemented; multipart/material system remains)
 - [ ] Multiplayer and save/load tests
 
 ## Phase 2 — Digital

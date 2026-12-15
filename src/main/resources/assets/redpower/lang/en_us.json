@@ -46,5 +46,7 @@
   "block.redpower.chiseled_basalt_brick": "Chiseled Basalt Brick",
   "block.redpower.basalt_paver": "Basalt Paver",
   "block.redpower.alloy_furnace": "Alloy Furnace",
-  "container.redpower.alloy_furnace": "Alloy Furnace"
+  "container.redpower.alloy_furnace": "Alloy Furnace",
+  "item.redpower.handsaw": "Handsaw",
+  "block.redpower.microblock_cover": "Stone Microblock Cover"
 }

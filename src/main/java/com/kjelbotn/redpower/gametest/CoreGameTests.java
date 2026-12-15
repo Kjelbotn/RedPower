@@ -3,6 +3,9 @@ package com.kjelbotn.redpower.gametest;
 import com.kjelbotn.redpower.RedPowerMod;
 import com.kjelbotn.redpower.content.ModContent;
 import com.kjelbotn.redpower.content.block.entity.AlloyFurnaceBlockEntity;
+import com.kjelbotn.redpower.content.block.MicroblockCoverBlock;
+import net.minecraft.core.Direction;
+import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -33,6 +36,35 @@ public final class CoreGameTests {
                 furnace.getContainerSize() == AlloyFurnaceBlockEntity.CONTAINER_SIZE,
                 "Alloy Furnace must expose exactly eleven slots");
 
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", templateNamespace = "minecraft")
+    public static void handsawWearsWhenUsedInCrafting(GameTestHelper helper) {
+        ItemStack saw = new ItemStack(ModContent.HANDSAW.get());
+        ItemStack remainder = ModContent.HANDSAW.get().getCraftingRemainingItem(saw);
+        helper.assertTrue(!remainder.isEmpty(), "A usable handsaw must remain after crafting");
+        helper.assertTrue(remainder.getDamageValue() == 1, "A handsaw must lose one durability per cut");
+
+        ItemStack nearlyBroken = new ItemStack(ModContent.HANDSAW.get());
+        nearlyBroken.setDamageValue(nearlyBroken.getMaxDamage() - 1);
+        ItemStack brokenRemainder = ModContent.HANDSAW.get().getCraftingRemainingItem(nearlyBroken);
+        helper.assertTrue(brokenRemainder.isEmpty(), "A handsaw must break after its final cut");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", templateNamespace = "minecraft")
+    public static void microblockCoverUsesOneEighthThickness(GameTestHelper helper) {
+        BlockPos relativePos = new BlockPos(1, 1, 1);
+        var state = ModContent.MICROBLOCK_COVER.get().defaultBlockState()
+                .setValue(MicroblockCoverBlock.FACING, Direction.UP);
+        helper.setBlock(relativePos, state);
+
+        VoxelShape shape = state.getShape(helper.getLevel(), helper.absolutePos(relativePos));
+        helper.assertTrue(
+                Math.abs(shape.bounds().minY - 0.875D) < 0.0001D
+                        && Math.abs(shape.bounds().maxY - 1.0D) < 0.0001D,
+                "An upward-facing cover must occupy the top one-eighth of its cell");
         helper.succeed();
     }
 
