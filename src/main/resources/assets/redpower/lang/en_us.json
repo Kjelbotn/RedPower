@@ -44,5 +44,7 @@
   "block.redpower.basalt_cobblestone": "Basalt Cobblestone",
   "block.redpower.basalt_brick": "Basalt Brick",
   "block.redpower.chiseled_basalt_brick": "Chiseled Basalt Brick",
-  "block.redpower.basalt_paver": "Basalt Paver"
+  "block.redpower.basalt_paver": "Basalt Paver",
+  "block.redpower.alloy_furnace": "Alloy Furnace",
+  "container.redpower.alloy_furnace": "Alloy Furnace"
 }

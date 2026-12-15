@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "redpower:nikolite"
+    },
+    {
+      "item": "redpower:nikolite"
+    },
+    {
+      "item": "redpower:nikolite"
+    },
+    {
+      "item": "redpower:nikolite"
+    },
+    {
+      "item": "redpower:silver_ingot"
+    }
+  ],
+  "result": {
+    "id": "redpower:blue_alloy_ingot",
+    "count": 1
+  }
+}

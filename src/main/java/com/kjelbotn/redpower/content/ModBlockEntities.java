@@ -1,0 +1,26 @@
+package com.kjelbotn.redpower.content;
+
+import com.kjelbotn.redpower.RedPowerMod;
+import com.kjelbotn.redpower.content.block.entity.AlloyFurnaceBlockEntity;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+public final class ModBlockEntities {
+    public static final DeferredRegister<BlockEntityType<?>> TYPES =
+            DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, RedPowerMod.MOD_ID);
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<AlloyFurnaceBlockEntity>> ALLOY_FURNACE =
+            TYPES.register("alloy_furnace", () -> BlockEntityType.Builder
+                    .of(AlloyFurnaceBlockEntity::new, ModContent.ALLOY_FURNACE.get())
+                    .build(null));
+
+    private ModBlockEntities() {
+    }
+
+    public static void register(IEventBus modEventBus) {
+        TYPES.register(modEventBus);
+    }
+}

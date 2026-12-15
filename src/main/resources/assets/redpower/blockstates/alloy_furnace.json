@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "redpower:block/alloy_furnace"
+    },
+    "lit=true": {
+      "model": "redpower:block/alloy_furnace_on"
+    }
+  }
+}

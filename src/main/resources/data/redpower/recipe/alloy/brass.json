@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "redpower:copper_ingot"
+    },
+    {
+      "item": "redpower:copper_ingot"
+    },
+    {
+      "item": "redpower:copper_ingot"
+    },
+    {
+      "item": "redpower:tin_ingot"
+    }
+  ],
+  "result": {
+    "id": "redpower:brass_ingot",
+    "count": 8
+  }
+}
