@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "redpower:tin_block"
+    }
+  ],
+  "result": {
+    "id": "redpower:tin_ingot",
+    "count": 9
+  }
+}

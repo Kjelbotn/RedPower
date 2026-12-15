@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 0.7,
+  "ingredient": {
+    "item": "redpower:raw_tin"
+  },
+  "result": {
+    "id": "redpower:tin_ingot",
+    "count": 1
+  }
+}

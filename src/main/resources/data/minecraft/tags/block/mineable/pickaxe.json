@@ -1,0 +1,18 @@
+{
+  "replace": false,
+  "values": [
+    "redpower:tin_ore",
+    "redpower:deepslate_tin_ore",
+    "redpower:silver_ore",
+    "redpower:deepslate_silver_ore",
+    "redpower:lead_ore",
+    "redpower:deepslate_lead_ore",
+    "redpower:nikolite_ore",
+    "redpower:deepslate_nikolite_ore",
+    "redpower:tin_block",
+    "redpower:silver_block",
+    "redpower:lead_block",
+    "redpower:red_alloy_block",
+    "redpower:blue_alloy_block"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "XXX",
+    "XXX",
+    "XXX"
+  ],
+  "key": {
+    "X": {
+      "item": "redpower:red_alloy_ingot"
+    }
+  },
+  "result": {
+    "id": "redpower:red_alloy_block",
+    "count": 1
+  }
+}
