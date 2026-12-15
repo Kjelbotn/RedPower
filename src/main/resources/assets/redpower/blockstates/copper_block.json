@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "redpower:block/copper_block"
+    }
+  }
+}

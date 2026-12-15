@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "redpower:green_sapphire_block"
+    }
+  ],
+  "result": {
+    "id": "redpower:green_sapphire",
+    "count": 9
+  }
+}

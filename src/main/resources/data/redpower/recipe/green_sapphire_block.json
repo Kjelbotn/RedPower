@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "XXX",
+    "XXX",
+    "XXX"
+  ],
+  "key": {
+    "X": {
+      "item": "redpower:green_sapphire"
+    }
+  },
+  "result": {
+    "id": "redpower:green_sapphire_block",
+    "count": 1
+  }
+}
