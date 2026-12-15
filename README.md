@@ -22,7 +22,7 @@ This is a community project and is not affiliated with or endorsed by the origin
 - Durable Handsaw with one durability consumed per crafting cut and a breakable crafting remainder.
 - First placeable stone microblock cover: six face orientations, one-eighth-block collision geometry, loot and a Handsaw recipe producing eight covers.
 
-**Status: early development. Not a complete or release-ready recreation.** The Alloy Furnace has dedicated-server GameTests for registration and brass processing. The first Handsaw and one-eighth-thick stone-cover primitive are implemented with GameTest coverage. Multipart cohabitation, arbitrary source-material preservation, full microblock selection and lighting behavior remain outstanding. Current textures and GUI panel are temporary vanilla/primitive placeholders, not final original artwork.
+**Status: early development. Not a complete or release-ready recreation.** The Alloy Furnace has dedicated-server GameTests for registration and brass processing. The first Handsaw and one-eighth-thick stone-cover system are implemented with GameTest coverage. Six face covers can coexist in one microblock cell with combined collision geometry. Embedding parts into arbitrary host blocks, mixed materials, full microblock selection and lighting behavior remain outstanding. Current textures and GUI panel are temporary vanilla/primitive placeholders, not final original artwork.
 
 ## Fidelity approach
 - Reproduce documented original behavior where it can be independently specified.
