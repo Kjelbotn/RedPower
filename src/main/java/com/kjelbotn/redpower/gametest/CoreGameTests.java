@@ -6,9 +6,11 @@ import com.kjelbotn.redpower.content.block.entity.AlloyFurnaceBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
-import net.minecraft.world.level.block.entity.BlockEntity;
 
 @GameTestHolder(RedPowerMod.MOD_ID)
 @PrefixGameTestTemplate(false)
@@ -21,9 +23,7 @@ public final class CoreGameTests {
         BlockPos relativePos = new BlockPos(1, 1, 1);
         helper.setBlock(relativePos, ModContent.ALLOY_FURNACE.get().defaultBlockState());
 
-        BlockPos absolutePos = helper.absolutePos(relativePos);
-        BlockEntity blockEntity = helper.getLevel().getBlockEntity(absolutePos);
-
+        BlockEntity blockEntity = helper.getLevel().getBlockEntity(helper.absolutePos(relativePos));
         helper.assertTrue(
                 blockEntity instanceof AlloyFurnaceBlockEntity,
                 "Alloy Furnace must create its registered block entity");
@@ -34,5 +34,43 @@ public final class CoreGameTests {
                 "Alloy Furnace must expose exactly eleven slots");
 
         helper.succeed();
+    }
+
+    @GameTest(template = "empty", templateNamespace = "minecraft", timeoutTicks = 300)
+    public static void alloyFurnaceProcessesBrassRecipe(GameTestHelper helper) {
+        BlockPos relativePos = new BlockPos(1, 1, 1);
+        helper.setBlock(relativePos, ModContent.ALLOY_FURNACE.get().defaultBlockState());
+
+        BlockEntity blockEntity = helper.getLevel().getBlockEntity(helper.absolutePos(relativePos));
+        helper.assertTrue(
+                blockEntity instanceof AlloyFurnaceBlockEntity,
+                "Alloy Furnace must create its block entity before processing");
+
+        AlloyFurnaceBlockEntity furnace = (AlloyFurnaceBlockEntity) blockEntity;
+
+        // Shapeless alloy recipes use one ingredient per grid slot, like a crafting grid.
+        furnace.setItem(AlloyFurnaceBlockEntity.FUEL_SLOT, new ItemStack(Items.COAL));
+        furnace.setItem(1, new ItemStack(ModContent.COPPER_INGOT.get()));
+        furnace.setItem(2, new ItemStack(ModContent.COPPER_INGOT.get()));
+        furnace.setItem(3, new ItemStack(ModContent.COPPER_INGOT.get()));
+        furnace.setItem(4, new ItemStack(ModContent.TIN_INGOT.get()));
+        furnace.setChanged();
+
+        helper.runAfterDelay(220, () -> {
+            ItemStack output = furnace.getItem(AlloyFurnaceBlockEntity.OUTPUT_SLOT);
+            helper.assertTrue(
+                    output.is(ModContent.BRASS_INGOT.get()),
+                    "Three copper and one tin must produce brass in the Alloy Furnace");
+            helper.assertTrue(
+                    output.getCount() == 8,
+                    "One brass recipe must produce eight brass ingots");
+            helper.assertTrue(
+                    furnace.getItem(1).isEmpty()
+                            && furnace.getItem(2).isEmpty()
+                            && furnace.getItem(3).isEmpty()
+                            && furnace.getItem(4).isEmpty(),
+                    "The four consumed alloy ingredients must be removed");
+            helper.succeed();
+        });
     }
 }
