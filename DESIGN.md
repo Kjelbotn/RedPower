@@ -127,3 +127,8 @@ Resource IDs use the `redpower` namespace.
 - Set stores an active output; removing the Set input does not clear it.
 - Reset clears the stored output and has priority when Set and Reset are simultaneously powered.
 - Output is emitted only toward the front using vanilla 0–15 direct and neighbor redstone signals, including Mekanism machine control.
+## Pulse Former
+- The facing side is the input and the opposite side is the output.
+- Each rising input edge emits one two-tick full-strength output pulse.
+- Holding the input high does not repeat the pulse; the input must return low before another rising edge can fire.
+- The two-tick pulse and last input state are persisted in the block entity. Output uses vanilla neighbor and direct redstone signals, including Mekanism machine control.

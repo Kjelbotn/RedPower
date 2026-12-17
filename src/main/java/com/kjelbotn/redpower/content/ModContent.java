@@ -11,6 +11,7 @@ import com.kjelbotn.redpower.content.block.SequencerBlock;
 import com.kjelbotn.redpower.content.block.RedPowerLampBlock;
 import com.kjelbotn.redpower.content.block.ToggleLatchBlock;
 import com.kjelbotn.redpower.content.block.RSLatchBlock;
+import com.kjelbotn.redpower.content.block.PulseFormerBlock;
 import com.kjelbotn.redpower.content.block.StateCellBlock;
 import com.kjelbotn.redpower.content.item.HandsawItem;
 import com.kjelbotn.redpower.content.item.ScrewdriverItem;
@@ -121,6 +122,10 @@ public final class ModContent {
     public static final DeferredItem<BlockItem> NAND_GATE_ITEM = ITEMS.registerSimpleBlockItem("nand_gate", NAND_GATE);
     public static final DeferredItem<BlockItem> NOR_GATE_ITEM = ITEMS.registerSimpleBlockItem("nor_gate", NOR_GATE);
     public static final DeferredItem<BlockItem> NOT_GATE_ITEM = ITEMS.registerSimpleBlockItem("not_gate", NOT_GATE);
+    public static final DeferredBlock<PulseFormerBlock> PULSE_FORMER = BLOCKS.registerBlock(
+            "pulse_former", PulseFormerBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(1.0F).noOcclusion());
+    public static final DeferredItem<BlockItem> PULSE_FORMER_ITEM = ITEMS.registerSimpleBlockItem("pulse_former", PULSE_FORMER);
     public static final DeferredBlock<RSLatchBlock> RS_LATCH = BLOCKS.registerBlock(
             "rs_latch", RSLatchBlock::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(0.5F).noOcclusion());
@@ -243,6 +248,7 @@ public final class ModContent {
                         output.accept(NOT_GATE_ITEM.get());
                         output.accept(TOGGLE_LATCH_ITEM.get());
                         output.accept(RS_LATCH_ITEM.get());
+                        output.accept(PULSE_FORMER_ITEM.get());
                         output.accept(TIMER_ITEM.get());
                         output.accept(SEQUENCER_ITEM.get());
                         output.accept(STATE_CELL_ITEM.get());

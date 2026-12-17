@@ -28,6 +28,7 @@ This is a community project and is not affiliated with or endorsed by the origin
 - Toggle Latch: persistent rising-edge toggle with a rear input, front output and Mekanism-compatible signal delivery.
 - State Cell: sustained primary output while the input is high, configurable delayed release and a two-tick completion pulse on a separate output.
 - RS Latch: persistent Set/Reset memory with a defined Reset priority and a Mekanism-compatible front output.
+- Pulse Former: one two-tick pulse on each rising input edge, with re-arming only after the input returns low.
 - Adjustable RedPower Timer with six saved interval presets, two-tick pulses on three sides and a rear redstone stop input.
 - World-time-synchronised four-output Sequencer with adjustable step interval, clockwise/counter-clockwise direction and a single active redstone output.
 - Sixteen standard and sixteen inverted RedPower lamps using Lumar, each with white level-15 block light while illuminated.
@@ -53,6 +54,6 @@ See [ROADMAP.md](ROADMAP.md), [DESIGN.md](DESIGN.md), and [CONTRIBUTING.md](CONT
 
 ## Mekanism redstone compatibility
 
-RedPower uses Minecraft's native redstone signal contract rather than depending on Mekanism classes. Mekanism 1.21.x machine tiles sample `Level.hasNeighborSignal(machinePos)` and apply their configured `RedstoneControl` mode. Red Alloy Wire, logic gates, Timer and Sequencer expose their output through the vanilla signal APIs, and dedicated GameTests exercise the same neighbor-signal queries and 0–15 signal strengths. This means the compatibility remains available without Mekanism installed and does not require a special cable or adapter.
+RedPower uses Minecraft's native redstone signal contract rather than depending on Mekanism classes. Mekanism 1.21.x machine tiles sample `Level.hasNeighborSignal(machinePos)` and apply their configured `RedstoneControl` mode. Red Alloy Wire, logic gates, Toggle Latch, RS Latch, State Cell, Pulse Former, Timer and Sequencer expose their output through the vanilla signal APIs, and dedicated GameTests exercise the same neighbor-signal queries and 0–15 signal strengths. This means the compatibility remains available without Mekanism installed and does not require a special cable or adapter.
 
 To control a Mekanism machine, place a RedPower signal source next to it and set the machine's redstone-control mode in its GUI. `HIGH` runs while powered, `LOW` runs while unpowered, and `PULSE` reacts to a rising edge. `DISABLED` ignores redstone control.

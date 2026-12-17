@@ -7,10 +7,12 @@ import com.kjelbotn.redpower.content.block.entity.AlloyFurnaceBlockEntity;
 import com.kjelbotn.redpower.content.block.entity.TimerBlockEntity;
 import com.kjelbotn.redpower.content.block.entity.SequencerBlockEntity;
 import com.kjelbotn.redpower.content.block.entity.StateCellBlockEntity;
+import com.kjelbotn.redpower.content.block.entity.PulseFormerBlockEntity;
 import com.kjelbotn.redpower.content.block.MicroblockCoverBlock;
 import com.kjelbotn.redpower.content.block.LogicGateBlock;
 import com.kjelbotn.redpower.content.block.ToggleLatchBlock;
 import com.kjelbotn.redpower.content.block.RSLatchBlock;
+import com.kjelbotn.redpower.content.block.PulseFormerBlock;
 import com.kjelbotn.redpower.content.block.StateCellBlock;
 import com.kjelbotn.redpower.content.block.TimerBlock;
 import com.kjelbotn.redpower.content.block.SequencerBlock;
@@ -664,6 +666,39 @@ public final class CoreGameTests {
                     helper.runAfterDelay(3, () -> {
                         helper.assertTrue(!helper.getBlockState(latchPos).getValue(BlockStateProperties.POWERED),
                                 "Reset must have priority when Set and Reset are both powered");
+                        helper.succeed();
+                    });
+                });
+            });
+        });
+    }
+    @GameTest(template = "empty", templateNamespace = "minecraft", timeoutTicks = 80)
+    public static void pulseFormerSendsOneMekanismCompatiblePulsePerInputEdge(GameTestHelper helper) {
+        BlockPos pulsePos = new BlockPos(3, 1, 3);
+        BlockPos inputPos = pulsePos.relative(Direction.NORTH);
+        BlockPos machinePos = pulsePos.relative(Direction.SOUTH);
+        helper.setBlock(new BlockPos(3, 0, 3), Blocks.STONE);
+        helper.setBlock(pulsePos, ModContent.PULSE_FORMER.get().defaultBlockState()
+                .setValue(PulseFormerBlock.FACING, Direction.NORTH));
+        helper.setBlock(machinePos, Blocks.IRON_BLOCK);
+        helper.setBlock(inputPos, Blocks.REDSTONE_BLOCK);
+        BlockEntity entity = helper.getLevel().getBlockEntity(helper.absolutePos(pulsePos));
+        helper.assertTrue(entity instanceof PulseFormerBlockEntity, "The Pulse Former must create its block entity");
+        helper.runAfterDelay(2, () -> {
+            helper.assertTrue(helper.getBlockState(pulsePos).getValue(BlockStateProperties.POWERED),
+                    "A rising input edge must start a two-tick output pulse");
+            helper.assertTrue(helper.getLevel().hasNeighborSignal(helper.absolutePos(machinePos))
+                            && helper.getLevel().getBestNeighborSignal(helper.absolutePos(machinePos)) == 15,
+                    "The Pulse Former output must be visible to Mekanism-style redstone control");
+            helper.runAfterDelay(3, () -> {
+                helper.assertTrue(!helper.getBlockState(pulsePos).getValue(BlockStateProperties.POWERED),
+                        "The output pulse must end even while the input remains high");
+                helper.setBlock(inputPos, Blocks.AIR);
+                helper.runAfterDelay(3, () -> {
+                    helper.setBlock(inputPos, Blocks.REDSTONE_BLOCK);
+                    helper.runAfterDelay(2, () -> {
+                        helper.assertTrue(helper.getBlockState(pulsePos).getValue(BlockStateProperties.POWERED),
+                                "A new rising edge after an input reset must trigger another pulse");
                         helper.succeed();
                     });
                 });

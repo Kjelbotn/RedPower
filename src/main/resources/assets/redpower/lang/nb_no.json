@@ -55,6 +55,7 @@
   "block.redpower.toggle_latch": "Vippelås",
   "block.redpower.state_cell": "Tilstandscelle",
   "block.redpower.rs_latch": "RS-lås",
+  "block.redpower.pulse_former": "Pulsformer",
   "message.redpower.state_cell_interval": "Tilstandscellens holdetid: %s ticks",
   "block.redpower.timer": "RedPower-timer",
   "block.redpower.sequencer": "Sekvenser",
