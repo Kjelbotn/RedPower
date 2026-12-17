@@ -25,6 +25,7 @@ This is a community project and is not affiliated with or endorsed by the origin
 - Red Alloy Wire: floor-mounted connections, server-authoritative 0–15 signal storage, vanilla redstone input/output and one-level attenuation per connected wire cell.
 - Sixteen insulated Red Alloy Wire colors: matching colors form independent circuits, with a cross-color isolation regression test.
 - Seven directional digital gates (AND, OR, XOR, XNOR, NAND, NOR, NOT) with server-side input evaluation and front-facing signal output.
+- Toggle Latch: persistent rising-edge toggle with a rear input, front output and Mekanism-compatible signal delivery.
 - Adjustable RedPower Timer with six saved interval presets, two-tick pulses on three sides and a rear redstone stop input.
 - World-time-synchronised four-output Sequencer with adjustable step interval, clockwise/counter-clockwise direction and a single active redstone output.
 - Sixteen standard and sixteen inverted RedPower lamps using Lumar, each with white level-15 block light while illuminated.

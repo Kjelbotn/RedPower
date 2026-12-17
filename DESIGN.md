@@ -104,3 +104,9 @@ Resource IDs use the `redpower` namespace.
 - Mekanism 1.21.x `TileEntityMekanism.updatePower()` samples `level.hasNeighborSignal(getBlockPos())`; `isRedstoneActivated()` applies DISABLED, HIGH, LOW or PULSE behavior to that state.
 - RedPower signal sources must be visible through vanilla `getSignal`, neighbor updates and 0–15 signal queries. Red Alloy Wire also exposes a matching direct signal for consumers using `getDirectSignalTo`.
 - GameTests verify Red Alloy Wire, logic gate, Timer and Sequencer outputs through vanilla neighbor-signal queries; no Mekanism classes are loaded by RedPower's common code.
+ 
+## Toggle Latch
+- One rear input and one front output, oriented horizontally.
+- The output toggles only on a rising edge (unpowered → powered); a falling edge only rearms the input detector.
+- Both the output state and previous input state are stored in block state, so they persist through chunk unload and save/reload.
+- Output uses the vanilla 0–15 redstone signal contract, including direct signal, and can drive Mekanism machine redstone control.

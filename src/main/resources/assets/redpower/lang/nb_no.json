@@ -52,6 +52,7 @@
   "block.redpower.microblock_cover": "Steinmikroblokk – deksel",
   "block.redpower.red_alloy_wire": "Rød legeringsledning",
   "block.redpower.not_gate": "IKKE-port",
+  "block.redpower.toggle_latch": "Vippelås",
   "block.redpower.timer": "RedPower-timer",
   "block.redpower.sequencer": "Sekvenser",
   "message.redpower.sequencer_interval": "Sekvensintervall: %s ticks",

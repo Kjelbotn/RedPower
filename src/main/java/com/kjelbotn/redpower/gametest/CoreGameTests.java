@@ -8,6 +8,7 @@ import com.kjelbotn.redpower.content.block.entity.TimerBlockEntity;
 import com.kjelbotn.redpower.content.block.entity.SequencerBlockEntity;
 import com.kjelbotn.redpower.content.block.MicroblockCoverBlock;
 import com.kjelbotn.redpower.content.block.LogicGateBlock;
+import com.kjelbotn.redpower.content.block.ToggleLatchBlock;
 import com.kjelbotn.redpower.content.block.TimerBlock;
 import com.kjelbotn.redpower.content.block.SequencerBlock;
 import net.minecraft.core.Direction;
@@ -537,6 +538,42 @@ public final class CoreGameTests {
                 helper.assertTrue(!unlitState.getValue(BlockStateProperties.LIT),
                         "An inverted RedPower lamp must turn off when redstone power is applied");
                 helper.succeed();
+            });
+        });
+    }
+
+
+    @GameTest(template = "empty", templateNamespace = "minecraft", timeoutTicks = 80)
+    public static void toggleLatchChangesOnlyOnRisingEdgesAndDrivesMekanismInput(GameTestHelper helper) {
+        BlockPos latchPos = new BlockPos(3, 1, 3);
+        BlockPos inputPos = new BlockPos(3, 1, 4);
+        BlockPos machinePos = new BlockPos(3, 1, 2);
+        helper.setBlock(new BlockPos(3, 0, 3), Blocks.STONE);
+        helper.setBlock(latchPos, ModContent.TOGGLE_LATCH.get().defaultBlockState()
+                .setValue(ToggleLatchBlock.FACING, Direction.NORTH));
+        helper.setBlock(machinePos, Blocks.IRON_BLOCK);
+        helper.setBlock(inputPos, Blocks.REDSTONE_BLOCK);
+
+        helper.runAfterDelay(3, () -> {
+            helper.assertTrue(helper.getBlockState(latchPos).getValue(BlockStateProperties.POWERED),
+                    "The first rising input edge must turn the Toggle Latch on");
+            helper.assertTrue(helper.getLevel().hasNeighborSignal(helper.absolutePos(machinePos))
+                            && helper.getLevel().getBestNeighborSignal(helper.absolutePos(machinePos)) == 15,
+                    "The Toggle Latch output must be visible to Mekanism-style machine redstone control");
+
+            helper.setBlock(inputPos, Blocks.AIR);
+            helper.runAfterDelay(3, () -> {
+                helper.assertTrue(helper.getBlockState(latchPos).getValue(BlockStateProperties.POWERED),
+                        "The falling input edge must not change the remembered output state");
+
+                helper.setBlock(inputPos, Blocks.REDSTONE_BLOCK);
+                helper.runAfterDelay(3, () -> {
+                    helper.assertTrue(!helper.getBlockState(latchPos).getValue(BlockStateProperties.POWERED),
+                            "The next rising input edge must toggle the output off");
+                    helper.assertTrue(helper.getLevel().getBestNeighborSignal(helper.absolutePos(machinePos)) == 0,
+                            "The Mekanism-style machine must stop receiving power when the latch turns off");
+                    helper.succeed();
+                });
             });
         });
     }
