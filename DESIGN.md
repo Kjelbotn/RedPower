@@ -40,7 +40,7 @@ Resource IDs use the `redpower` namespace.
  
 ## Red Alloy Wire — initial behavior
 - Wire cells are floor-mounted and connect visually to same-level horizontal Red Alloy Wire neighbors.
-- Each wire cell stores a 0–15 power value in block state. The server derives that value from adjacent external redstone signals or neighboring wire cells.
+- Each wire cell stores an 8-bit 0–255 power value in block state. Vanilla redstone input is scaled by 17 per level; output is converted back to 0–15 for vanilla/Mekanism consumers. Internal power loses one level per connected wire cell, allowing up to 255 cells from a full-strength source.
 - Power loses one level across each neighboring wire cell, and wire output is available to vanilla redstone consumers.
 - Removing a source must eventually clear the entire downstream run; regression coverage exercises a three-cell line.
 - Sixteen insulated colors now isolate their signals from different colors. Bundled/jacketed cables, side-mounted wire, chunk-edge topology reconciliation and network-wide optimized propagation remain outstanding.
@@ -48,7 +48,7 @@ Resource IDs use the `redpower` namespace.
  
 ## Insulated Red Alloy Wire
 - Sixteen dye-color variants are available as individual placeable blocks and crafting results.
-- Insulated wires only connect to another insulated wire with the same dye color. Different colors do not pass signal between one another, even when physically adjacent.
+- Insulated wires connect to another insulated wire of the same color or to uninsulated Red Alloy Wire. Uninsulated wire connects to all insulated colors. Different insulated colors do not pass signal between one another, even when physically adjacent.
 - Same-color wires retain the base Red Alloy Wire power rules and attenuation.
 - The initial colored-wire models use vanilla wool textures as temporary color placeholders; custom RedPower cable textures remain planned.
 

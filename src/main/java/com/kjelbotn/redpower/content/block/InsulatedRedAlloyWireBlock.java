@@ -4,8 +4,8 @@ import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * A color-coded Red Alloy Wire. Insulated wires only propagate through wire
- * blocks of the same dye color, allowing independent circuits to cross.
+ * A color-coded Red Alloy Wire. Insulated wires connect to matching insulated
+ * colors and to uninsulated wire, but never bridge two different insulated colors.
  */
 public final class InsulatedRedAlloyWireBlock extends RedAlloyWireBlock {
     private final DyeColor color;
@@ -21,7 +21,12 @@ public final class InsulatedRedAlloyWireBlock extends RedAlloyWireBlock {
 
     @Override
     protected boolean connectsTo(BlockState otherState) {
-        return otherState.getBlock() instanceof InsulatedRedAlloyWireBlock other
-                && other.color == color;
+        if (!(otherState.getBlock() instanceof RedAlloyWireBlock)) {
+            return false;
+        }
+        if (otherState.getBlock() instanceof InsulatedRedAlloyWireBlock other) {
+            return other.color == color;
+        }
+        return true;
     }
 }

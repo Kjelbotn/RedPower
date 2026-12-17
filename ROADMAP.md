@@ -19,7 +19,7 @@
 - [ ] Multiplayer and save/load tests
 
 ## Phase 2 — Digital
-- [x] Red Alloy Wire (floor-mounted runs, 0–15 signal levels, one-step attenuation and source-removal regression test)
+- [x] Red Alloy Wire (floor-mounted runs, 0–255 internal signal range, vanilla 0–15 output scaling, one-step attenuation and source-removal regression test)
 - [x] Sixteen insulated wire colors with cross-color signal isolation
 - [ ] Bundled and jacketed cable
 - [x] Basic Red Alloy Wire signal propagation and update semantics

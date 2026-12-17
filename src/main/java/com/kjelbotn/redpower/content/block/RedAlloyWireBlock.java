@@ -13,7 +13,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
@@ -26,12 +26,13 @@ import java.util.List;
 
 /**
  * Red Alloy Wire carries a diminishing redstone signal through connected wire
- * cells. Power is stored in block state and recalculated by the logical server.
+ * cells. Internal power is stored from 0–255 and mapped to vanilla 0–15 when\n * exposed to ordinary redstone consumers.
  *
  * This first pass supports floor-mounted horizontal runs. Insulated crossings,
  * bundled cables and side-mounted routing are separate systems.
  */
 public class RedAlloyWireBlock extends Block {
+    public static final IntegerProperty POWER = IntegerProperty.create("power", 0, 255);
     public static final BooleanProperty NORTH = BooleanProperty.create("north");
     public static final BooleanProperty EAST = BooleanProperty.create("east");
     public static final BooleanProperty SOUTH = BooleanProperty.create("south");
@@ -56,7 +57,7 @@ public class RedAlloyWireBlock extends Block {
         registerDefaultState(stateDefinition.any()
                 .setValue(NORTH, false).setValue(EAST, false)
                 .setValue(SOUTH, false).setValue(WEST, false)
-                .setValue(BlockStateProperties.POWER, 0));
+                .setValue(POWER, 0));
     }
 
     @Override
@@ -113,7 +114,8 @@ public class RedAlloyWireBlock extends Block {
 
     @Override
     public int getSignal(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-        return state.getValue(BlockStateProperties.POWER);
+        int internalPower = state.getValue(POWER);
+        return internalPower <= 0 ? 0 : Math.min(15, (internalPower + 16) / 17);
     }
     /**
      * Expose the same strength as a direct signal as well as a neighbor signal.
@@ -137,7 +139,7 @@ public class RedAlloyWireBlock extends Block {
     }
 
     protected boolean connectsTo(BlockState otherState) {
-        return otherState.is(this);
+        return otherState.getBlock() instanceof RedAlloyWireBlock;
     }
 
     private void updatePower(Level level, BlockPos pos) {
@@ -152,16 +154,16 @@ public class RedAlloyWireBlock extends Block {
             int candidate;
             if (neighbor.getBlock() instanceof RedAlloyWireBlock neighborWire) {
                 candidate = connectsTo(neighbor) && neighborWire.connectsTo(state)
-                        ? Math.max(0, neighbor.getValue(BlockStateProperties.POWER) - 1)
+                        ? Math.max(0, neighbor.getValue(POWER) - 1)
                         : 0;
             } else {
-                candidate = level.getSignal(neighborPos, direction);
+                candidate = level.getSignal(neighborPos, direction) * 17;
             }
             strongest = Math.max(strongest, candidate);
         }
-        int next = Math.max(0, Math.min(15, strongest));
-        if (state.getValue(BlockStateProperties.POWER) != next) {
-            level.setBlock(pos, state.setValue(BlockStateProperties.POWER, next), 3);
+        int next = Math.max(0, Math.min(255, strongest));
+        if (state.getValue(POWER) != next) {
+            level.setBlock(pos, state.setValue(POWER, next), 3);
         }
     }
 
@@ -172,6 +174,6 @@ public class RedAlloyWireBlock extends Block {
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(NORTH, EAST, SOUTH, WEST, BlockStateProperties.POWER);
+        builder.add(NORTH, EAST, SOUTH, WEST, POWER);
     }
 }

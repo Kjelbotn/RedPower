@@ -130,7 +130,7 @@ public final class CoreGameTests {
                     "A white insulated wire must receive the adjacent redstone source");
             helper.assertTrue(helper.getBlockState(whiteSecond).getValue(BlockStateProperties.POWER) == 14,
                     "Wires of the same color must transmit and attenuate signal");
-            helper.assertTrue(helper.getBlockState(redWire).getValue(BlockStateProperties.POWER) == 0,
+            helper.assertTrue(helper.getBlockState(redWire).getValue(RedAlloyWireBlock.POWER) == 0,
                     "A different wire color must not conduct across an insulated crossing");
             helper.succeed();
         });
