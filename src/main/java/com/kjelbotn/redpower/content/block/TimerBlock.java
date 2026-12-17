@@ -33,6 +33,7 @@ import org.jetbrains.annotations.Nullable;
 /**
  * Adjustable periodic pulse generator. The interval and pulse phase are
  * stored in its block entity, while POWERED is synchronized as block state.
+ * It outputs on the front and both sides; the back is the stop input.
  */
 public final class TimerBlock extends BaseEntityBlock {
     public static final MapCodec<TimerBlock> CODEC = simpleCodec(TimerBlock::new);
@@ -101,8 +102,10 @@ public final class TimerBlock extends BaseEntityBlock {
 
     @Override
     public int getSignal(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
+        Direction facing = state.getValue(FACING);
         return state.getValue(BlockStateProperties.POWERED)
-                && direction == state.getValue(FACING).getOpposite() ? 15 : 0;
+                && direction.getAxis().isHorizontal()
+                && direction != facing ? 15 : 0;
     }
 
     @Override

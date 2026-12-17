@@ -70,8 +70,8 @@ Resource IDs use the `redpower` namespace.
 
  
 ## Timer — initial behavior
-- The Timer is a floor-mounted directional pulse source. It emits a full-strength signal toward its facing direction for two ticks per cycle.
-- The default interval is 20 ticks. Empty-hand interaction cycles through 10, 20, 40, 80, 160 and 320 ticks; the selected interval is shown in the action bar.
+- The Timer is a floor-mounted pulse source. It emits a full-strength signal on the front and both horizontal sides for two ticks per cycle; the rear is the redstone stop input.
+- The default interval is 40 ticks (two seconds). Empty-hand interaction cycles through 10, 20, 40, 80, 160 and 320 ticks; the selected interval is shown in the action bar. A powered rear input pauses the countdown and suppresses output until released.
 - Interval, remaining time to the next pulse and active pulse duration are stored in block-entity data.
 - Output uses the same vanilla redstone signal methods as the other RedPower digital components, so adjacent Mekanism redstone-control inputs can detect it.
 - Sequencers, latches, pulse shaping and GUI-based fine-grained interval configuration remain planned.

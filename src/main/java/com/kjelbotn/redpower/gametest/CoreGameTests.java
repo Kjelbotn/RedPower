@@ -250,27 +250,38 @@ public final class CoreGameTests {
     @GameTest(template = "empty", templateNamespace = "minecraft", timeoutTicks = 80)
     public static void timerEmitsAdjustableTwoTickRedstonePulse(GameTestHelper helper) {
         BlockPos timerPos = new BlockPos(3, 1, 3);
-        BlockPos machinePos = new BlockPos(3, 1, 2);
+        BlockPos frontMachinePos = new BlockPos(3, 1, 2);
+        BlockPos leftMachinePos = new BlockPos(2, 1, 3);
+        BlockPos rightMachinePos = new BlockPos(4, 1, 3);
+        BlockPos rearMachinePos = new BlockPos(3, 1, 4);
         helper.setBlock(new BlockPos(3, 0, 3), Blocks.STONE);
         helper.setBlock(timerPos, ModContent.TIMER.get().defaultBlockState()
                 .setValue(TimerBlock.FACING, Direction.NORTH));
-        helper.setBlock(machinePos, Blocks.IRON_BLOCK);
+        helper.setBlock(frontMachinePos, Blocks.IRON_BLOCK);
+        helper.setBlock(leftMachinePos, Blocks.IRON_BLOCK);
+        helper.setBlock(rightMachinePos, Blocks.IRON_BLOCK);
+        helper.setBlock(rearMachinePos, Blocks.IRON_BLOCK);
 
         BlockEntity blockEntity = helper.getLevel().getBlockEntity(helper.absolutePos(timerPos));
         helper.assertTrue(blockEntity instanceof TimerBlockEntity,
                 "The Timer must create its registered block entity");
         TimerBlockEntity timer = (TimerBlockEntity) blockEntity;
         helper.assertTrue(timer.getPeriodTicks() == TimerBlockEntity.DEFAULT_PERIOD_TICKS,
-                "The Timer must start with a twenty-tick interval");
+                "The Timer must start with a forty-tick (two-second) interval");
 
-        helper.runAfterDelay(21, () -> {
+        helper.runAfterDelay(41, () -> {
             var poweredState = helper.getBlockState(timerPos);
             helper.assertTrue(poweredState.getValue(BlockStateProperties.POWERED),
                     "The Timer must enter its pulse state after one period");
-            helper.assertTrue(helper.getLevel().hasNeighborSignal(helper.absolutePos(machinePos)),
-                    "The Timer pulse must be visible to standard redstone consumers");
-            helper.assertTrue(helper.getLevel().getBestNeighborSignal(helper.absolutePos(machinePos)) == 15,
-                    "The Timer must emit a full-strength redstone pulse");
+            helper.assertTrue(helper.getLevel().hasNeighborSignal(helper.absolutePos(frontMachinePos)),
+                    "The Timer front output must be visible to standard redstone consumers");
+            helper.assertTrue(helper.getLevel().getBestNeighborSignal(helper.absolutePos(frontMachinePos)) == 15,
+                    "The Timer front output must emit a full-strength redstone pulse");
+            helper.assertTrue(helper.getLevel().getBestNeighborSignal(helper.absolutePos(leftMachinePos)) == 15
+                            && helper.getLevel().getBestNeighborSignal(helper.absolutePos(rightMachinePos)) == 15,
+                    "The Timer must also pulse on both horizontal side outputs");
+            helper.assertTrue(helper.getLevel().getBestNeighborSignal(helper.absolutePos(rearMachinePos)) == 0,
+                    "The Timer rear input must not act as an output");
             helper.runAfterDelay(2, () -> {
                 helper.assertTrue(!helper.getBlockState(timerPos).getValue(BlockStateProperties.POWERED),
                         "The Timer pulse must end after two ticks");
@@ -288,11 +299,44 @@ public final class CoreGameTests {
         helper.assertTrue(blockEntity instanceof TimerBlockEntity,
                 "The Timer must create its block entity before interval adjustment");
         TimerBlockEntity timer = (TimerBlockEntity) blockEntity;
-        helper.assertTrue(timer.cyclePeriod() == 40,
-                "The first interval adjustment must advance from twenty to forty ticks");
-        helper.assertTrue(timer.getTicksUntilPulse() == 40,
+        helper.assertTrue(timer.cyclePeriod() == 80,
+                "The first interval adjustment must advance from forty to eighty ticks");
+        helper.assertTrue(timer.getTicksUntilPulse() == 80,
                 "Changing the interval must restart the pulse phase using the new period");
         helper.succeed();
+    }
+
+    @GameTest(template = "empty", templateNamespace = "minecraft", timeoutTicks = 120)
+    public static void timerPausesWhileItsRearInputIsPowered(GameTestHelper helper) {
+        BlockPos timerPos = new BlockPos(3, 1, 3);
+        BlockPos rearInputPos = new BlockPos(3, 1, 4);
+        helper.setBlock(new BlockPos(3, 0, 3), Blocks.STONE);
+        helper.setBlock(timerPos, ModContent.TIMER.get().defaultBlockState()
+                .setValue(TimerBlock.FACING, Direction.NORTH));
+        helper.setBlock(rearInputPos, Blocks.REDSTONE_BLOCK);
+
+        BlockEntity blockEntity = helper.getLevel().getBlockEntity(helper.absolutePos(timerPos));
+        helper.assertTrue(blockEntity instanceof TimerBlockEntity,
+                "The Timer must create its block entity before testing the stop input");
+        TimerBlockEntity timer = (TimerBlockEntity) blockEntity;
+
+        helper.runAfterDelay(45, () -> {
+            helper.assertTrue(!helper.getBlockState(timerPos).getValue(BlockStateProperties.POWERED),
+                    "A powered rear input must hold the Timer stopped");
+            helper.assertTrue(timer.getTicksUntilPulse() == TimerBlockEntity.DEFAULT_PERIOD_TICKS,
+                    "The Timer countdown must pause while its stop input is powered");
+
+            helper.setBlock(rearInputPos, Blocks.AIR);
+            helper.runAfterDelay(39, () -> {
+                helper.assertTrue(!helper.getBlockState(timerPos).getValue(BlockStateProperties.POWERED),
+                        "The Timer must resume from its saved remaining interval");
+                helper.runAfterDelay(2, () -> {
+                    helper.assertTrue(helper.getBlockState(timerPos).getValue(BlockStateProperties.POWERED),
+                            "The Timer must pulse after the remaining interval elapses");
+                    helper.succeed();
+                });
+            });
+        });
     }
 
     @GameTest(template = "empty", templateNamespace = "minecraft", timeoutTicks = 300)

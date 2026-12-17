@@ -2,6 +2,7 @@ package com.kjelbotn.redpower.content.block.entity;
 
 import com.kjelbotn.redpower.content.ModBlockEntities;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -14,7 +15,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
  */
 public final class TimerBlockEntity extends BlockEntity {
     private static final int[] PERIOD_PRESETS = {10, 20, 40, 80, 160, 320};
-    public static final int DEFAULT_PERIOD_TICKS = 20;
+    public static final int DEFAULT_PERIOD_TICKS = 40;
     public static final int PULSE_WIDTH_TICKS = 2;
 
     private int periodTicks = DEFAULT_PERIOD_TICKS;
@@ -59,6 +60,36 @@ public final class TimerBlockEntity extends BlockEntity {
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, BlockEntity blockEntity) {
         if (!(blockEntity instanceof TimerBlockEntity timer) || level.isClientSide) {
+            return;
+        }
+
+        Direction back = state.getValue(com.kjelbotn.redpower.content.block.TimerBlock.FACING).getOpposite();
+        boolean stoppedByRedstone = level.getSignal(pos.relative(back), back) > 0;
+        if (stoppedByRedstone) {
+            boolean wasPulsing = timer.pulseTicksRemaining > 0
+                    || state.getValue(BlockStateProperties.POWERED);
+            timer.pulseTicksRemaining = 0;
+            if (state.getValue(BlockStateProperties.POWERED)) {
+                level.setBlock(pos, state.setValue(BlockStateProperties.POWERED, false), 3);
+            }
+            if (wasPulsing) {
+                timer.setChanged();
+            }
+            return;
+        }
+
+        Direction back = state.getValue(com.kjelbotn.redpower.content.block.TimerBlock.FACING).getOpposite();
+        boolean stoppedByRedstone = level.getSignal(pos.relative(back), back) > 0;
+        if (stoppedByRedstone) {
+            boolean wasPulsing = timer.pulseTicksRemaining > 0
+                    || state.getValue(BlockStateProperties.POWERED);
+            timer.pulseTicksRemaining = 0;
+            if (state.getValue(BlockStateProperties.POWERED)) {
+                level.setBlock(pos, state.setValue(BlockStateProperties.POWERED, false), 3);
+            }
+            if (wasPulsing || level.getGameTime() % 20 == 0) {
+                timer.setChanged();
+            }
             return;
         }
 
