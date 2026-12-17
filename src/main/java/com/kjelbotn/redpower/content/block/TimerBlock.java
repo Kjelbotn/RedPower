@@ -23,6 +23,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -35,12 +36,13 @@ import org.jetbrains.annotations.Nullable;
  */
 public final class TimerBlock extends BaseEntityBlock {
     public static final MapCodec<TimerBlock> CODEC = simpleCodec(TimerBlock::new);
+    public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final VoxelShape SHAPE = Block.box(2, 0, 2, 14, 6, 14);
 
     public TimerBlock(Properties properties) {
         super(properties);
         registerDefaultState(stateDefinition.any()
-                .setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.NORTH)
+                .setValue(FACING, Direction.NORTH)
                 .setValue(BlockStateProperties.POWERED, false));
     }
 
@@ -66,7 +68,7 @@ public final class TimerBlock extends BaseEntityBlock {
             return null;
         }
         return defaultBlockState().setValue(
-                BlockStateProperties.HORIZONTAL_FACING,
+                FACING,
                 context.getHorizontalDirection().getOpposite());
     }
 
@@ -100,7 +102,7 @@ public final class TimerBlock extends BaseEntityBlock {
     @Override
     public int getSignal(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
         return state.getValue(BlockStateProperties.POWERED)
-                && direction == state.getValue(BlockStateProperties.HORIZONTAL_FACING).getOpposite() ? 15 : 0;
+                && direction == state.getValue(FACING).getOpposite() ? 15 : 0;
     }
 
     @Override
@@ -142,6 +144,6 @@ public final class TimerBlock extends BaseEntityBlock {
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(BlockStateProperties.HORIZONTAL_FACING, BlockStateProperties.POWERED);
+        builder.add(FACING, BlockStateProperties.POWERED);
     }
 }
