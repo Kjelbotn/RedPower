@@ -58,6 +58,8 @@
   "block.redpower.pulse_former": "Pulsformer",
   "block.redpower.synchronizer": "Synkronisator",
   "block.redpower.counter": "Teller",
+  "block.redpower.pneumatic_tube": "Trykkluftrør",
+  "block.redpower.transposer": "Transposer",
   "message.redpower.counter.setting": "Teller %s: %s (antall: %s)",
   "message.redpower.counter.maximum": "Maksimum",
   "message.redpower.counter.increment": "Økning",

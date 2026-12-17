@@ -58,6 +58,8 @@
   "block.redpower.pulse_former": "Pulse Former",
   "block.redpower.synchronizer": "Synchronizer",
   "block.redpower.counter": "Counter",
+  "block.redpower.pneumatic_tube": "Pneumatic Tube",
+  "block.redpower.transposer": "Transposer",
   "message.redpower.counter.setting": "Counter %s: %s (count: %s)",
   "message.redpower.counter.maximum": "Maximum",
   "message.redpower.counter.increment": "Increment",

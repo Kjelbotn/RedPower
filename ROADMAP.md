@@ -41,7 +41,8 @@
 - [ ] Rotation, placement, edge-case and chunk-boundary tests
 
 ## Phase 3 — Mechanical transport
-- [ ] Pneumatic tube network
+- [x] Initial Pneumatic Tube network and Transposer item routing through NeoForge inventory capabilities
+- [ ] Pneumatic tube item animation and in-flight queue persistence
 - [ ] Connection and routing rules
 - [ ] Item insertion/extraction/filtering/sorting
 - [ ] Transposers, Filters and Sorting Machine behavior

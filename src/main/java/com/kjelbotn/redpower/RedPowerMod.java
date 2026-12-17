@@ -1,6 +1,7 @@
 package com.kjelbotn.redpower;
 
 import com.kjelbotn.redpower.content.ModContent;
+import com.kjelbotn.redpower.content.ModCapabilities;
 import com.kjelbotn.redpower.content.ModBlockEntities;
 import com.kjelbotn.redpower.content.ModMenus;
 import net.neoforged.bus.api.IEventBus;
@@ -17,6 +18,7 @@ public final class RedPowerMod {
         ModContent.register(modEventBus);
         ModBlockEntities.register(modEventBus);
         ModMenus.register(modEventBus);
+        modEventBus.addListener(ModCapabilities::register);
         LOGGER.info("RedPower Reborn Core registries attached.");
     }
 }

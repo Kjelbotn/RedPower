@@ -14,6 +14,8 @@ import com.kjelbotn.redpower.content.block.RSLatchBlock;
 import com.kjelbotn.redpower.content.block.PulseFormerBlock;
 import com.kjelbotn.redpower.content.block.SynchronizerBlock;
 import com.kjelbotn.redpower.content.block.CounterBlock;
+import com.kjelbotn.redpower.content.block.PneumaticTubeBlock;
+import com.kjelbotn.redpower.content.block.TransposerBlock;
 import com.kjelbotn.redpower.content.block.StateCellBlock;
 import com.kjelbotn.redpower.content.item.HandsawItem;
 import com.kjelbotn.redpower.content.item.ScrewdriverItem;
@@ -124,6 +126,14 @@ public final class ModContent {
     public static final DeferredItem<BlockItem> NAND_GATE_ITEM = ITEMS.registerSimpleBlockItem("nand_gate", NAND_GATE);
     public static final DeferredItem<BlockItem> NOR_GATE_ITEM = ITEMS.registerSimpleBlockItem("nor_gate", NOR_GATE);
     public static final DeferredItem<BlockItem> NOT_GATE_ITEM = ITEMS.registerSimpleBlockItem("not_gate", NOT_GATE);
+    public static final DeferredBlock<PneumaticTubeBlock> PNEUMATIC_TUBE = BLOCKS.registerBlock(
+            "pneumatic_tube", PneumaticTubeBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_BLUE).strength(0.3F).noOcclusion());
+    public static final DeferredItem<BlockItem> PNEUMATIC_TUBE_ITEM = ITEMS.registerSimpleBlockItem("pneumatic_tube", PNEUMATIC_TUBE);
+    public static final DeferredBlock<TransposerBlock> TRANSPOSER = BLOCKS.registerBlock(
+            "transposer", TransposerBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(2.5F, 4.0F).noOcclusion());
+    public static final DeferredItem<BlockItem> TRANSPOSER_ITEM = ITEMS.registerSimpleBlockItem("transposer", TRANSPOSER);
     public static final DeferredBlock<CounterBlock> COUNTER = BLOCKS.registerBlock(
             "counter", CounterBlock::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(1.0F).noOcclusion());
@@ -261,6 +271,8 @@ public final class ModContent {
                         output.accept(PULSE_FORMER_ITEM.get());
                         output.accept(SYNCHRONIZER_ITEM.get());
                         output.accept(COUNTER_ITEM.get());
+                        output.accept(PNEUMATIC_TUBE_ITEM.get());
+                        output.accept(TRANSPOSER_ITEM.get());
                         output.accept(TIMER_ITEM.get());
                         output.accept(SEQUENCER_ITEM.get());
                         output.accept(STATE_CELL_ITEM.get());
