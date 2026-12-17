@@ -127,7 +127,11 @@ public class RedAlloyWireBlock extends Block {
         return shape;
     }
 
-    protected boolean connectsTo(BlockState otherState) {\n        return otherState.is(this);\n    }\n\n    private void updatePower(Level level, BlockPos pos) {
+    protected boolean connectsTo(BlockState otherState) {
+        return otherState.is(this);
+    }
+
+    private void updatePower(Level level, BlockPos pos) {
         BlockState state = level.getBlockState(pos);
         if (!state.is(this)) {
             return;
@@ -150,6 +154,11 @@ public class RedAlloyWireBlock extends Block {
         if (state.getValue(BlockStateProperties.POWER) != next) {
             level.setBlock(pos, state.setValue(BlockStateProperties.POWER, next), 3);
         }
+    }
+
+    @Override
+    public List<ItemStack> getDrops(BlockState state, LootParams.Builder builder) {
+        return List.of(new ItemStack(this));
     }
 
     @Override
