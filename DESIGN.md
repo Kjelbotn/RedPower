@@ -59,3 +59,11 @@ Resource IDs use the `redpower` namespace.
 - AND requires both side inputs, OR accepts either, XOR accepts exactly one, and NOT inverts the left input only.
 - Gate state is recomputed on neighbor changes by the logical server.
 - These are foundational combinational gates; timers, pulse shaping, latches, bundled buses and compact multipart gate assemblies remain future work.
+
+ 
+## Mekanism redstone interoperability
+- RedPower wires and logic gates expose their output through Minecraft's standard redstone signal methods; they do not depend on Mekanism classes or require Mekanism to be installed.
+- Mekanism 1.21.x machine redstone control checks the vanilla neighbor-signal API (Level.hasNeighborSignal); bounding-block handling also reads Level.getBestNeighborSignal. RedPower output must therefore be visible to both methods.
+- Regression tests assert both boolean redstone detection and the exact 0–15 level at an adjacent machine position. A separate test checks a directional gate output into that same API surface.
+- Reference implementation: https://github.com/mekanism/Mekanism/blob/1.21.x/src/main/java/mekanism/common/tile/base/TileEntityMekanism.java and https://github.com/mekanism/Mekanism/blob/1.21.x/src/main/java/mekanism/common/tile/TileEntityBoundingBlock.java.
+- This is redstone-control compatibility, not yet Mekanism energy-cable compatibility. FE/Joule energy transfer remains a separate future integration.

@@ -146,7 +146,7 @@ public class RedAlloyWireBlock extends Block {
                         ? Math.max(0, neighbor.getValue(BlockStateProperties.POWER) - 1)
                         : 0;
             } else {
-                candidate = level.getSignal(neighborPos, direction.getOpposite());
+                candidate = level.getSignal(neighborPos, direction);
             }
             strongest = Math.max(strongest, candidate);
         }

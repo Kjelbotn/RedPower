@@ -8,7 +8,7 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Mirror;
-import net.minecraft.world.level.Rotation;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -70,7 +70,7 @@ public final class LogicGateBlock extends Block {
 
     @Override
     public int getSignal(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-        return state.getValue(BlockStateProperties.POWERED) && direction == state.getValue(FACING) ? 15 : 0;
+        return state.getValue(BlockStateProperties.POWERED) && direction == state.getValue(FACING).getOpposite() ? 15 : 0;
     }
 
     @Override
@@ -124,7 +124,7 @@ public final class LogicGateBlock extends Block {
 
     private static boolean hasInput(Level level, BlockPos pos, Direction direction) {
         BlockPos inputPos = pos.relative(direction);
-        return level.getSignal(inputPos, direction.getOpposite()) > 0;
+        return level.getSignal(inputPos, direction) > 0;
     }
 
     @Override

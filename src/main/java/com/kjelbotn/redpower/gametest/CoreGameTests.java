@@ -147,7 +147,7 @@ public final class CoreGameTests {
                 helper.assertTrue(state.getValue(BlockStateProperties.POWERED),
                         "An AND gate must turn on when both side inputs are powered");
                 helper.assertTrue(ModContent.AND_GATE.get().getSignal(state, helper.getLevel(),
-                                helper.absolutePos(gatePos), Direction.NORTH) == 15,
+                                helper.absolutePos(gatePos), Direction.SOUTH) == 15,
                         "A powered gate must emit full signal toward its front");
                 helper.succeed();
             });
@@ -202,6 +202,45 @@ public final class CoreGameTests {
                         "A NOT gate must switch off when its left input is powered");
                 helper.succeed();
             });
+        });
+    }
+
+    @GameTest(template = "empty", templateNamespace = "minecraft", timeoutTicks = 60)
+    public static void redAlloyWireProvidesMekanismCompatibleRedstoneInput(GameTestHelper helper) {
+        BlockPos wirePos = new BlockPos(2, 1, 2);
+        BlockPos machinePos = new BlockPos(3, 1, 2);
+        helper.setBlock(new BlockPos(2, 0, 2), Blocks.STONE);
+        helper.setBlock(wirePos, ModContent.RED_ALLOY_WIRE.get().defaultBlockState()
+                .setValue(BlockStateProperties.POWER, 12));
+        helper.setBlock(machinePos, Blocks.IRON_BLOCK);
+
+        helper.runAfterDelay(2, () -> {
+            BlockPos absoluteMachinePos = helper.absolutePos(machinePos);
+            helper.assertTrue(helper.getLevel().hasNeighborSignal(absoluteMachinePos),
+                    "A Mekanism-style machine must detect RedPower wire through vanilla hasNeighborSignal");
+            helper.assertTrue(helper.getLevel().getBestNeighborSignal(absoluteMachinePos) == 12,
+                    "A Mekanism-style machine must receive the wire actual 0-15 signal strength");
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = "empty", templateNamespace = "minecraft", timeoutTicks = 60)
+    public static void logicGateCanControlMekanismCompatibleMachineInput(GameTestHelper helper) {
+        BlockPos gatePos = new BlockPos(3, 1, 3);
+        BlockPos machinePos = new BlockPos(3, 1, 2);
+        helper.setBlock(new BlockPos(3, 0, 3), Blocks.STONE);
+        helper.setBlock(new BlockPos(2, 1, 3), Blocks.REDSTONE_BLOCK);
+        helper.setBlock(new BlockPos(4, 1, 3), Blocks.REDSTONE_BLOCK);
+        helper.setBlock(gatePos, ModContent.AND_GATE.get().defaultBlockState()
+                .setValue(LogicGateBlock.FACING, Direction.NORTH));
+        helper.setBlock(machinePos, Blocks.IRON_BLOCK);
+
+        helper.runAfterDelay(3, () -> {
+            helper.assertTrue(helper.getLevel().hasNeighborSignal(helper.absolutePos(machinePos)),
+                    "A powered RedPower logic gate must be visible to Mekanism-style redstone control");
+            helper.assertTrue(helper.getLevel().getBestNeighborSignal(helper.absolutePos(machinePos)) == 15,
+                    "A logic gate must deliver full-strength control signal toward its output face");
+            helper.succeed();
         });
     }
 

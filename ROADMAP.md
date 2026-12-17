@@ -25,6 +25,7 @@
 - [ ] Network topology, insulated signal isolation and chunk-boundary behavior
 - [x] Basic AND, OR, XOR and NOT gates with directional inputs and outputs
 - [ ] Compact gate integration and edge-case circuit tests
+- [x] Vanilla redstone interoperability for Mekanism machine control (neighbor signal APIs)
 - [ ] Timers, sequencers and lamps
 - [ ] Rotation, placement, edge-case and chunk-boundary tests
 
