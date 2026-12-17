@@ -37,3 +37,10 @@ Package root: `com.kjelbotn.redpower`.
 - `gametest`: server-side behavioral tests.
 
 Resource IDs use the `redpower` namespace.
+ 
+## Red Alloy Wire — initial behavior
+- Wire cells are floor-mounted and connect visually to same-level horizontal Red Alloy Wire neighbors.
+- Each wire cell stores a 0–15 power value in block state. The server derives that value from adjacent external redstone signals or neighboring wire cells.
+- Power loses one level across each neighboring wire cell, and wire output is available to vanilla redstone consumers.
+- Removing a source must eventually clear the entire downstream run; regression coverage exercises a three-cell line.
+- The initial implementation does not yet include insulated crossovers, bundled cables, side-mounted wire, chunk-edge topology reconciliation or network-wide optimized propagation.

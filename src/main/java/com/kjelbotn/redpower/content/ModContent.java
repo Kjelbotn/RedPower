@@ -3,6 +3,7 @@ package com.kjelbotn.redpower.content;
 import com.kjelbotn.redpower.RedPowerMod;
 import com.kjelbotn.redpower.content.block.AlloyFurnaceBlock;
 import com.kjelbotn.redpower.content.block.MicroblockCoverBlock;
+import com.kjelbotn.redpower.content.block.RedAlloyWireBlock;
 import com.kjelbotn.redpower.content.item.HandsawItem;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -85,6 +86,10 @@ public final class ModContent {
             "microblock_cover", MicroblockCoverBlock::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(0.5F, 0.5F).noOcclusion());
     public static final DeferredItem<BlockItem> MICROBLOCK_COVER_ITEM = ITEMS.registerSimpleBlockItem("microblock_cover", MICROBLOCK_COVER);
+    public static final DeferredBlock<Block> RED_ALLOY_WIRE = BLOCKS.registerBlock(
+            "red_alloy_wire", RedAlloyWireBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(0.2F).noCollission().noOcclusion());
+    public static final DeferredItem<BlockItem> RED_ALLOY_WIRE_ITEM = ITEMS.registerSimpleBlockItem("red_alloy_wire", RED_ALLOY_WIRE);
 
     // Decorative stone families.
     public static final DeferredBlock<Block> MARBLE = solid("marble", MapColor.QUARTZ, 1.5F);
@@ -134,6 +139,7 @@ public final class ModContent {
                         output.accept(ALLOY_FURNACE_ITEM.get());
                         output.accept(HANDSAW.get());
                         output.accept(MICROBLOCK_COVER_ITEM.get());
+                        output.accept(RED_ALLOY_WIRE_ITEM.get());
 
                         output.accept(NIKOLITE.get());
                         output.accept(NIKOLITE_ORE.get());

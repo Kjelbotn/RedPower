@@ -20,9 +20,10 @@ This is a community project and is not affiliated with or endorsed by the origin
 - Datapack-driven shapeless recipes for Brass, Red Alloy and Blue Alloy. Alloy recipes are deliberately isolated under the `redpower:alloy/` recipe ID path so unrelated vanilla crafting recipes cannot run in the machine.
 - Alloy Furnace crafting recipe: eight bricks in a ring.
 - Durable Handsaw with one durability consumed per crafting cut and a breakable crafting remainder.
-- First placeable stone microblock cover: six face orientations, one-eighth-block collision geometry, loot and a Handsaw recipe producing eight covers.
+- First placeable stone microblock cover: six face orientations, one-eighth-block collision geometry, face-count-aware drops and a Handsaw recipe producing eight covers.
+- Red Alloy Wire: floor-mounted connections, server-authoritative 0–15 signal storage, vanilla redstone input/output and one-level attenuation per connected wire cell.
 
-**Status: early development. Not a complete or release-ready recreation.** The Alloy Furnace has dedicated-server GameTests for registration and brass processing. The first Handsaw and one-eighth-thick stone-cover system are implemented with GameTest coverage. Six face covers can coexist in one microblock cell with combined collision geometry. Embedding parts into arbitrary host blocks, mixed materials, full microblock selection and lighting behavior remain outstanding. Current textures and GUI panel are temporary vanilla/primitive placeholders, not final original artwork.
+**Status: early development. Not a complete or release-ready recreation.** The Alloy Furnace has dedicated-server GameTests for registration and brass processing. The first Handsaw and one-eighth-thick stone-cover system are implemented with GameTest coverage. Six face covers can coexist in one microblock cell with combined collision geometry and each occupied face is returned when the cell is broken. Red Alloy Wire currently supports floor-mounted horizontal runs and diminishing signal transmission; insulated crossings, bundled cables, complex multipart placement, arbitrary host-block embedding, mixed microblock materials, precise microblock selection and lighting behavior remain outstanding. Current textures and GUI panel are temporary vanilla/primitive placeholders, not final original artwork.
 
 ## Fidelity approach
 - Reproduce documented original behavior where it can be independently specified.

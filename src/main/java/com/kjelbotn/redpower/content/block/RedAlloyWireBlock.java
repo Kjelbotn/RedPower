@@ -1,0 +1,151 @@
+package com.kjelbotn.redpower.content.block;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.EnumMap;
+import java.util.Map;
+
+/**
+ * Red Alloy Wire carries a diminishing redstone signal through connected wire
+ * cells. Power is stored in block state and recalculated by the logical server.
+ *
+ * This first pass supports floor-mounted horizontal runs. Insulated crossings,
+ * bundled cables and side-mounted routing are separate systems.
+ */
+public final class RedAlloyWireBlock extends Block {
+    public static final BooleanProperty NORTH = BooleanProperty.create("north");
+    public static final BooleanProperty EAST = BooleanProperty.create("east");
+    public static final BooleanProperty SOUTH = BooleanProperty.create("south");
+    public static final BooleanProperty WEST = BooleanProperty.create("west");
+
+    private static final Map<Direction, BooleanProperty> CONNECTIONS = new EnumMap<>(Direction.class);
+    private static final Map<Direction, VoxelShape> ARMS = new EnumMap<>(Direction.class);
+    private static final VoxelShape CENTER = Block.box(6, 0, 6, 10, 1, 10);
+    static {
+        CONNECTIONS.put(Direction.NORTH, NORTH);
+        CONNECTIONS.put(Direction.EAST, EAST);
+        CONNECTIONS.put(Direction.SOUTH, SOUTH);
+        CONNECTIONS.put(Direction.WEST, WEST);
+        ARMS.put(Direction.NORTH, Block.box(7, 0, 0, 9, 1, 8));
+        ARMS.put(Direction.EAST, Block.box(8, 0, 7, 16, 1, 9));
+        ARMS.put(Direction.SOUTH, Block.box(7, 0, 8, 9, 1, 16));
+        ARMS.put(Direction.WEST, Block.box(0, 0, 7, 8, 1, 9));
+    }
+
+    public RedAlloyWireBlock(Properties properties) {
+        super(properties);
+        registerDefaultState(stateDefinition.any()
+                .setValue(NORTH, false).setValue(EAST, false)
+                .setValue(SOUTH, false).setValue(WEST, false)
+                .setValue(BlockStateProperties.POWER, 0));
+    }
+
+    @Override
+    public @Nullable BlockState getStateForPlacement(BlockPlaceContext context) {
+        BlockPos pos = context.getClickedPos();
+        if (!canSurvive(defaultBlockState(), context.getLevel(), pos)) {
+            return null;
+        }
+        BlockState state = defaultBlockState();
+        for (Direction direction : Direction.Plane.HORIZONTAL) {
+            state = state.setValue(CONNECTIONS.get(direction),
+                    context.getLevel().getBlockState(pos.relative(direction)).is(this));
+        }
+        return state;
+    }
+
+    @Override
+    public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
+        BlockPos support = pos.below();
+        return level.getBlockState(support).isFaceSturdy(level, support, Direction.UP);
+    }
+
+    @Override
+    public BlockState updateShape(BlockState state, Direction direction, BlockState neighborState,
+                                  LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
+        if (direction == Direction.DOWN && !canSurvive(state, level, pos)) {
+            return Blocks.AIR.defaultBlockState();
+        }
+        BooleanProperty connection = CONNECTIONS.get(direction);
+        return connection == null ? state : state.setValue(connection, neighborState.is(this));
+    }
+
+    @Override
+    public void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
+        super.onPlace(state, level, pos, oldState, movedByPiston);
+        if (!level.isClientSide && oldState.getBlock() != this) {
+            updatePower(level, pos);
+        }
+    }
+
+    @Override
+    public void neighborChanged(BlockState state, Level level, BlockPos pos, Block neighborBlock,
+                                BlockPos neighborPos, boolean movedByPiston) {
+        super.neighborChanged(state, level, pos, neighborBlock, neighborPos, movedByPiston);
+        if (!level.isClientSide) {
+            updatePower(level, pos);
+        }
+    }
+
+    @Override
+    public boolean isSignalSource(BlockState state) {
+        return true;
+    }
+
+    @Override
+    public int getSignal(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
+        return state.getValue(BlockStateProperties.POWER);
+    }
+
+    @Override
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        VoxelShape shape = CENTER;
+        for (Direction direction : Direction.Plane.HORIZONTAL) {
+            if (state.getValue(CONNECTIONS.get(direction))) {
+                shape = Shapes.or(shape, ARMS.get(direction));
+            }
+        }
+        return shape;
+    }
+
+    private void updatePower(Level level, BlockPos pos) {
+        BlockState state = level.getBlockState(pos);
+        if (!state.is(this)) {
+            return;
+        }
+        int strongest = 0;
+        for (Direction direction : Direction.values()) {
+            BlockPos neighborPos = pos.relative(direction);
+            BlockState neighbor = level.getBlockState(neighborPos);
+            int candidate = neighbor.is(this)
+                    ? Math.max(0, neighbor.getValue(BlockStateProperties.POWER) - 1)
+                    : level.getSignal(neighborPos, direction.getOpposite());
+            strongest = Math.max(strongest, candidate);
+        }
+        int next = Math.max(0, Math.min(15, strongest));
+        if (state.getValue(BlockStateProperties.POWER) != next) {
+            level.setBlock(pos, state.setValue(BlockStateProperties.POWER, next), 3);
+        }
+    }
+
+    @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        builder.add(NORTH, EAST, SOUTH, WEST, BlockStateProperties.POWER);
+    }
+}

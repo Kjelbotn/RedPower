@@ -18,10 +18,11 @@
 - [ ] Multiplayer and save/load tests
 
 ## Phase 2 — Digital
-- [ ] Red Alloy Wire
+- [x] Red Alloy Wire (floor-mounted runs, 0–15 signal levels, one-step attenuation and source-removal regression test)
 - [ ] Insulated wire variants
 - [ ] Bundled and jacketed cable
-- [ ] Signal propagation/update semantics
+- [x] Basic Red Alloy Wire signal propagation and update semantics
+- [ ] Network topology, insulated signal isolation and chunk-boundary behavior
 - [ ] Logic gates and compact circuits
 - [ ] Timers, sequencers and lamps
 - [ ] Rotation, placement, edge-case and chunk-boundary tests
