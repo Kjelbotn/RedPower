@@ -115,6 +115,15 @@ public class RedAlloyWireBlock extends Block {
     public int getSignal(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
         return state.getValue(BlockStateProperties.POWER);
     }
+    /**
+     * Expose the same strength as a direct signal as well as a neighbor signal.
+     * This keeps Red Alloy Wire usable by vanilla redstone consumers and
+     * machines (including Mekanism) that query neighboring block power.
+     */
+    @Override
+    public int getDirectSignal(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
+        return getSignal(state, level, pos, direction);
+    }
 
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {

@@ -46,3 +46,10 @@ This is a community project and is not affiliated with or endorsed by the origin
 - Compat: optional integrations with other mods and item/energy APIs.
 
 See [ROADMAP.md](ROADMAP.md), [DESIGN.md](DESIGN.md), and [CONTRIBUTING.md](CONTRIBUTING.md).
+
+
+## Mekanism redstone compatibility
+
+RedPower uses Minecraft's native redstone signal contract rather than depending on Mekanism classes. Mekanism 1.21.x machine tiles sample `Level.hasNeighborSignal(machinePos)` and apply their configured `RedstoneControl` mode. Red Alloy Wire, logic gates, Timer and Sequencer expose their output through the vanilla signal APIs, and dedicated GameTests exercise the same neighbor-signal queries and 0–15 signal strengths. This means the compatibility remains available without Mekanism installed and does not require a special cable or adapter.
+
+To control a Mekanism machine, place a RedPower signal source next to it and set the machine's redstone-control mode in its GUI. `HIGH` runs while powered, `LOW` runs while unpowered, and `PULSE` reacts to a rising edge. `DISABLED` ignores redstone control.

@@ -97,3 +97,10 @@ Resource IDs use the `redpower` namespace.
 - Both variants use a color-specific casing, but emit ordinary white Minecraft block light at level 15 while lit; their light color does not follow the casing dye.
 - The reconstructed Lumar recipe uses redstone dust, glowstone dust and matching dye; lamp recipes use two matching Lumar, glass panes and either redstone dust or a redstone torch for the inverted variant.
 - Fixture and Cage Lamp shapes are not implemented yet.
+
+
+## Mekanism interoperability contract
+- No mandatory Mekanism compile-time or runtime dependency is used.
+- Mekanism 1.21.x `TileEntityMekanism.updatePower()` samples `level.hasNeighborSignal(getBlockPos())`; `isRedstoneActivated()` applies DISABLED, HIGH, LOW or PULSE behavior to that state.
+- RedPower signal sources must be visible through vanilla `getSignal`, neighbor updates and 0–15 signal queries. Red Alloy Wire also exposes a matching direct signal for consumers using `getDirectSignalTo`.
+- GameTests verify Red Alloy Wire, logic gate, Timer and Sequencer outputs through vanilla neighbor-signal queries; no Mekanism classes are loaded by RedPower's common code.

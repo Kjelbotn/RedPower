@@ -286,6 +286,8 @@ public final class CoreGameTests {
                     "A Mekanism-style machine must detect RedPower wire through vanilla hasNeighborSignal");
             helper.assertTrue(helper.getLevel().getBestNeighborSignal(absoluteMachinePos) == 12,
                     "A Mekanism-style machine must receive the wire actual 0-15 signal strength");
+            helper.assertTrue(helper.getLevel().getDirectSignalTo(absoluteMachinePos) == 12,
+                    "Red Alloy Wire must also expose its power as a direct signal to adjacent consumers");
             helper.succeed();
         });
     }
