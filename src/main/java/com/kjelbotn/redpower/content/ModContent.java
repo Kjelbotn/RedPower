@@ -10,6 +10,7 @@ import com.kjelbotn.redpower.content.block.TimerBlock;
 import com.kjelbotn.redpower.content.block.SequencerBlock;
 import com.kjelbotn.redpower.content.block.RedPowerLampBlock;
 import com.kjelbotn.redpower.content.block.ToggleLatchBlock;
+import com.kjelbotn.redpower.content.block.StateCellBlock;
 import com.kjelbotn.redpower.content.item.HandsawItem;
 import com.kjelbotn.redpower.content.item.ScrewdriverItem;
 import net.minecraft.core.registries.Registries;
@@ -127,6 +128,10 @@ public final class ModContent {
             "timer", TimerBlock::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(1.0F).noOcclusion());
     public static final DeferredItem<BlockItem> TIMER_ITEM = ITEMS.registerSimpleBlockItem("timer", TIMER);
+    public static final DeferredBlock<StateCellBlock> STATE_CELL = BLOCKS.registerBlock(
+            "state_cell", StateCellBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(1.0F).noOcclusion());
+    public static final DeferredItem<BlockItem> STATE_CELL_ITEM = ITEMS.registerSimpleBlockItem("state_cell", STATE_CELL);
     public static final DeferredBlock<SequencerBlock> SEQUENCER = BLOCKS.registerBlock(
             "sequencer", SequencerBlock::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(1.0F).noOcclusion());
@@ -234,6 +239,7 @@ public final class ModContent {
                         output.accept(TOGGLE_LATCH_ITEM.get());
                         output.accept(TIMER_ITEM.get());
                         output.accept(SEQUENCER_ITEM.get());
+                        output.accept(STATE_CELL_ITEM.get());
                         LUMAR_ITEMS.values().forEach(item -> output.accept(item.get()));
                         LAMPS.values().forEach(item -> output.accept(item.get()));
                         INVERTED_LAMPS.values().forEach(item -> output.accept(item.get()));

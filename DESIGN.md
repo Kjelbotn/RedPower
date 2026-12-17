@@ -116,3 +116,9 @@ Resource IDs use the `redpower` namespace.
 - Vanilla redstone consumers receive a 0–15 value using the 17:1 conversion scale, preserving Minecraft and Mekanism interoperability.
 - Uninsulated wire can connect to any insulated color. Insulated wires connect to uninsulated wire or a matching insulated color, but do not bridge different insulated colors.
 - Tests cover full-range attenuation, signal conversion and a mixed uninsulated/insulated cable run.
+## State Cell
+- The facing side is the input, the left side is the sustained primary output, and the rear side is the completion-pulse output.
+- While input is high, the primary output is held high and the trailing countdown is reset.
+- When input falls, the primary output remains high for the selected interval. Reasserting input before expiry resets the interval and suppresses completion.
+- At expiry, the primary output turns off and the rear output emits a two-tick pulse.
+- The interval, remaining countdown, input latch and completion pulse state are saved in the block entity. Outputs use vanilla redstone signals and can control Mekanism machines.

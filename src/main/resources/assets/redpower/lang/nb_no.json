@@ -53,6 +53,8 @@
   "block.redpower.red_alloy_wire": "Rød legeringsledning",
   "block.redpower.not_gate": "IKKE-port",
   "block.redpower.toggle_latch": "Vippelås",
+  "block.redpower.state_cell": "Tilstandscelle",
+  "message.redpower.state_cell_interval": "Tilstandscellens holdetid: %s ticks",
   "block.redpower.timer": "RedPower-timer",
   "block.redpower.sequencer": "Sekvenser",
   "message.redpower.sequencer_interval": "Sekvensintervall: %s ticks",

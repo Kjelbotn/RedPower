@@ -6,9 +6,11 @@ import com.kjelbotn.redpower.content.item.ScrewdriverItem;
 import com.kjelbotn.redpower.content.block.entity.AlloyFurnaceBlockEntity;
 import com.kjelbotn.redpower.content.block.entity.TimerBlockEntity;
 import com.kjelbotn.redpower.content.block.entity.SequencerBlockEntity;
+import com.kjelbotn.redpower.content.block.entity.StateCellBlockEntity;
 import com.kjelbotn.redpower.content.block.MicroblockCoverBlock;
 import com.kjelbotn.redpower.content.block.LogicGateBlock;
 import com.kjelbotn.redpower.content.block.ToggleLatchBlock;
+import com.kjelbotn.redpower.content.block.StateCellBlock;
 import com.kjelbotn.redpower.content.block.TimerBlock;
 import com.kjelbotn.redpower.content.block.SequencerBlock;
 import com.kjelbotn.redpower.content.block.RedAlloyWireBlock;
@@ -579,6 +581,59 @@ public final class CoreGameTests {
         });
     }
 
+    @GameTest(template = "empty", templateNamespace = "minecraft", timeoutTicks = 100)
+    public static void stateCellHoldsPrimaryOutputThenEmitsMekanismCompatibleFinishPulse(GameTestHelper helper) {
+        BlockPos cellPos = new BlockPos(3, 1, 3);
+        BlockPos inputPos = cellPos.relative(Direction.NORTH);
+        BlockPos primaryMachinePos = cellPos.relative(Direction.WEST);
+        BlockPos finishMachinePos = cellPos.relative(Direction.SOUTH);
+        helper.setBlock(new BlockPos(3, 0, 3), Blocks.STONE);
+        helper.setBlock(cellPos, ModContent.STATE_CELL.get().defaultBlockState()
+                .setValue(StateCellBlock.FACING, Direction.NORTH));
+        helper.setBlock(primaryMachinePos, Blocks.IRON_BLOCK);
+        helper.setBlock(finishMachinePos, Blocks.IRON_BLOCK);
+        helper.setBlock(inputPos, Blocks.REDSTONE_BLOCK);
+        BlockEntity entity = helper.getLevel().getBlockEntity(helper.absolutePos(cellPos));
+        helper.assertTrue(entity instanceof StateCellBlockEntity, "The State Cell must create its block entity");
+        helper.runAfterDelay(3, () -> {
+            helper.assertTrue(helper.getBlockState(cellPos).getValue(BlockStateProperties.POWERED),
+                    "The primary output must stay active while the input is powered");
+            helper.assertTrue(helper.getLevel().hasNeighborSignal(helper.absolutePos(primaryMachinePos))
+                            && helper.getLevel().getBestNeighborSignal(helper.absolutePos(primaryMachinePos)) == 15,
+                    "The primary output must be visible to Mekanism-style redstone control");
+            helper.assertTrue(helper.getLevel().getBestNeighborSignal(helper.absolutePos(finishMachinePos)) == 0,
+                    "The completion output must remain off while the input is active");
+            helper.setBlock(inputPos, Blocks.AIR);
+            helper.runAfterDelay(StateCellBlockEntity.DEFAULT_PERIOD_TICKS + 1, () -> {
+                helper.assertTrue(!helper.getBlockState(cellPos).getValue(BlockStateProperties.POWERED),
+                        "The primary output must switch off after the trailing hold interval");
+                helper.assertTrue(helper.getBlockState(cellPos).getValue(StateCellBlock.FINISH_PULSE),
+                        "The State Cell must emit a completion pulse when the hold interval expires");
+                helper.assertTrue(helper.getLevel().getBestNeighborSignal(helper.absolutePos(finishMachinePos)) == 15,
+                        "The completion pulse must use vanilla redstone signal APIs for machine compatibility");
+                helper.runAfterDelay(StateCellBlockEntity.FINISH_PULSE_TICKS + 1, () -> {
+                    helper.assertTrue(!helper.getBlockState(cellPos).getValue(StateCellBlock.FINISH_PULSE),
+                            "The completion pulse must return off after two ticks");
+                    helper.succeed();
+                });
+            });
+        });
+    }
+
+    @GameTest(template = "empty", templateNamespace = "minecraft")
+    public static void stateCellCyclesItsSavedHoldInterval(GameTestHelper helper) {
+        BlockPos cellPos = new BlockPos(2, 1, 2);
+        helper.setBlock(new BlockPos(2, 0, 2), Blocks.STONE);
+        helper.setBlock(cellPos, ModContent.STATE_CELL.get().defaultBlockState());
+        BlockEntity entity = helper.getLevel().getBlockEntity(helper.absolutePos(cellPos));
+        helper.assertTrue(entity instanceof StateCellBlockEntity, "The State Cell must create its block entity");
+        StateCellBlockEntity cell = (StateCellBlockEntity) entity;
+        helper.assertTrue(cell.getPeriodTicks() == StateCellBlockEntity.DEFAULT_PERIOD_TICKS,
+                "The State Cell must start with its forty-tick default hold interval");
+        helper.assertTrue(cell.cyclePeriod() == 80, "The interval control must advance to the next preset");
+        helper.assertTrue(cell.getTicksRemaining() == 0, "Changing an idle interval must not start its countdown");
+        helper.succeed();
+    }
     @GameTest(template = "empty", templateNamespace = "minecraft", timeoutTicks = 300)
     public static void alloyFurnaceProcessesBrassRecipe(GameTestHelper helper) {
         BlockPos relativePos = new BlockPos(1, 1, 1);

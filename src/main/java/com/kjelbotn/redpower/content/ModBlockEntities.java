@@ -4,6 +4,7 @@ import com.kjelbotn.redpower.RedPowerMod;
 import com.kjelbotn.redpower.content.block.entity.AlloyFurnaceBlockEntity;
 import com.kjelbotn.redpower.content.block.entity.TimerBlockEntity;
 import com.kjelbotn.redpower.content.block.entity.SequencerBlockEntity;
+import com.kjelbotn.redpower.content.block.entity.StateCellBlockEntity;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.bus.api.IEventBus;
@@ -27,6 +28,11 @@ public final class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SequencerBlockEntity>> SEQUENCER =
             TYPES.register("sequencer", () -> BlockEntityType.Builder
                     .of(SequencerBlockEntity::new, ModContent.SEQUENCER.get())
+                    .build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<StateCellBlockEntity>> STATE_CELL =
+            TYPES.register("state_cell", () -> BlockEntityType.Builder
+                    .of(StateCellBlockEntity::new, ModContent.STATE_CELL.get())
                     .build(null));
 
     private ModBlockEntities() {

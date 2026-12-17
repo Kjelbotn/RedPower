@@ -27,6 +27,7 @@
 - [ ] Network topology, chunk-boundary reconciliation and persistence
 - [x] AND, OR, XOR, XNOR, NAND, NOR and NOT gates with directional inputs and outputs
 - [x] Toggle Latch with rising-edge detection, persistent output and Mekanism-compatible output
+- [x] State Cell with configurable hold interval, sustained output and completion pulse
 - [ ] Compact gate integration and edge-case circuit tests
 - [x] Vanilla redstone interoperability for Mekanism machine control (neighbor signal APIs)
 - [x] Timer with six intervals, two-tick pulses on three sides and rear stop input
