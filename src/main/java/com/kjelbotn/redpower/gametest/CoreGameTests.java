@@ -4,6 +4,7 @@ import com.kjelbotn.redpower.RedPowerMod;
 import com.kjelbotn.redpower.content.ModContent;
 import com.kjelbotn.redpower.content.block.entity.AlloyFurnaceBlockEntity;
 import com.kjelbotn.redpower.content.block.MicroblockCoverBlock;
+import com.kjelbotn.redpower.content.block.LogicGateBlock;
 import net.minecraft.core.Direction;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraft.core.BlockPos;
@@ -126,6 +127,81 @@ public final class CoreGameTests {
             helper.assertTrue(helper.getBlockState(redWire).getValue(BlockStateProperties.POWER) == 0,
                     "A different wire color must not conduct across an insulated crossing");
             helper.succeed();
+        });
+    }
+
+
+    @GameTest(template = "empty", templateNamespace = "minecraft", timeoutTicks = 80)
+    public static void logicGatesEvaluateDirectionalInputs(GameTestHelper helper) {
+        BlockPos gatePos = new BlockPos(3, 1, 3);
+        helper.setBlock(new BlockPos(3, 0, 3), Blocks.STONE);
+        helper.setBlock(new BlockPos(2, 1, 3), Blocks.REDSTONE_BLOCK);
+        helper.setBlock(gatePos, ModContent.AND_GATE.get().defaultBlockState()
+                .setValue(LogicGateBlock.FACING, Direction.NORTH));
+        helper.runAfterDelay(3, () -> {
+            helper.assertTrue(!helper.getBlockState(gatePos).getValue(BlockStateProperties.POWERED),
+                    "An AND gate must remain off with only one active input");
+            helper.setBlock(new BlockPos(4, 1, 3), Blocks.REDSTONE_BLOCK);
+            helper.runAfterDelay(3, () -> {
+                var state = helper.getBlockState(gatePos);
+                helper.assertTrue(state.getValue(BlockStateProperties.POWERED),
+                        "An AND gate must turn on when both side inputs are powered");
+                helper.assertTrue(ModContent.AND_GATE.get().getSignal(state, helper.getLevel(),
+                                helper.absolutePos(gatePos), Direction.NORTH) == 15,
+                        "A powered gate must emit full signal toward its front");
+                helper.succeed();
+            });
+        });
+    }
+
+    @GameTest(template = "empty", templateNamespace = "minecraft", timeoutTicks = 60)
+    public static void orGateActivatesFromEitherInput(GameTestHelper helper) {
+        BlockPos gatePos = new BlockPos(3, 1, 3);
+        helper.setBlock(new BlockPos(3, 0, 3), Blocks.STONE);
+        helper.setBlock(new BlockPos(2, 1, 3), Blocks.REDSTONE_BLOCK);
+        helper.setBlock(gatePos, ModContent.OR_GATE.get().defaultBlockState()
+                .setValue(LogicGateBlock.FACING, Direction.NORTH));
+        helper.runAfterDelay(3, () -> {
+            helper.assertTrue(helper.getBlockState(gatePos).getValue(BlockStateProperties.POWERED),
+                    "An OR gate must activate when either input is powered");
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = "empty", templateNamespace = "minecraft", timeoutTicks = 60)
+    public static void xorGateActivatesForExactlyOneInput(GameTestHelper helper) {
+        BlockPos gatePos = new BlockPos(3, 1, 3);
+        helper.setBlock(new BlockPos(3, 0, 3), Blocks.STONE);
+        helper.setBlock(new BlockPos(2, 1, 3), Blocks.REDSTONE_BLOCK);
+        helper.setBlock(gatePos, ModContent.XOR_GATE.get().defaultBlockState()
+                .setValue(LogicGateBlock.FACING, Direction.NORTH));
+        helper.runAfterDelay(3, () -> {
+            helper.assertTrue(helper.getBlockState(gatePos).getValue(BlockStateProperties.POWERED),
+                    "An XOR gate must activate when exactly one input is powered");
+            helper.setBlock(new BlockPos(4, 1, 3), Blocks.REDSTONE_BLOCK);
+            helper.runAfterDelay(3, () -> {
+                helper.assertTrue(!helper.getBlockState(gatePos).getValue(BlockStateProperties.POWERED),
+                        "An XOR gate must turn off when both inputs are powered");
+                helper.succeed();
+            });
+        });
+    }
+
+    @GameTest(template = "empty", templateNamespace = "minecraft", timeoutTicks = 60)
+    public static void notGateInvertsItsLeftInput(GameTestHelper helper) {
+        BlockPos gatePos = new BlockPos(3, 1, 3);
+        helper.setBlock(new BlockPos(3, 0, 3), Blocks.STONE);
+        helper.setBlock(gatePos, ModContent.NOT_GATE.get().defaultBlockState()
+                .setValue(LogicGateBlock.FACING, Direction.NORTH));
+        helper.runAfterDelay(3, () -> {
+            helper.assertTrue(helper.getBlockState(gatePos).getValue(BlockStateProperties.POWERED),
+                    "A NOT gate must output power when its left input is off");
+            helper.setBlock(new BlockPos(2, 1, 3), Blocks.REDSTONE_BLOCK);
+            helper.runAfterDelay(3, () -> {
+                helper.assertTrue(!helper.getBlockState(gatePos).getValue(BlockStateProperties.POWERED),
+                        "A NOT gate must switch off when its left input is powered");
+                helper.succeed();
+            });
         });
     }
 

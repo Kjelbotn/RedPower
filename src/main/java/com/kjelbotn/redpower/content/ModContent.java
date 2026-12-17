@@ -5,6 +5,7 @@ import com.kjelbotn.redpower.content.block.AlloyFurnaceBlock;
 import com.kjelbotn.redpower.content.block.MicroblockCoverBlock;
 import com.kjelbotn.redpower.content.block.InsulatedRedAlloyWireBlock;
 import com.kjelbotn.redpower.content.block.RedAlloyWireBlock;
+import com.kjelbotn.redpower.content.block.LogicGateBlock;
 import com.kjelbotn.redpower.content.item.HandsawItem;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -96,6 +97,14 @@ public final class ModContent {
             "red_alloy_wire", RedAlloyWireBlock::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(0.2F).noCollission().noOcclusion());
     public static final DeferredItem<BlockItem> RED_ALLOY_WIRE_ITEM = ITEMS.registerSimpleBlockItem("red_alloy_wire", RED_ALLOY_WIRE);
+    public static final DeferredBlock<LogicGateBlock> AND_GATE = registerGate("and_gate", LogicGateBlock.GateType.AND);
+    public static final DeferredBlock<LogicGateBlock> OR_GATE = registerGate("or_gate", LogicGateBlock.GateType.OR);
+    public static final DeferredBlock<LogicGateBlock> XOR_GATE = registerGate("xor_gate", LogicGateBlock.GateType.XOR);
+    public static final DeferredBlock<LogicGateBlock> NOT_GATE = registerGate("not_gate", LogicGateBlock.GateType.NOT);
+    public static final DeferredItem<BlockItem> AND_GATE_ITEM = ITEMS.registerSimpleBlockItem("and_gate", AND_GATE);
+    public static final DeferredItem<BlockItem> OR_GATE_ITEM = ITEMS.registerSimpleBlockItem("or_gate", OR_GATE);
+    public static final DeferredItem<BlockItem> XOR_GATE_ITEM = ITEMS.registerSimpleBlockItem("xor_gate", XOR_GATE);
+    public static final DeferredItem<BlockItem> NOT_GATE_ITEM = ITEMS.registerSimpleBlockItem("not_gate", NOT_GATE);
     public static final Map<DyeColor, DeferredBlock<InsulatedRedAlloyWireBlock>> INSULATED_RED_ALLOY_WIRE_BLOCKS;
     public static final Map<DyeColor, DeferredItem<BlockItem>> INSULATED_RED_ALLOY_WIRE_ITEMS;
 
@@ -165,6 +174,10 @@ public final class ModContent {
                         output.accept(HANDSAW.get());
                         output.accept(MICROBLOCK_COVER_ITEM.get());
                         output.accept(RED_ALLOY_WIRE_ITEM.get());
+                        output.accept(AND_GATE_ITEM.get());
+                        output.accept(OR_GATE_ITEM.get());
+                        output.accept(XOR_GATE_ITEM.get());
+                        output.accept(NOT_GATE_ITEM.get());
                         INSULATED_RED_ALLOY_WIRE_ITEMS.values().forEach(item -> output.accept(item.get()));
 
                         output.accept(NIKOLITE.get());
@@ -191,6 +204,11 @@ public final class ModContent {
                     .build());
 
     private ModContent() {
+    }
+
+    private static DeferredBlock<LogicGateBlock> registerGate(String name, LogicGateBlock.GateType type) {
+        return BLOCKS.registerBlock(name, properties -> new LogicGateBlock(properties, type),
+                BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(0.5F).noOcclusion());
     }
 
     private static DeferredItem<Item> item(String name) {

@@ -51,3 +51,11 @@ Resource IDs use the `redpower` namespace.
 - Insulated wires only connect to another insulated wire with the same dye color. Different colors do not pass signal between one another, even when physically adjacent.
 - Same-color wires retain the base Red Alloy Wire power rules and attenuation.
 - The initial colored-wire models use vanilla wool textures as temporary color placeholders; custom RedPower cable textures remain planned.
+
+ 
+## Digital logic gates — initial behavior
+- AND, OR, XOR and NOT are directional floor-mounted gate blocks.
+- The left and right sides are input faces; output is emitted only toward the facing direction.
+- AND requires both side inputs, OR accepts either, XOR accepts exactly one, and NOT inverts the left input only.
+- Gate state is recomputed on neighbor changes by the logical server.
+- These are foundational combinational gates; timers, pulse shaping, latches, bundled buses and compact multipart gate assemblies remain future work.
