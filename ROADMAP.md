@@ -23,7 +23,7 @@
 - [ ] Bundled and jacketed cable
 - [x] Basic Red Alloy Wire signal propagation and update semantics
 - [ ] Network topology, insulated signal isolation and chunk-boundary behavior
-- [x] Basic AND, OR, XOR and NOT gates with directional inputs and outputs
+- [x] AND, OR, XOR, XNOR, NAND, NOR and NOT gates with directional inputs and outputs
 - [ ] Compact gate integration and edge-case circuit tests
 - [x] Vanilla redstone interoperability for Mekanism machine control (neighbor signal APIs)
 - [x] Timer block with six intervals, saved pulse phase and two-tick output

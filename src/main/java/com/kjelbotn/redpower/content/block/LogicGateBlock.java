@@ -28,7 +28,7 @@ public final class LogicGateBlock extends Block {
     private static final VoxelShape SHAPE = Block.box(1, 0, 1, 15, 4, 15);
 
     public enum GateType {
-        AND, OR, XOR, NOT
+        AND, OR, XOR, XNOR, NAND, NOR, NOT
     }
 
     private final GateType gateType;
@@ -114,6 +114,9 @@ public final class LogicGateBlock extends Block {
             case AND -> leftInput && rightInput;
             case OR -> leftInput || rightInput;
             case XOR -> leftInput ^ rightInput;
+            case XNOR -> leftInput == rightInput;
+            case NAND -> !(leftInput && rightInput);
+            case NOR -> !(leftInput || rightInput);
             case NOT -> !leftInput;
         };
 

@@ -104,10 +104,16 @@ public final class ModContent {
     public static final DeferredBlock<LogicGateBlock> AND_GATE = registerGate("and_gate", LogicGateBlock.GateType.AND);
     public static final DeferredBlock<LogicGateBlock> OR_GATE = registerGate("or_gate", LogicGateBlock.GateType.OR);
     public static final DeferredBlock<LogicGateBlock> XOR_GATE = registerGate("xor_gate", LogicGateBlock.GateType.XOR);
+    public static final DeferredBlock<LogicGateBlock> XNOR_GATE = registerGate("xnor_gate", LogicGateBlock.GateType.XNOR);
+    public static final DeferredBlock<LogicGateBlock> NAND_GATE = registerGate("nand_gate", LogicGateBlock.GateType.NAND);
+    public static final DeferredBlock<LogicGateBlock> NOR_GATE = registerGate("nor_gate", LogicGateBlock.GateType.NOR);
     public static final DeferredBlock<LogicGateBlock> NOT_GATE = registerGate("not_gate", LogicGateBlock.GateType.NOT);
     public static final DeferredItem<BlockItem> AND_GATE_ITEM = ITEMS.registerSimpleBlockItem("and_gate", AND_GATE);
     public static final DeferredItem<BlockItem> OR_GATE_ITEM = ITEMS.registerSimpleBlockItem("or_gate", OR_GATE);
     public static final DeferredItem<BlockItem> XOR_GATE_ITEM = ITEMS.registerSimpleBlockItem("xor_gate", XOR_GATE);
+    public static final DeferredItem<BlockItem> XNOR_GATE_ITEM = ITEMS.registerSimpleBlockItem("xnor_gate", XNOR_GATE);
+    public static final DeferredItem<BlockItem> NAND_GATE_ITEM = ITEMS.registerSimpleBlockItem("nand_gate", NAND_GATE);
+    public static final DeferredItem<BlockItem> NOR_GATE_ITEM = ITEMS.registerSimpleBlockItem("nor_gate", NOR_GATE);
     public static final DeferredItem<BlockItem> NOT_GATE_ITEM = ITEMS.registerSimpleBlockItem("not_gate", NOT_GATE);
     public static final DeferredBlock<TimerBlock> TIMER = BLOCKS.registerBlock(
             "timer", TimerBlock::new,
@@ -186,6 +192,9 @@ public final class ModContent {
                         output.accept(AND_GATE_ITEM.get());
                         output.accept(OR_GATE_ITEM.get());
                         output.accept(XOR_GATE_ITEM.get());
+                        output.accept(XNOR_GATE_ITEM.get());
+                        output.accept(NAND_GATE_ITEM.get());
+                        output.accept(NOR_GATE_ITEM.get());
                         output.accept(NOT_GATE_ITEM.get());
                         output.accept(TIMER_ITEM.get());
                         INSULATED_RED_ALLOY_WIRE_ITEMS.values().forEach(item -> output.accept(item.get()));

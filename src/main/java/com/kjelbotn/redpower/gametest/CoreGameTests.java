@@ -208,6 +208,67 @@ public final class CoreGameTests {
         });
     }
 
+
+    @GameTest(template = "empty", templateNamespace = "minecraft", timeoutTicks = 60)
+    public static void nandGateOnlyTurnsOffWhenBothInputsArePowered(GameTestHelper helper) {
+        BlockPos gatePos = new BlockPos(3, 1, 3);
+        helper.setBlock(new BlockPos(3, 0, 3), Blocks.STONE);
+        helper.setBlock(new BlockPos(2, 1, 3), Blocks.REDSTONE_BLOCK);
+        helper.setBlock(gatePos, ModContent.NAND_GATE.get().defaultBlockState()
+                .setValue(LogicGateBlock.FACING, Direction.NORTH));
+        helper.runAfterDelay(3, () -> {
+            helper.assertTrue(helper.getBlockState(gatePos).getValue(BlockStateProperties.POWERED),
+                    "A NAND gate must remain on when only one input is powered");
+            helper.setBlock(new BlockPos(4, 1, 3), Blocks.REDSTONE_BLOCK);
+            helper.runAfterDelay(3, () -> {
+                helper.assertTrue(!helper.getBlockState(gatePos).getValue(BlockStateProperties.POWERED),
+                        "A NAND gate must turn off when both inputs are powered");
+                helper.succeed();
+            });
+        });
+    }
+
+    @GameTest(template = "empty", templateNamespace = "minecraft", timeoutTicks = 60)
+    public static void norGateTurnsOnOnlyWhenBothInputsAreOff(GameTestHelper helper) {
+        BlockPos gatePos = new BlockPos(3, 1, 3);
+        helper.setBlock(new BlockPos(3, 0, 3), Blocks.STONE);
+        helper.setBlock(gatePos, ModContent.NOR_GATE.get().defaultBlockState()
+                .setValue(LogicGateBlock.FACING, Direction.NORTH));
+        helper.runAfterDelay(3, () -> {
+            helper.assertTrue(helper.getBlockState(gatePos).getValue(BlockStateProperties.POWERED),
+                    "A NOR gate must output when both inputs are off");
+            helper.setBlock(new BlockPos(2, 1, 3), Blocks.REDSTONE_BLOCK);
+            helper.runAfterDelay(3, () -> {
+                helper.assertTrue(!helper.getBlockState(gatePos).getValue(BlockStateProperties.POWERED),
+                        "A NOR gate must turn off when either input is powered");
+                helper.succeed();
+            });
+        });
+    }
+
+    @GameTest(template = "empty", templateNamespace = "minecraft", timeoutTicks = 60)
+    public static void xnorGateActivatesWhenInputsMatch(GameTestHelper helper) {
+        BlockPos gatePos = new BlockPos(3, 1, 3);
+        helper.setBlock(new BlockPos(3, 0, 3), Blocks.STONE);
+        helper.setBlock(gatePos, ModContent.XNOR_GATE.get().defaultBlockState()
+                .setValue(LogicGateBlock.FACING, Direction.NORTH));
+        helper.runAfterDelay(3, () -> {
+            helper.assertTrue(helper.getBlockState(gatePos).getValue(BlockStateProperties.POWERED),
+                    "An XNOR gate must be on when both inputs are off");
+            helper.setBlock(new BlockPos(2, 1, 3), Blocks.REDSTONE_BLOCK);
+            helper.runAfterDelay(3, () -> {
+                helper.assertTrue(!helper.getBlockState(gatePos).getValue(BlockStateProperties.POWERED),
+                        "An XNOR gate must turn off when the inputs differ");
+                helper.setBlock(new BlockPos(4, 1, 3), Blocks.REDSTONE_BLOCK);
+                helper.runAfterDelay(3, () -> {
+                    helper.assertTrue(helper.getBlockState(gatePos).getValue(BlockStateProperties.POWERED),
+                            "An XNOR gate must return on when both inputs are powered");
+                    helper.succeed();
+                });
+            });
+        });
+    }
+
     @GameTest(template = "empty", templateNamespace = "minecraft", timeoutTicks = 60)
     public static void redAlloyWireProvidesMekanismCompatibleRedstoneInput(GameTestHelper helper) {
         BlockPos wirePos = new BlockPos(2, 1, 2);

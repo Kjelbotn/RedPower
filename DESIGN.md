@@ -54,9 +54,9 @@ Resource IDs use the `redpower` namespace.
 
  
 ## Digital logic gates — initial behavior
-- AND, OR, XOR and NOT are directional floor-mounted gate blocks.
+- AND, OR, XOR, XNOR, NAND, NOR and NOT are directional floor-mounted gate blocks.
 - The left and right sides are input faces; output is emitted only toward the facing direction.
-- AND requires both side inputs, OR accepts either, XOR accepts exactly one, and NOT inverts the left input only.
+- AND requires both side inputs, OR accepts either, XOR accepts exactly one, XNOR accepts matching inputs, NAND and NOR invert AND/OR, and NOT inverts the left input only.
 - Gate state is recomputed on neighbor changes by the logical server.
 - These are foundational combinational gates; timers, pulse shaping, latches, bundled buses and compact multipart gate assemblies remain future work.
 

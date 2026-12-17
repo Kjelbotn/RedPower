@@ -24,7 +24,7 @@ This is a community project and is not affiliated with or endorsed by the origin
 - First placeable stone microblock cover: six face orientations, one-eighth-block collision geometry, face-count-aware drops and a Handsaw recipe producing eight covers.
 - Red Alloy Wire: floor-mounted connections, server-authoritative 0–15 signal storage, vanilla redstone input/output and one-level attenuation per connected wire cell.
 - Sixteen insulated Red Alloy Wire colors: matching colors form independent circuits, with a cross-color isolation regression test.
-- Four directional digital gates (AND, OR, XOR, NOT) with server-side input evaluation and front-facing signal output.
+- Seven directional digital gates (AND, OR, XOR, XNOR, NAND, NOR, NOT) with server-side input evaluation and front-facing signal output.
 - Adjustable RedPower Timer with six saved interval presets, two-tick pulses on three sides and a rear redstone stop input.
 - Native Mekanism redstone-control compatibility: RedPower wires and gates expose vanilla neighbor signals used by Mekanism machines, verified against the hasNeighborSignal and getBestNeighborSignal semantics without a mandatory Mekanism dependency.
 
