@@ -26,7 +26,8 @@
 - [x] Basic AND, OR, XOR and NOT gates with directional inputs and outputs
 - [ ] Compact gate integration and edge-case circuit tests
 - [x] Vanilla redstone interoperability for Mekanism machine control (neighbor signal APIs)
-- [ ] Timers, sequencers and lamps
+- [x] Timer block with six intervals, saved pulse phase and two-tick output
+- [ ] Sequencers and lamps
 - [ ] Rotation, placement, edge-case and chunk-boundary tests
 
 ## Phase 3 — Mechanical transport

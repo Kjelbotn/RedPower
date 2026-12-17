@@ -67,3 +67,11 @@ Resource IDs use the `redpower` namespace.
 - Regression tests assert both boolean redstone detection and the exact 0–15 level at an adjacent machine position. A separate test checks a directional gate output into that same API surface.
 - Reference implementation: https://github.com/mekanism/Mekanism/blob/1.21.x/src/main/java/mekanism/common/tile/base/TileEntityMekanism.java and https://github.com/mekanism/Mekanism/blob/1.21.x/src/main/java/mekanism/common/tile/TileEntityBoundingBlock.java.
 - This is redstone-control compatibility, not yet Mekanism energy-cable compatibility. FE/Joule energy transfer remains a separate future integration.
+
+ 
+## Timer — initial behavior
+- The Timer is a floor-mounted directional pulse source. It emits a full-strength signal toward its facing direction for two ticks per cycle.
+- The default interval is 20 ticks. Empty-hand interaction cycles through 10, 20, 40, 80, 160 and 320 ticks; the selected interval is shown in the action bar.
+- Interval, remaining time to the next pulse and active pulse duration are stored in block-entity data.
+- Output uses the same vanilla redstone signal methods as the other RedPower digital components, so adjacent Mekanism redstone-control inputs can detect it.
+- Sequencers, latches, pulse shaping and GUI-based fine-grained interval configuration remain planned.

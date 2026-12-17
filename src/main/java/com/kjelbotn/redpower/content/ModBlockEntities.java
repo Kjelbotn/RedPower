@@ -2,6 +2,7 @@ package com.kjelbotn.redpower.content;
 
 import com.kjelbotn.redpower.RedPowerMod;
 import com.kjelbotn.redpower.content.block.entity.AlloyFurnaceBlockEntity;
+import com.kjelbotn.redpower.content.block.entity.TimerBlockEntity;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.bus.api.IEventBus;
@@ -15,6 +16,11 @@ public final class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<AlloyFurnaceBlockEntity>> ALLOY_FURNACE =
             TYPES.register("alloy_furnace", () -> BlockEntityType.Builder
                     .of(AlloyFurnaceBlockEntity::new, ModContent.ALLOY_FURNACE.get())
+                    .build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TimerBlockEntity>> TIMER =
+            TYPES.register("timer", () -> BlockEntityType.Builder
+                    .of(TimerBlockEntity::new, ModContent.TIMER.get())
                     .build(null));
 
     private ModBlockEntities() {

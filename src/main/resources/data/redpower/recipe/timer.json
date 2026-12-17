@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    " R ",
+    "RCR",
+    " W "
+  ],
+  "key": {
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "C": {
+      "item": "minecraft:clock"
+    },
+    "W": {
+      "item": "redpower:red_alloy_wire"
+    }
+  },
+  "result": {
+    "id": "redpower:timer",
+    "count": 1
+  }
+}

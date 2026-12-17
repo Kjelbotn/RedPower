@@ -3,8 +3,10 @@ package com.kjelbotn.redpower.gametest;
 import com.kjelbotn.redpower.RedPowerMod;
 import com.kjelbotn.redpower.content.ModContent;
 import com.kjelbotn.redpower.content.block.entity.AlloyFurnaceBlockEntity;
+import com.kjelbotn.redpower.content.block.entity.TimerBlockEntity;
 import com.kjelbotn.redpower.content.block.MicroblockCoverBlock;
 import com.kjelbotn.redpower.content.block.LogicGateBlock;
+import com.kjelbotn.redpower.content.block.TimerBlock;
 import net.minecraft.core.Direction;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraft.core.BlockPos;
@@ -242,6 +244,55 @@ public final class CoreGameTests {
                     "A logic gate must deliver full-strength control signal toward its output face");
             helper.succeed();
         });
+    }
+
+
+    @GameTest(template = "empty", templateNamespace = "minecraft", timeoutTicks = 80)
+    public static void timerEmitsAdjustableTwoTickRedstonePulse(GameTestHelper helper) {
+        BlockPos timerPos = new BlockPos(3, 1, 3);
+        BlockPos machinePos = new BlockPos(3, 1, 2);
+        helper.setBlock(new BlockPos(3, 0, 3), Blocks.STONE);
+        helper.setBlock(timerPos, ModContent.TIMER.get().defaultBlockState()
+                .setValue(TimerBlock.FACING, Direction.NORTH));
+        helper.setBlock(machinePos, Blocks.IRON_BLOCK);
+
+        BlockEntity blockEntity = helper.getLevel().getBlockEntity(helper.absolutePos(timerPos));
+        helper.assertTrue(blockEntity instanceof TimerBlockEntity,
+                "The Timer must create its registered block entity");
+        TimerBlockEntity timer = (TimerBlockEntity) blockEntity;
+        helper.assertTrue(timer.getPeriodTicks() == TimerBlockEntity.DEFAULT_PERIOD_TICKS,
+                "The Timer must start with a twenty-tick interval");
+
+        helper.runAfterDelay(21, () -> {
+            BlockState poweredState = helper.getBlockState(timerPos);
+            helper.assertTrue(poweredState.getValue(BlockStateProperties.POWERED),
+                    "The Timer must enter its pulse state after one period");
+            helper.assertTrue(helper.getLevel().hasNeighborSignal(helper.absolutePos(machinePos)),
+                    "The Timer pulse must be visible to standard redstone consumers");
+            helper.assertTrue(helper.getLevel().getBestNeighborSignal(helper.absolutePos(machinePos)) == 15,
+                    "The Timer must emit a full-strength redstone pulse");
+            helper.runAfterDelay(2, () -> {
+                helper.assertTrue(!helper.getBlockState(timerPos).getValue(BlockStateProperties.POWERED),
+                        "The Timer pulse must end after two ticks");
+                helper.succeed();
+            });
+        });
+    }
+
+    @GameTest(template = "empty", templateNamespace = "minecraft")
+    public static void timerCyclesItsSavedIntervalPresets(GameTestHelper helper) {
+        BlockPos timerPos = new BlockPos(2, 1, 2);
+        helper.setBlock(new BlockPos(2, 0, 2), Blocks.STONE);
+        helper.setBlock(timerPos, ModContent.TIMER.get().defaultBlockState());
+        BlockEntity blockEntity = helper.getLevel().getBlockEntity(helper.absolutePos(timerPos));
+        helper.assertTrue(blockEntity instanceof TimerBlockEntity,
+                "The Timer must create its block entity before interval adjustment");
+        TimerBlockEntity timer = (TimerBlockEntity) blockEntity;
+        helper.assertTrue(timer.cyclePeriod() == 40,
+                "The first interval adjustment must advance from twenty to forty ticks");
+        helper.assertTrue(timer.getTicksUntilPulse() == 40,
+                "Changing the interval must restart the pulse phase using the new period");
+        helper.succeed();
     }
 
     @GameTest(template = "empty", templateNamespace = "minecraft", timeoutTicks = 300)

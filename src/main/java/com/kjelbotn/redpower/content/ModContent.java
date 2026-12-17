@@ -6,6 +6,7 @@ import com.kjelbotn.redpower.content.block.MicroblockCoverBlock;
 import com.kjelbotn.redpower.content.block.InsulatedRedAlloyWireBlock;
 import com.kjelbotn.redpower.content.block.RedAlloyWireBlock;
 import com.kjelbotn.redpower.content.block.LogicGateBlock;
+import com.kjelbotn.redpower.content.block.TimerBlock;
 import com.kjelbotn.redpower.content.item.HandsawItem;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -105,6 +106,10 @@ public final class ModContent {
     public static final DeferredItem<BlockItem> OR_GATE_ITEM = ITEMS.registerSimpleBlockItem("or_gate", OR_GATE);
     public static final DeferredItem<BlockItem> XOR_GATE_ITEM = ITEMS.registerSimpleBlockItem("xor_gate", XOR_GATE);
     public static final DeferredItem<BlockItem> NOT_GATE_ITEM = ITEMS.registerSimpleBlockItem("not_gate", NOT_GATE);
+    public static final DeferredBlock<TimerBlock> TIMER = BLOCKS.registerBlock(
+            "timer", TimerBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(1.0F).noOcclusion());
+    public static final DeferredItem<BlockItem> TIMER_ITEM = ITEMS.registerSimpleBlockItem("timer", TIMER);
     public static final Map<DyeColor, DeferredBlock<InsulatedRedAlloyWireBlock>> INSULATED_RED_ALLOY_WIRE_BLOCKS;
     public static final Map<DyeColor, DeferredItem<BlockItem>> INSULATED_RED_ALLOY_WIRE_ITEMS;
 
@@ -178,6 +183,7 @@ public final class ModContent {
                         output.accept(OR_GATE_ITEM.get());
                         output.accept(XOR_GATE_ITEM.get());
                         output.accept(NOT_GATE_ITEM.get());
+                        output.accept(TIMER_ITEM.get());
                         INSULATED_RED_ALLOY_WIRE_ITEMS.values().forEach(item -> output.accept(item.get()));
 
                         output.accept(NIKOLITE.get());

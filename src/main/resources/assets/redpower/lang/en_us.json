@@ -51,6 +51,8 @@
   "block.redpower.microblock_cover": "Stone Microblock Cover",
   "block.redpower.red_alloy_wire": "Red Alloy Wire",
   "block.redpower.not_gate": "NOT Logic Gate",
+  "block.redpower.timer": "RedPower Timer",
+  "message.redpower.timer_interval": "Timer interval: %s ticks",
   "block.redpower.xor_gate": "XOR Logic Gate",
   "block.redpower.or_gate": "OR Logic Gate",
   "block.redpower.and_gate": "AND Logic Gate",

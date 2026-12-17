@@ -51,6 +51,8 @@
   "block.redpower.microblock_cover": "Steinmikroblokk – deksel",
   "block.redpower.red_alloy_wire": "Rød legeringsledning",
   "block.redpower.not_gate": "IKKE-port",
+  "block.redpower.timer": "RedPower-timer",
+  "message.redpower.timer_interval": "Timerintervall: %s ticks",
   "block.redpower.xor_gate": "XOR-port",
   "block.redpower.or_gate": "ELLER-port",
   "block.redpower.and_gate": "OG-port",
