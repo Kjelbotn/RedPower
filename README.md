@@ -27,6 +27,7 @@ This is a community project and is not affiliated with or endorsed by the origin
 - Seven directional digital gates (AND, OR, XOR, XNOR, NAND, NOR, NOT) with server-side input evaluation and front-facing signal output.
 - Toggle Latch: persistent rising-edge toggle with a rear input, front output and Mekanism-compatible signal delivery.
 - State Cell: sustained primary output while the input is high, configurable delayed release and a two-tick completion pulse on a separate output.
+- RS Latch: persistent Set/Reset memory with a defined Reset priority and a Mekanism-compatible front output.
 - Adjustable RedPower Timer with six saved interval presets, two-tick pulses on three sides and a rear redstone stop input.
 - World-time-synchronised four-output Sequencer with adjustable step interval, clockwise/counter-clockwise direction and a single active redstone output.
 - Sixteen standard and sixteen inverted RedPower lamps using Lumar, each with white level-15 block light while illuminated.

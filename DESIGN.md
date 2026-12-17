@@ -122,3 +122,8 @@ Resource IDs use the `redpower` namespace.
 - When input falls, the primary output remains high for the selected interval. Reasserting input before expiry resets the interval and suppresses completion.
 - At expiry, the primary output turns off and the rear output emits a two-tick pulse.
 - The interval, remaining countdown, input latch and completion pulse state are saved in the block entity. Outputs use vanilla redstone signals and can control Mekanism machines.
+## RS Latch
+- The left side is Set and the right side is Reset, relative to its horizontal facing.
+- Set stores an active output; removing the Set input does not clear it.
+- Reset clears the stored output and has priority when Set and Reset are simultaneously powered.
+- Output is emitted only toward the front using vanilla 0–15 direct and neighbor redstone signals, including Mekanism machine control.

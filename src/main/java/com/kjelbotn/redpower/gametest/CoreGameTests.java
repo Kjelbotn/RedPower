@@ -10,6 +10,7 @@ import com.kjelbotn.redpower.content.block.entity.StateCellBlockEntity;
 import com.kjelbotn.redpower.content.block.MicroblockCoverBlock;
 import com.kjelbotn.redpower.content.block.LogicGateBlock;
 import com.kjelbotn.redpower.content.block.ToggleLatchBlock;
+import com.kjelbotn.redpower.content.block.RSLatchBlock;
 import com.kjelbotn.redpower.content.block.StateCellBlock;
 import com.kjelbotn.redpower.content.block.TimerBlock;
 import com.kjelbotn.redpower.content.block.SequencerBlock;
@@ -633,6 +634,41 @@ public final class CoreGameTests {
         helper.assertTrue(cell.cyclePeriod() == 80, "The interval control must advance to the next preset");
         helper.assertTrue(cell.getTicksRemaining() == 0, "Changing an idle interval must not start its countdown");
         helper.succeed();
+    }
+    @GameTest(template = "empty", templateNamespace = "minecraft", timeoutTicks = 80)
+    public static void rsLatchRemembersSetStateAndResetHasPriority(GameTestHelper helper) {
+        BlockPos latchPos = new BlockPos(3, 1, 3);
+        BlockPos setPos = latchPos.relative(Direction.WEST);
+        BlockPos resetPos = latchPos.relative(Direction.EAST);
+        BlockPos machinePos = latchPos.relative(Direction.NORTH);
+        helper.setBlock(new BlockPos(3, 0, 3), Blocks.STONE);
+        helper.setBlock(latchPos, ModContent.RS_LATCH.get().defaultBlockState()
+                .setValue(RSLatchBlock.FACING, Direction.NORTH));
+        helper.setBlock(machinePos, Blocks.IRON_BLOCK);
+        helper.setBlock(setPos, Blocks.REDSTONE_BLOCK);
+        helper.runAfterDelay(3, () -> {
+            helper.assertTrue(helper.getBlockState(latchPos).getValue(BlockStateProperties.POWERED),
+                    "The Set input must latch the output on");
+            helper.assertTrue(helper.getLevel().hasNeighborSignal(helper.absolutePos(machinePos))
+                            && helper.getLevel().getBestNeighborSignal(helper.absolutePos(machinePos)) == 15,
+                    "The RS Latch output must be visible to Mekanism-style redstone control");
+            helper.setBlock(setPos, Blocks.AIR);
+            helper.runAfterDelay(3, () -> {
+                helper.assertTrue(helper.getBlockState(latchPos).getValue(BlockStateProperties.POWERED),
+                        "The latch must retain its set state after the Set input is removed");
+                helper.setBlock(resetPos, Blocks.REDSTONE_BLOCK);
+                helper.runAfterDelay(3, () -> {
+                    helper.assertTrue(!helper.getBlockState(latchPos).getValue(BlockStateProperties.POWERED),
+                            "The Reset input must clear the remembered output");
+                    helper.setBlock(setPos, Blocks.REDSTONE_BLOCK);
+                    helper.runAfterDelay(3, () -> {
+                        helper.assertTrue(!helper.getBlockState(latchPos).getValue(BlockStateProperties.POWERED),
+                                "Reset must have priority when Set and Reset are both powered");
+                        helper.succeed();
+                    });
+                });
+            });
+        });
     }
     @GameTest(template = "empty", templateNamespace = "minecraft", timeoutTicks = 300)
     public static void alloyFurnaceProcessesBrassRecipe(GameTestHelper helper) {

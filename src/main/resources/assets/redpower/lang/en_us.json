@@ -54,6 +54,7 @@
   "block.redpower.not_gate": "NOT Logic Gate",
   "block.redpower.toggle_latch": "Toggle Latch",
   "block.redpower.state_cell": "State Cell",
+  "block.redpower.rs_latch": "RS Latch",
   "message.redpower.state_cell_interval": "State Cell hold interval: %s ticks",
   "block.redpower.timer": "RedPower Timer",
   "block.redpower.sequencer": "Sequencer",
