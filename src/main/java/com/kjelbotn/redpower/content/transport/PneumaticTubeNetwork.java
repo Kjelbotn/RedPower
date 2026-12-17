@@ -1,20 +1,24 @@
 package com.kjelbotn.redpower.content.transport;
 
 import com.kjelbotn.redpower.content.ModContent;
-import com.kjelbotn.redpower.content.block.PneumaticTubeBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.items.IItemHandler;
-import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayDeque;
+import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
-/** Bounded, loaded-chunk-only traversal of a pneumatic tube network. */
+/**
+ * Bounded, loaded-chunk-only traversal of a pneumatic tube network.
+ * Destinations are returned in deterministic breadth-first order; callers
+ * can skip inventories that cannot accept the current item stack.
+ */
 public final class PneumaticTubeNetwork {
     public static final int MAX_NETWORK_NODES = 256;
 
@@ -24,20 +28,22 @@ public final class PneumaticTubeNetwork {
     private PneumaticTubeNetwork() {
     }
 
-    public static @Nullable Destination findDestination(
+    public static List<Destination> findDestinations(
             Level level, BlockPos firstTube, BlockPos excludedSource, BlockPos transposerPos) {
         if (!level.hasChunkAt(firstTube)
                 || !level.getBlockState(firstTube).is(ModContent.PNEUMATIC_TUBE.get())) {
-            return null;
+            return List.of();
         }
 
         ArrayDeque<BlockPos> queue = new ArrayDeque<>();
-        Set<Long> visited = new HashSet<>();
+        Set<Long> visitedTubes = new HashSet<>();
+        Set<Long> visitedInventories = new HashSet<>();
+        List<Destination> destinations = new ArrayList<>();
         BlockPos start = firstTube.immutable();
         queue.add(start);
-        visited.add(start.asLong());
+        visitedTubes.add(start.asLong());
 
-        while (!queue.isEmpty() && visited.size() <= MAX_NETWORK_NODES) {
+        while (!queue.isEmpty() && visitedTubes.size() <= MAX_NETWORK_NODES) {
             BlockPos current = queue.removeFirst();
 
             for (Direction direction : Direction.values()) {
@@ -51,19 +57,24 @@ public final class PneumaticTubeNetwork {
                 BlockState neighborState = level.getBlockState(neighborPos);
                 if (neighborState.is(ModContent.PNEUMATIC_TUBE.get())) {
                     long key = neighborPos.asLong();
-                    if (visited.add(key) && visited.size() <= MAX_NETWORK_NODES) {
+                    if (visitedTubes.add(key) && visitedTubes.size() <= MAX_NETWORK_NODES) {
                         queue.addLast(neighborPos.immutable());
                     }
                     continue;
                 }
 
+                long inventoryKey = neighborPos.asLong();
+                if (visitedInventories.contains(inventoryKey)) {
+                    continue;
+                }
                 IItemHandler handler = level.getCapability(
                         Capabilities.ItemHandler.BLOCK, neighborPos, direction.getOpposite());
                 if (handler != null) {
-                    return new Destination(neighborPos.immutable(), direction.getOpposite(), handler);
+                    visitedInventories.add(inventoryKey);
+                    destinations.add(new Destination(neighborPos.immutable(), direction.getOpposite(), handler));
                 }
             }
         }
-        return null;
+        return List.copyOf(destinations);
     }
 }

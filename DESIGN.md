@@ -145,7 +145,7 @@ Resource IDs use the `redpower` namespace.
 - Both outputs use vanilla 0–15 redstone signals for compatibility with Mekanism machine control.
 ## Pneumatic Tube network and Transposer — initial implementation
 - Pneumatic Tube segments connect in six directions to other tubes, Transposers facing the tube, and adjacent blocks exposing NeoForge `Capabilities.ItemHandler.BLOCK`.
-- The Transposer faces the tube network and pulls from an inventory on its rear side. It searches the connected tube graph in a deterministic breadth-first traversal, capped at 256 loaded tube segments; it never loads an unloaded chunk.
-- The first reachable inventory endpoint accepts up to eight items per transfer batch. Source extraction and destination insertion are simulated before the actual transfer; unexpected remainders are returned to the source or dropped at the Transposer so items are not silently deleted.
+- The Transposer faces the tube network and pulls from an inventory on its rear side only on a rising redstone edge; a held-high signal does not repeat transfers until the input returns low and rises again. It searches the connected tube graph in a deterministic breadth-first traversal, capped at 256 loaded tube segments; it never loads an unloaded chunk.
+- One source stack (up to 64 items) is transferred per pulse. Full or incompatible inventories are skipped in favor of the next reachable endpoint. Source extraction and destination insertion are simulated before the actual transfer; unexpected remainders are returned to the source or dropped at the Transposer so items are not silently deleted.
 - The Alloy Furnace exposes its WorldlyContainer slots through NeoForge's standard sided `IItemHandler` capability.
 - This first version routes stacks logically and flashes the Transposer while active. Visible item entities inside tubes, persistent in-flight packets, filters, sorting priorities and tube color variants are planned follow-ups.

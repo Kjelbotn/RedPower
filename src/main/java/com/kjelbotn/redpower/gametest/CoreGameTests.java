@@ -853,34 +853,52 @@ public final class CoreGameTests {
         helper.succeed();
     }
     @GameTest(template = "empty", templateNamespace = "minecraft", timeoutTicks = 120)
-    public static void transposerMovesItemsAcrossPneumaticTubeNetwork(GameTestHelper helper) {
+    public static void transposerWaitsForRedstonePulseAndSkipsFullInventories(GameTestHelper helper) {
         BlockPos sourcePos = new BlockPos(1, 1, 2);
         BlockPos transposerPos = new BlockPos(2, 1, 2);
         BlockPos firstTubePos = new BlockPos(3, 1, 2);
         BlockPos secondTubePos = new BlockPos(4, 1, 2);
-        BlockPos destinationPos = new BlockPos(5, 1, 2);
-        for (int x = 1; x <= 5; x++) helper.setBlock(new BlockPos(x, 0, 2), Blocks.STONE);
+        BlockPos fullDestinationPos = new BlockPos(3, 1, 1);
+        BlockPos openDestinationPos = new BlockPos(4, 1, 3);
+        for (int x = 1; x <= 4; x++) helper.setBlock(new BlockPos(x, 0, 2), Blocks.STONE);
         helper.setBlock(sourcePos, Blocks.CHEST);
         helper.setBlock(transposerPos, ModContent.TRANSPOSER.get().defaultBlockState()
                 .setValue(TransposerBlock.FACING, Direction.EAST));
         helper.setBlock(firstTubePos, ModContent.PNEUMATIC_TUBE.get().defaultBlockState());
         helper.setBlock(secondTubePos, ModContent.PNEUMATIC_TUBE.get().defaultBlockState());
-        helper.setBlock(destinationPos, Blocks.CHEST);
+        helper.setBlock(fullDestinationPos, Blocks.CHEST);
+        helper.setBlock(openDestinationPos, Blocks.CHEST);
         BlockEntity sourceEntity = helper.getLevel().getBlockEntity(helper.absolutePos(sourcePos));
-        BlockEntity destinationEntity = helper.getLevel().getBlockEntity(helper.absolutePos(destinationPos));
-        helper.assertTrue(sourceEntity instanceof Container && destinationEntity instanceof Container,
-                "The source and destination chests must create inventories");
+        BlockEntity fullEntity = helper.getLevel().getBlockEntity(helper.absolutePos(fullDestinationPos));
+        BlockEntity openEntity = helper.getLevel().getBlockEntity(helper.absolutePos(openDestinationPos));
+        helper.assertTrue(sourceEntity instanceof Container && fullEntity instanceof Container && openEntity instanceof Container,
+                "Source and destination chests must create inventories");
         Container source = (Container) sourceEntity;
-        Container destination = (Container) destinationEntity;
+        Container fullDestination = (Container) fullEntity;
+        Container openDestination = (Container) openEntity;
         source.setItem(0, new ItemStack(Items.DIAMOND, 5));
         source.setChanged();
-        helper.runAfterDelay(24, () -> {
-            helper.assertTrue(source.getItem(0).isEmpty(),
-                    "The Transposer must remove the sent items from the source inventory");
-            helper.assertTrue(destination.getItem(0).is(Items.DIAMOND)
-                            && destination.getItem(0).getCount() == 5,
-                    "The tube network must deliver the full item stack to the destination inventory");
-            helper.succeed();
+        for (int slot = 0; slot < fullDestination.getContainerSize(); slot++) {
+            fullDestination.setItem(slot, new ItemStack(Items.COBBLESTONE, 64));
+        }
+        fullDestination.setChanged();
+
+        helper.runAfterDelay(8, () -> {
+            helper.assertTrue(source.getItem(0).getCount() == 5,
+                    "The Transposer must not transfer items without a redstone pulse");
+            helper.assertTrue(openDestination.getItem(0).isEmpty(),
+                    "The destination must stay empty until the Transposer is pulsed");
+            helper.setBlock(new BlockPos(2, 2, 2), Blocks.REDSTONE_BLOCK);
+            helper.runAfterDelay(8, () -> {
+                helper.assertTrue(source.getItem(0).isEmpty(),
+                        "One rising redstone edge must extract the source stack");
+                helper.assertTrue(fullDestination.getItem(0).is(Items.COBBLESTONE),
+                        "A full inventory must not be selected as a valid destination");
+                helper.assertTrue(openDestination.getItem(0).is(Items.DIAMOND)
+                                && openDestination.getItem(0).getCount() == 5,
+                        "The Transposer must continue routing to the next reachable inventory with space");
+                helper.succeed();
+            });
         });
     }
 
