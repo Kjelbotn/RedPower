@@ -43,7 +43,7 @@ Resource IDs use the `redpower` namespace.
 - Each wire cell stores a 0–15 power value in block state. The server derives that value from adjacent external redstone signals or neighboring wire cells.
 - Power loses one level across each neighboring wire cell, and wire output is available to vanilla redstone consumers.
 - Removing a source must eventually clear the entire downstream run; regression coverage exercises a three-cell line.
-- The initial implementation does not yet include insulated crossovers, bundled cables, side-mounted wire, chunk-edge topology reconciliation or network-wide optimized propagation.
+- Sixteen insulated colors now isolate their signals from different colors. Bundled/jacketed cables, side-mounted wire, chunk-edge topology reconciliation and network-wide optimized propagation remain outstanding.
 
  
 ## Insulated Red Alloy Wire
@@ -74,10 +74,18 @@ Resource IDs use the `redpower` namespace.
 - The default interval is 40 ticks (two seconds). Empty-hand interaction cycles through 10, 20, 40, 80, 160 and 320 ticks; the selected interval is shown in the action bar. A powered rear input pauses the countdown and suppresses output until released.
 - Interval, remaining time to the next pulse and active pulse duration are stored in block-entity data.
 - Output uses the same vanilla redstone signal methods as the other RedPower digital components, so adjacent Mekanism redstone-control inputs can detect it.
-- Sequencers, latches, pulse shaping and GUI-based fine-grained interval configuration remain planned.
+- Latches, pulse shaping and GUI-based fine-grained interval configuration remain planned.
 
  
 ## Screwdriver
 - The reusable screwdriver rotates any horizontal-facing RedPower machine or logic component in place.
 - Normal use rotates clockwise; sneak-use rotates counter-clockwise.
 - The rotation is applied through the block state, preserving the block entity and triggering normal neighbor updates. Components without a horizontal facing are intentionally unaffected.
+
+ 
+## Sequencer
+- The Sequencer is a four-output, world-time-synchronised digital component. It emits full-strength redstone on exactly one horizontal side at a time and advances clockwise by default.
+- The active step is derived from world day time and the configured interval, so changing world time can immediately change the active output, matching the legacy time-synchronised behavior.
+- Empty-hand interaction cycles the step interval. The screwdriver's sneak-use toggles clockwise/counter-clockwise progression; regular screwdriver use rotates the sequencer's facing.
+- It has no redstone input or stop state. The current output is a standard vanilla redstone signal, so adjacent Mekanism redstone-control inputs can read it.
+- Current step intervals are presets; a dedicated GUI for exact timing is still planned.

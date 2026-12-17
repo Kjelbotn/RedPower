@@ -7,6 +7,7 @@ import com.kjelbotn.redpower.content.block.InsulatedRedAlloyWireBlock;
 import com.kjelbotn.redpower.content.block.RedAlloyWireBlock;
 import com.kjelbotn.redpower.content.block.LogicGateBlock;
 import com.kjelbotn.redpower.content.block.TimerBlock;
+import com.kjelbotn.redpower.content.block.SequencerBlock;
 import com.kjelbotn.redpower.content.item.HandsawItem;
 import com.kjelbotn.redpower.content.item.ScrewdriverItem;
 import net.minecraft.core.registries.Registries;
@@ -119,6 +120,10 @@ public final class ModContent {
             "timer", TimerBlock::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(1.0F).noOcclusion());
     public static final DeferredItem<BlockItem> TIMER_ITEM = ITEMS.registerSimpleBlockItem("timer", TIMER);
+    public static final DeferredBlock<SequencerBlock> SEQUENCER = BLOCKS.registerBlock(
+            "sequencer", SequencerBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(1.0F).noOcclusion());
+    public static final DeferredItem<BlockItem> SEQUENCER_ITEM = ITEMS.registerSimpleBlockItem("sequencer", SEQUENCER);
     public static final Map<DyeColor, DeferredBlock<InsulatedRedAlloyWireBlock>> INSULATED_RED_ALLOY_WIRE_BLOCKS;
     public static final Map<DyeColor, DeferredItem<BlockItem>> INSULATED_RED_ALLOY_WIRE_ITEMS;
 
@@ -197,6 +202,7 @@ public final class ModContent {
                         output.accept(NOR_GATE_ITEM.get());
                         output.accept(NOT_GATE_ITEM.get());
                         output.accept(TIMER_ITEM.get());
+                        output.accept(SEQUENCER_ITEM.get());
                         INSULATED_RED_ALLOY_WIRE_ITEMS.values().forEach(item -> output.accept(item.get()));
 
                         output.accept(NIKOLITE.get());

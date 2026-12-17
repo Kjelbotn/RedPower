@@ -53,6 +53,8 @@
   "block.redpower.red_alloy_wire": "Rød legeringsledning",
   "block.redpower.not_gate": "IKKE-port",
   "block.redpower.timer": "RedPower-timer",
+  "block.redpower.sequencer": "Sekvenser",
+  "message.redpower.sequencer_interval": "Sekvensintervall: %s ticks",
   "message.redpower.timer_interval": "Timerintervall: %s ticks",
   "block.redpower.xor_gate": "XOR-port",
   "block.redpower.or_gate": "ELLER-port",

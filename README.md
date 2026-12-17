@@ -26,6 +26,7 @@ This is a community project and is not affiliated with or endorsed by the origin
 - Sixteen insulated Red Alloy Wire colors: matching colors form independent circuits, with a cross-color isolation regression test.
 - Seven directional digital gates (AND, OR, XOR, XNOR, NAND, NOR, NOT) with server-side input evaluation and front-facing signal output.
 - Adjustable RedPower Timer with six saved interval presets, two-tick pulses on three sides and a rear redstone stop input.
+- World-time-synchronised four-output Sequencer with adjustable step interval, clockwise/counter-clockwise direction and a single active redstone output.
 - Native Mekanism redstone-control compatibility: RedPower wires and gates expose vanilla neighbor signals used by Mekanism machines, verified against the hasNeighborSignal and getBestNeighborSignal semantics without a mandatory Mekanism dependency.
 
 **Status: early development. Not a complete or release-ready recreation.** The Alloy Furnace has dedicated-server GameTests for registration and brass processing. The first Handsaw and one-eighth-thick stone-cover system are implemented with GameTest coverage. Six face covers can coexist in one microblock cell with combined collision geometry and each occupied face is returned when the cell is broken. Red Alloy Wire supports floor-mounted horizontal runs and diminishing signal transmission. Sixteen insulated colors carry signals only between matching colors; bundled cables, side-mounted routing, chunk-edge topology reconciliation, arbitrary host-block embedding, mixed microblock materials, precise microblock selection and lighting behavior remain outstanding. Current textures and GUI panel are temporary vanilla/primitive placeholders, not final original artwork.
@@ -39,7 +40,7 @@ This is a community project and is not affiliated with or endorsed by the origin
 
 ## Planned modules
 - Core: materials, Alloy Furnace, Handsaws, microblocks and multipart foundations.
-- Digital: Red Alloy Wire, insulated/bundled/jacketed cables, logic gates, timers and lamps.
+- Digital: Red Alloy Wire, insulated/bundled/jacketed cables, logic gates, timers, sequencers and lamps.
 - Mechanical: pneumatic transport, filters, transposers, deployers, breakers, frames, motors, Blutricity and computers.
 - Compat: optional integrations with other mods and item/energy APIs.
 

@@ -14,6 +14,7 @@
 - [ ] Materials and item registry
 - [ ] Alloy Furnace recipes, fuel/heat, inventory, GUI and persistence
 - [x] Handsaws (durability and crafting remainder)
+- [x] Screwdriver for rotating horizontal-facing machines and reversing Sequencer direction
 - [ ] Microblocks: placement, selection, collision, lighting and drops (six independently combinable face covers implemented; host-block embedding and mixed materials remain)
 - [ ] Multiplayer and save/load tests
 
@@ -22,12 +23,13 @@
 - [x] Sixteen insulated wire colors with cross-color signal isolation
 - [ ] Bundled and jacketed cable
 - [x] Basic Red Alloy Wire signal propagation and update semantics
-- [ ] Network topology, insulated signal isolation and chunk-boundary behavior
+- [ ] Network topology, chunk-boundary reconciliation and persistence
 - [x] AND, OR, XOR, XNOR, NAND, NOR and NOT gates with directional inputs and outputs
 - [ ] Compact gate integration and edge-case circuit tests
 - [x] Vanilla redstone interoperability for Mekanism machine control (neighbor signal APIs)
-- [x] Timer block with six intervals, saved pulse phase and two-tick output
-- [ ] Sequencers and lamps
+- [x] Timer with six intervals, two-tick pulses on three sides and rear stop input
+- [x] World-time-synchronised four-output Sequencer with reversible direction
+- [ ] Lamps
 - [ ] Rotation, placement, edge-case and chunk-boundary tests
 
 ## Phase 3 — Mechanical transport

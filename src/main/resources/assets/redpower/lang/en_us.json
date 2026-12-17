@@ -53,6 +53,8 @@
   "block.redpower.red_alloy_wire": "Red Alloy Wire",
   "block.redpower.not_gate": "NOT Logic Gate",
   "block.redpower.timer": "RedPower Timer",
+  "block.redpower.sequencer": "Sequencer",
+  "message.redpower.sequencer_interval": "Sequencer step interval: %s ticks",
   "message.redpower.timer_interval": "Timer interval: %s ticks",
   "block.redpower.xor_gate": "XOR Logic Gate",
   "block.redpower.or_gate": "OR Logic Gate",

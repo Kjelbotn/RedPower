@@ -1,0 +1,124 @@
+{
+  "variants": {
+    "facing=north,step=0,reversed=false": {
+      "model": "redpower:block/sequencer"
+    },
+    "facing=north,step=1,reversed=false": {
+      "model": "redpower:block/sequencer",
+      "y": 90
+    },
+    "facing=north,step=2,reversed=false": {
+      "model": "redpower:block/sequencer",
+      "y": 180
+    },
+    "facing=north,step=3,reversed=false": {
+      "model": "redpower:block/sequencer",
+      "y": 270
+    },
+    "facing=north,step=0,reversed=true": {
+      "model": "redpower:block/sequencer"
+    },
+    "facing=north,step=1,reversed=true": {
+      "model": "redpower:block/sequencer",
+      "y": 270
+    },
+    "facing=north,step=2,reversed=true": {
+      "model": "redpower:block/sequencer",
+      "y": 180
+    },
+    "facing=north,step=3,reversed=true": {
+      "model": "redpower:block/sequencer",
+      "y": 90
+    },
+    "facing=east,step=0,reversed=false": {
+      "model": "redpower:block/sequencer",
+      "y": 90
+    },
+    "facing=east,step=1,reversed=false": {
+      "model": "redpower:block/sequencer",
+      "y": 180
+    },
+    "facing=east,step=2,reversed=false": {
+      "model": "redpower:block/sequencer",
+      "y": 270
+    },
+    "facing=east,step=3,reversed=false": {
+      "model": "redpower:block/sequencer"
+    },
+    "facing=east,step=0,reversed=true": {
+      "model": "redpower:block/sequencer",
+      "y": 90
+    },
+    "facing=east,step=1,reversed=true": {
+      "model": "redpower:block/sequencer"
+    },
+    "facing=east,step=2,reversed=true": {
+      "model": "redpower:block/sequencer",
+      "y": 270
+    },
+    "facing=east,step=3,reversed=true": {
+      "model": "redpower:block/sequencer",
+      "y": 180
+    },
+    "facing=south,step=0,reversed=false": {
+      "model": "redpower:block/sequencer",
+      "y": 180
+    },
+    "facing=south,step=1,reversed=false": {
+      "model": "redpower:block/sequencer",
+      "y": 270
+    },
+    "facing=south,step=2,reversed=false": {
+      "model": "redpower:block/sequencer"
+    },
+    "facing=south,step=3,reversed=false": {
+      "model": "redpower:block/sequencer",
+      "y": 90
+    },
+    "facing=south,step=0,reversed=true": {
+      "model": "redpower:block/sequencer",
+      "y": 180
+    },
+    "facing=south,step=1,reversed=true": {
+      "model": "redpower:block/sequencer",
+      "y": 90
+    },
+    "facing=south,step=2,reversed=true": {
+      "model": "redpower:block/sequencer"
+    },
+    "facing=south,step=3,reversed=true": {
+      "model": "redpower:block/sequencer",
+      "y": 270
+    },
+    "facing=west,step=0,reversed=false": {
+      "model": "redpower:block/sequencer",
+      "y": 270
+    },
+    "facing=west,step=1,reversed=false": {
+      "model": "redpower:block/sequencer"
+    },
+    "facing=west,step=2,reversed=false": {
+      "model": "redpower:block/sequencer",
+      "y": 90
+    },
+    "facing=west,step=3,reversed=false": {
+      "model": "redpower:block/sequencer",
+      "y": 180
+    },
+    "facing=west,step=0,reversed=true": {
+      "model": "redpower:block/sequencer",
+      "y": 270
+    },
+    "facing=west,step=1,reversed=true": {
+      "model": "redpower:block/sequencer",
+      "y": 180
+    },
+    "facing=west,step=2,reversed=true": {
+      "model": "redpower:block/sequencer",
+      "y": 90
+    },
+    "facing=west,step=3,reversed=true": {
+      "model": "redpower:block/sequencer"
+    }
+  }
+}

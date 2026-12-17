@@ -5,9 +5,11 @@ import com.kjelbotn.redpower.content.ModContent;
 import com.kjelbotn.redpower.content.item.ScrewdriverItem;
 import com.kjelbotn.redpower.content.block.entity.AlloyFurnaceBlockEntity;
 import com.kjelbotn.redpower.content.block.entity.TimerBlockEntity;
+import com.kjelbotn.redpower.content.block.entity.SequencerBlockEntity;
 import com.kjelbotn.redpower.content.block.MicroblockCoverBlock;
 import com.kjelbotn.redpower.content.block.LogicGateBlock;
 import com.kjelbotn.redpower.content.block.TimerBlock;
+import com.kjelbotn.redpower.content.block.SequencerBlock;
 import net.minecraft.core.Direction;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraft.core.BlockPos;
@@ -418,6 +420,78 @@ public final class CoreGameTests {
         var rotatedGate = ScrewdriverItem.rotateState(gateState, false);
         helper.assertTrue(rotatedGate.getValue(LogicGateBlock.FACING) == Direction.NORTH,
                 "The screwdriver must rotate logic gates as well as machines");
+        helper.succeed();
+    }
+
+
+    @GameTest(template = "empty", templateNamespace = "minecraft", timeoutTicks = 60)
+    public static void sequencerAdvancesThroughFourWorldTimeSteps(GameTestHelper helper) {
+        helper.assertTrue(SequencerBlockEntity.stepAt(0, 20) == 0,
+                "The sequencer must begin at step zero at the start of a cycle");
+        helper.assertTrue(SequencerBlockEntity.stepAt(19, 20) == 0,
+                "The sequencer must hold each output for the configured interval");
+        helper.assertTrue(SequencerBlockEntity.stepAt(20, 20) == 1
+                        && SequencerBlockEntity.stepAt(40, 20) == 2
+                        && SequencerBlockEntity.stepAt(60, 20) == 3
+                        && SequencerBlockEntity.stepAt(80, 20) == 0,
+                "The sequencer must cycle through all four outputs and repeat");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", templateNamespace = "minecraft", timeoutTicks = 60)
+    public static void sequencerEmitsSignalOnExactlyOneMekanismCompatibleOutput(GameTestHelper helper) {
+        BlockPos sequencerPos = new BlockPos(3, 1, 3);
+        helper.setBlock(new BlockPos(3, 0, 3), Blocks.STONE);
+        helper.getLevel().setDayTime(0L);
+        var sequencerState = ModContent.SEQUENCER.get().defaultBlockState()
+                .setValue(SequencerBlock.FACING, Direction.NORTH);
+        Direction outputDirection = SequencerBlock.getOutputDirection(sequencerState);
+        BlockPos outputMachinePos = sequencerPos.relative(outputDirection);
+        BlockPos backMachinePos = sequencerPos.relative(outputDirection.getOpposite());
+        helper.setBlock(sequencerPos, sequencerState);
+        helper.setBlock(outputMachinePos, Blocks.IRON_BLOCK);
+        helper.setBlock(backMachinePos, Blocks.IRON_BLOCK);
+
+        helper.runAfterDelay(3, () -> {
+            helper.assertTrue(helper.getLevel().hasNeighborSignal(helper.absolutePos(outputMachinePos)),
+                    "The active sequencer side must be visible to a Mekanism-style machine");
+            helper.assertTrue(helper.getLevel().getBestNeighborSignal(helper.absolutePos(outputMachinePos)) == 15,
+                    "The active sequencer output must provide full-strength redstone");
+            helper.assertTrue(helper.getLevel().getBestNeighborSignal(helper.absolutePos(backMachinePos)) == 0,
+                    "The sequencer must not emit on inactive sides");
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = "empty", templateNamespace = "minecraft")
+    public static void sequencerSupportsReverseRotationDirection(GameTestHelper helper) {
+        var state = ModContent.SEQUENCER.get().defaultBlockState()
+                .setValue(SequencerBlock.FACING, Direction.NORTH)
+                .setValue(SequencerBlock.STEP, 1)
+                .setValue(SequencerBlock.REVERSED, false);
+        helper.assertTrue(SequencerBlock.getOutputDirection(state) == Direction.EAST,
+                "The default sequencer direction must advance clockwise");
+        var reversed = state.setValue(SequencerBlock.REVERSED, true);
+        helper.assertTrue(SequencerBlock.getOutputDirection(reversed) == Direction.WEST,
+                "Reverse mode must advance counter-clockwise");
+        helper.succeed();
+    }
+
+
+    @GameTest(template = "empty", templateNamespace = "minecraft")
+    public static void sequencerDirectionCanBeReversedInPlace(GameTestHelper helper) {
+        BlockPos sequencerPos = new BlockPos(2, 1, 2);
+        helper.setBlock(new BlockPos(2, 0, 2), Blocks.STONE);
+        helper.setBlock(sequencerPos, ModContent.SEQUENCER.get().defaultBlockState());
+        BlockEntity blockEntity = helper.getLevel().getBlockEntity(helper.absolutePos(sequencerPos));
+        helper.assertTrue(blockEntity instanceof SequencerBlockEntity,
+                "The Sequencer must create its registered block entity");
+        SequencerBlockEntity sequencer = (SequencerBlockEntity) blockEntity;
+        helper.assertTrue(!helper.getBlockState(sequencerPos).getValue(SequencerBlock.REVERSED),
+                "The Sequencer must start in clockwise mode");
+        sequencer.toggleDirection();
+        helper.assertTrue(helper.getBlockState(sequencerPos).getValue(SequencerBlock.REVERSED),
+                "The screwdriver reverse action must persist counter-clockwise mode");
         helper.succeed();
     }
 
