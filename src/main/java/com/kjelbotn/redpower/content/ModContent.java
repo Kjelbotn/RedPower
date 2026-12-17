@@ -8,6 +8,7 @@ import com.kjelbotn.redpower.content.block.RedAlloyWireBlock;
 import com.kjelbotn.redpower.content.block.LogicGateBlock;
 import com.kjelbotn.redpower.content.block.TimerBlock;
 import com.kjelbotn.redpower.content.block.SequencerBlock;
+import com.kjelbotn.redpower.content.block.RedPowerLampBlock;
 import com.kjelbotn.redpower.content.item.HandsawItem;
 import com.kjelbotn.redpower.content.item.ScrewdriverItem;
 import net.minecraft.core.registries.Registries;
@@ -19,6 +20,7 @@ import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.material.MapColor;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredBlock;
@@ -124,6 +126,29 @@ public final class ModContent {
             "sequencer", SequencerBlock::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(1.0F).noOcclusion());
     public static final DeferredItem<BlockItem> SEQUENCER_ITEM = ITEMS.registerSimpleBlockItem("sequencer", SEQUENCER);
+    public static final Map<DyeColor, DeferredItem<Item>> LUMAR_ITEMS;
+    public static final Map<DyeColor, DeferredBlock<RedPowerLampBlock>> LAMPS;
+    public static final Map<DyeColor, DeferredBlock<RedPowerLampBlock>> INVERTED_LAMPS;
+    static {
+        EnumMap<DyeColor, DeferredItem<Item>> lumarItems = new EnumMap<>(DyeColor.class);
+        EnumMap<DyeColor, DeferredBlock<RedPowerLampBlock>> lamps = new EnumMap<>(DyeColor.class);
+        EnumMap<DyeColor, DeferredBlock<RedPowerLampBlock>> invertedLamps = new EnumMap<>(DyeColor.class);
+        for (DyeColor color : DyeColor.values()) {
+            String suffix = color.getName();
+            lumarItems.put(color, ITEMS.registerSimpleItem("lumar_" + suffix));
+            DeferredBlock<RedPowerLampBlock> lamp = BLOCKS.registerBlock(
+                    "lamp_" + suffix, p -> new RedPowerLampBlock(p, color, false), lampProperties());
+            ITEMS.registerSimpleBlockItem("lamp_" + suffix, lamp);
+            lamps.put(color, lamp);
+            DeferredBlock<RedPowerLampBlock> invertedLamp = BLOCKS.registerBlock(
+                    "inverted_lamp_" + suffix, p -> new RedPowerLampBlock(p, color, true), lampProperties());
+            ITEMS.registerSimpleBlockItem("inverted_lamp_" + suffix, invertedLamp);
+            invertedLamps.put(color, invertedLamp);
+        }
+        LUMAR_ITEMS = Collections.unmodifiableMap(lumarItems);
+        LAMPS = Collections.unmodifiableMap(lamps);
+        INVERTED_LAMPS = Collections.unmodifiableMap(invertedLamps);
+    }
     public static final Map<DyeColor, DeferredBlock<InsulatedRedAlloyWireBlock>> INSULATED_RED_ALLOY_WIRE_BLOCKS;
     public static final Map<DyeColor, DeferredItem<BlockItem>> INSULATED_RED_ALLOY_WIRE_ITEMS;
 
@@ -203,6 +228,9 @@ public final class ModContent {
                         output.accept(NOT_GATE_ITEM.get());
                         output.accept(TIMER_ITEM.get());
                         output.accept(SEQUENCER_ITEM.get());
+                        LUMAR_ITEMS.values().forEach(item -> output.accept(item.get()));
+                        LAMPS.values().forEach(item -> output.accept(item.get()));
+                        INVERTED_LAMPS.values().forEach(item -> output.accept(item.get()));
                         INSULATED_RED_ALLOY_WIRE_ITEMS.values().forEach(item -> output.accept(item.get()));
 
                         output.accept(NIKOLITE.get());
@@ -229,6 +257,11 @@ public final class ModContent {
                     .build());
 
     private ModContent() {
+    }
+
+    private static BlockBehaviour.Properties lampProperties() {
+        return BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(0.3F, 0.3F)
+                .lightLevel(state -> state.getValue(BlockStateProperties.LIT) ? 15 : 0);
     }
 
     private static DeferredBlock<LogicGateBlock> registerGate(String name, LogicGateBlock.GateType type) {

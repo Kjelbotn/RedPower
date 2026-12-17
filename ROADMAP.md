@@ -29,7 +29,8 @@
 - [x] Vanilla redstone interoperability for Mekanism machine control (neighbor signal APIs)
 - [x] Timer with six intervals, two-tick pulses on three sides and rear stop input
 - [x] World-time-synchronised four-output Sequencer with reversible direction
-- [ ] Lamps
+- [x] Sixteen standard and sixteen inverted colored lamps with white light emission
+- [ ] Fixture and Cage Lamp variants
 - [ ] Rotation, placement, edge-case and chunk-boundary tests
 
 ## Phase 3 — Mechanical transport

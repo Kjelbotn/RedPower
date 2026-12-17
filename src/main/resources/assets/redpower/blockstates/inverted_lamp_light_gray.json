@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "redpower:block/inverted_lamp_light_gray_off"
+    },
+    "lit=true": {
+      "model": "redpower:block/inverted_lamp_light_gray_on"
+    }
+  }
+}

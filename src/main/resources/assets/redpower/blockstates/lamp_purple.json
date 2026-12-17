@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "redpower:block/lamp_purple_off"
+    },
+    "lit=true": {
+      "model": "redpower:block/lamp_purple_on"
+    }
+  }
+}

@@ -89,3 +89,11 @@ Resource IDs use the `redpower` namespace.
 - Empty-hand interaction cycles the step interval. The screwdriver's sneak-use toggles clockwise/counter-clockwise progression; regular screwdriver use rotates the sequencer's facing.
 - It has no redstone input or stop state. The current output is a standard vanilla redstone signal, so adjacent Mekanism redstone-control inputs can read it.
 - Current step intervals are presets; a dedicated GUI for exact timing is still planned.
+
+ 
+## Lumar and RedPower Lamps
+- Sixteen Lumar colors are registered as crafting materials.
+- Standard Lamps illuminate when any adjacent vanilla redstone signal is present; Inverted Lamps illuminate when no adjacent signal is present.
+- Both variants use a color-specific casing, but emit ordinary white Minecraft block light at level 15 while lit; their light color does not follow the casing dye.
+- The reconstructed Lumar recipe uses redstone dust, glowstone dust and matching dye; lamp recipes use two matching Lumar, glass panes and either redstone dust or a redstone torch for the inverted variant.
+- Fixture and Cage Lamp shapes are not implemented yet.

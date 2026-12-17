@@ -495,6 +495,50 @@ public final class CoreGameTests {
         helper.succeed();
     }
 
+
+    @GameTest(template = "empty", templateNamespace = "minecraft", timeoutTicks = 60)
+    public static void redPowerLampLightsWhenPoweredAndTurnsOffWhenUnpowered(GameTestHelper helper) {
+        BlockPos lampPos = new BlockPos(2, 1, 2);
+        BlockPos sourcePos = new BlockPos(3, 1, 2);
+        helper.setBlock(lampPos, ModContent.LAMPS.get(DyeColor.RED).get().defaultBlockState());
+        helper.setBlock(sourcePos, Blocks.REDSTONE_BLOCK);
+        helper.runAfterDelay(3, () -> {
+            var litState = helper.getBlockState(lampPos);
+            helper.assertTrue(litState.getValue(BlockStateProperties.LIT),
+                    "A standard RedPower lamp must turn on when adjacent redstone power is present");
+            helper.assertTrue(litState.getLightEmission() == 15,
+                    "A lit RedPower lamp must emit maximum white block light");
+            helper.setBlock(sourcePos, Blocks.AIR);
+            helper.runAfterDelay(3, () -> {
+                var unlitState = helper.getBlockState(lampPos);
+                helper.assertTrue(!unlitState.getValue(BlockStateProperties.LIT),
+                        "A standard RedPower lamp must turn off when redstone power is removed");
+                helper.assertTrue(unlitState.getLightEmission() == 0,
+                        "An unlit RedPower lamp must emit no block light");
+                helper.succeed();
+            });
+        });
+    }
+
+    @GameTest(template = "empty", templateNamespace = "minecraft", timeoutTicks = 60)
+    public static void invertedRedPowerLampLightsWithoutPower(GameTestHelper helper) {
+        BlockPos lampPos = new BlockPos(2, 1, 2);
+        BlockPos sourcePos = new BlockPos(3, 1, 2);
+        helper.setBlock(lampPos, ModContent.INVERTED_LAMPS.get(DyeColor.BLUE).get().defaultBlockState());
+        helper.runAfterDelay(2, () -> {
+            var litState = helper.getBlockState(lampPos);
+            helper.assertTrue(litState.getValue(BlockStateProperties.LIT),
+                    "An inverted RedPower lamp must start lit when no redstone signal is present");
+            helper.setBlock(sourcePos, Blocks.REDSTONE_BLOCK);
+            helper.runAfterDelay(3, () -> {
+                var unlitState = helper.getBlockState(lampPos);
+                helper.assertTrue(!unlitState.getValue(BlockStateProperties.LIT),
+                        "An inverted RedPower lamp must turn off when redstone power is applied");
+                helper.succeed();
+            });
+        });
+    }
+
     @GameTest(template = "empty", templateNamespace = "minecraft", timeoutTicks = 300)
     public static void alloyFurnaceProcessesBrassRecipe(GameTestHelper helper) {
         BlockPos relativePos = new BlockPos(1, 1, 1);
