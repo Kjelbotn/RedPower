@@ -2,7 +2,9 @@ package com.kjelbotn.redpower.content.block;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
@@ -20,6 +22,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.EnumMap;
 import java.util.Map;
+import java.util.List;
 
 /**
  * Red Alloy Wire carries a diminishing redstone signal through connected wire
@@ -28,7 +31,7 @@ import java.util.Map;
  * This first pass supports floor-mounted horizontal runs. Insulated crossings,
  * bundled cables and side-mounted routing are separate systems.
  */
-public final class RedAlloyWireBlock extends Block {
+public class RedAlloyWireBlock extends Block {
     public static final BooleanProperty NORTH = BooleanProperty.create("north");
     public static final BooleanProperty EAST = BooleanProperty.create("east");
     public static final BooleanProperty SOUTH = BooleanProperty.create("south");
@@ -65,7 +68,7 @@ public final class RedAlloyWireBlock extends Block {
         BlockState state = defaultBlockState();
         for (Direction direction : Direction.Plane.HORIZONTAL) {
             state = state.setValue(CONNECTIONS.get(direction),
-                    context.getLevel().getBlockState(pos.relative(direction)).is(this));
+                    connectsTo(context.getLevel().getBlockState(pos.relative(direction))));
         }
         return state;
     }
@@ -83,7 +86,7 @@ public final class RedAlloyWireBlock extends Block {
             return Blocks.AIR.defaultBlockState();
         }
         BooleanProperty connection = CONNECTIONS.get(direction);
-        return connection == null ? state : state.setValue(connection, neighborState.is(this));
+        return connection == null ? state : state.setValue(connection, connectsTo(neighborState));
     }
 
     @Override
@@ -124,7 +127,7 @@ public final class RedAlloyWireBlock extends Block {
         return shape;
     }
 
-    private void updatePower(Level level, BlockPos pos) {
+    protected boolean connectsTo(BlockState otherState) {\n        return otherState.is(this);\n    }\n\n    private void updatePower(Level level, BlockPos pos) {
         BlockState state = level.getBlockState(pos);
         if (!state.is(this)) {
             return;
@@ -133,9 +136,14 @@ public final class RedAlloyWireBlock extends Block {
         for (Direction direction : Direction.values()) {
             BlockPos neighborPos = pos.relative(direction);
             BlockState neighbor = level.getBlockState(neighborPos);
-            int candidate = neighbor.is(this)
-                    ? Math.max(0, neighbor.getValue(BlockStateProperties.POWER) - 1)
-                    : level.getSignal(neighborPos, direction.getOpposite());
+            int candidate;
+            if (neighbor.getBlock() instanceof RedAlloyWireBlock neighborWire) {
+                candidate = connectsTo(neighbor) && neighborWire.connectsTo(state)
+                        ? Math.max(0, neighbor.getValue(BlockStateProperties.POWER) - 1)
+                        : 0;
+            } else {
+                candidate = level.getSignal(neighborPos, direction.getOpposite());
+            }
             strongest = Math.max(strongest, candidate);
         }
         int next = Math.max(0, Math.min(15, strongest));

@@ -3,6 +3,7 @@ package com.kjelbotn.redpower.content;
 import com.kjelbotn.redpower.RedPowerMod;
 import com.kjelbotn.redpower.content.block.AlloyFurnaceBlock;
 import com.kjelbotn.redpower.content.block.MicroblockCoverBlock;
+import com.kjelbotn.redpower.content.block.InsulatedRedAlloyWireBlock;
 import com.kjelbotn.redpower.content.block.RedAlloyWireBlock;
 import com.kjelbotn.redpower.content.item.HandsawItem;
 import net.minecraft.core.registries.Registries;
@@ -10,6 +11,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -19,6 +21,10 @@ import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
+
+import java.util.Collections;
+import java.util.EnumMap;
+import java.util.Map;
 
 /**
  * Central registration for RedPower Core content.
@@ -90,6 +96,25 @@ public final class ModContent {
             "red_alloy_wire", RedAlloyWireBlock::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(0.2F).noCollission().noOcclusion());
     public static final DeferredItem<BlockItem> RED_ALLOY_WIRE_ITEM = ITEMS.registerSimpleBlockItem("red_alloy_wire", RED_ALLOY_WIRE);
+    public static final Map<DyeColor, DeferredBlock<InsulatedRedAlloyWireBlock>> INSULATED_RED_ALLOY_WIRE_BLOCKS;
+    public static final Map<DyeColor, DeferredItem<BlockItem>> INSULATED_RED_ALLOY_WIRE_ITEMS;
+
+    static {
+        EnumMap<DyeColor, DeferredBlock<InsulatedRedAlloyWireBlock>> blocks = new EnumMap<>(DyeColor.class);
+        EnumMap<DyeColor, DeferredItem<BlockItem>> items = new EnumMap<>(DyeColor.class);
+        for (DyeColor color : DyeColor.values()) {
+            String name = "insulated_red_alloy_wire_" + color.getName();
+            DeferredBlock<InsulatedRedAlloyWireBlock> block = BLOCKS.registerBlock(
+                    name, properties -> new InsulatedRedAlloyWireBlock(properties, color),
+                    BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED)
+                            .strength(0.2F).noCollission().noOcclusion());
+            DeferredItem<BlockItem> item = ITEMS.registerSimpleBlockItem(name, block);
+            blocks.put(color, block);
+            items.put(color, item);
+        }
+        INSULATED_RED_ALLOY_WIRE_BLOCKS = Collections.unmodifiableMap(blocks);
+        INSULATED_RED_ALLOY_WIRE_ITEMS = Collections.unmodifiableMap(items);
+    }
 
     // Decorative stone families.
     public static final DeferredBlock<Block> MARBLE = solid("marble", MapColor.QUARTZ, 1.5F);
@@ -140,6 +165,7 @@ public final class ModContent {
                         output.accept(HANDSAW.get());
                         output.accept(MICROBLOCK_COVER_ITEM.get());
                         output.accept(RED_ALLOY_WIRE_ITEM.get());
+                        INSULATED_RED_ALLOY_WIRE_ITEMS.values().forEach(item -> output.accept(item.get()));
 
                         output.accept(NIKOLITE.get());
                         output.accept(NIKOLITE_ORE.get());

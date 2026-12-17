@@ -1,0 +1,9 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "redpower:block/insulated_red_alloy_wire_red"
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    " D ",
+    "DWD",
+    " D "
+  ],
+  "key": {
+    "D": {
+      "item": "minecraft:yellow_dye"
+    },
+    "W": {
+      "item": "redpower:red_alloy_wire"
+    }
+  },
+  "result": {
+    "id": "redpower:insulated_red_alloy_wire_yellow",
+    "count": 4
+  }
+}

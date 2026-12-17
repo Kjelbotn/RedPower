@@ -44,3 +44,10 @@ Resource IDs use the `redpower` namespace.
 - Power loses one level across each neighboring wire cell, and wire output is available to vanilla redstone consumers.
 - Removing a source must eventually clear the entire downstream run; regression coverage exercises a three-cell line.
 - The initial implementation does not yet include insulated crossovers, bundled cables, side-mounted wire, chunk-edge topology reconciliation or network-wide optimized propagation.
+
+ 
+## Insulated Red Alloy Wire
+- Sixteen dye-color variants are available as individual placeable blocks and crafting results.
+- Insulated wires only connect to another insulated wire with the same dye color. Different colors do not pass signal between one another, even when physically adjacent.
+- Same-color wires retain the base Red Alloy Wire power rules and attenuation.
+- The initial colored-wire models use vanilla wool textures as temporary color placeholders; custom RedPower cable textures remain planned.

@@ -49,5 +49,21 @@
   "container.redpower.alloy_furnace": "Alloy Furnace",
   "item.redpower.handsaw": "Handsaw",
   "block.redpower.microblock_cover": "Stone Microblock Cover",
-  "block.redpower.red_alloy_wire": "Red Alloy Wire"
+  "block.redpower.red_alloy_wire": "Red Alloy Wire",
+  "block.redpower.insulated_red_alloy_wire_black": "Black Insulated Red Alloy Wire",
+  "block.redpower.insulated_red_alloy_wire_red": "Red Insulated Red Alloy Wire",
+  "block.redpower.insulated_red_alloy_wire_green": "Green Insulated Red Alloy Wire",
+  "block.redpower.insulated_red_alloy_wire_brown": "Brown Insulated Red Alloy Wire",
+  "block.redpower.insulated_red_alloy_wire_blue": "Blue Insulated Red Alloy Wire",
+  "block.redpower.insulated_red_alloy_wire_purple": "Purple Insulated Red Alloy Wire",
+  "block.redpower.insulated_red_alloy_wire_cyan": "Cyan Insulated Red Alloy Wire",
+  "block.redpower.insulated_red_alloy_wire_light_gray": "Light Gray Insulated Red Alloy Wire",
+  "block.redpower.insulated_red_alloy_wire_gray": "Gray Insulated Red Alloy Wire",
+  "block.redpower.insulated_red_alloy_wire_pink": "Pink Insulated Red Alloy Wire",
+  "block.redpower.insulated_red_alloy_wire_lime": "Lime Insulated Red Alloy Wire",
+  "block.redpower.insulated_red_alloy_wire_yellow": "Yellow Insulated Red Alloy Wire",
+  "block.redpower.insulated_red_alloy_wire_light_blue": "Light Blue Insulated Red Alloy Wire",
+  "block.redpower.insulated_red_alloy_wire_magenta": "Magenta Insulated Red Alloy Wire",
+  "block.redpower.insulated_red_alloy_wire_orange": "Orange Insulated Red Alloy Wire",
+  "block.redpower.insulated_red_alloy_wire_white": "White Insulated Red Alloy Wire"
 }

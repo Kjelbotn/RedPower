@@ -10,6 +10,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.Mirror;
@@ -98,6 +99,32 @@ public final class CoreGameTests {
         helper.assertTrue(!mirrored.getValue(MicroblockCoverBlock.NORTH),
                 "Mirroring must clear the original north face when it moves");
         helper.succeed();
+    }
+
+
+    @GameTest(template = "empty", templateNamespace = "minecraft", timeoutTicks = 80)
+    public static void insulatedRedAlloyWiresIsolateDifferentColors(GameTestHelper helper) {
+        BlockPos sourcePos = new BlockPos(1, 1, 1);
+        BlockPos whiteFirst = new BlockPos(2, 1, 1);
+        BlockPos whiteSecond = new BlockPos(3, 1, 1);
+        BlockPos redWire = new BlockPos(4, 1, 1);
+        helper.setBlock(new BlockPos(2, 0, 1), Blocks.STONE);
+        helper.setBlock(new BlockPos(3, 0, 1), Blocks.STONE);
+        helper.setBlock(new BlockPos(4, 0, 1), Blocks.STONE);
+        helper.setBlock(sourcePos, Blocks.REDSTONE_BLOCK);
+        helper.setBlock(whiteFirst, ModContent.INSULATED_RED_ALLOY_WIRE_BLOCKS.get(DyeColor.WHITE).get().defaultBlockState());
+        helper.setBlock(whiteSecond, ModContent.INSULATED_RED_ALLOY_WIRE_BLOCKS.get(DyeColor.WHITE).get().defaultBlockState());
+        helper.setBlock(redWire, ModContent.INSULATED_RED_ALLOY_WIRE_BLOCKS.get(DyeColor.RED).get().defaultBlockState());
+
+        helper.runAfterDelay(5, () -> {
+            helper.assertTrue(helper.getBlockState(whiteFirst).getValue(BlockStateProperties.POWER) == 15,
+                    "A white insulated wire must receive the adjacent redstone source");
+            helper.assertTrue(helper.getBlockState(whiteSecond).getValue(BlockStateProperties.POWER) == 14,
+                    "Wires of the same color must transmit and attenuate signal");
+            helper.assertTrue(helper.getBlockState(redWire).getValue(BlockStateProperties.POWER) == 0,
+                    "A different wire color must not conduct across an insulated crossing");
+            helper.succeed();
+        });
     }
 
     @GameTest(template = "empty", templateNamespace = "minecraft", timeoutTicks = 300)

@@ -19,7 +19,7 @@
 
 ## Phase 2 — Digital
 - [x] Red Alloy Wire (floor-mounted runs, 0–15 signal levels, one-step attenuation and source-removal regression test)
-- [ ] Insulated wire variants
+- [x] Sixteen insulated wire colors with cross-color signal isolation
 - [ ] Bundled and jacketed cable
 - [x] Basic Red Alloy Wire signal propagation and update semantics
 - [ ] Network topology, insulated signal isolation and chunk-boundary behavior
