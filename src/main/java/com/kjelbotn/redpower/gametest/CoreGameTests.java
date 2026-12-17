@@ -7,6 +7,7 @@ import com.kjelbotn.redpower.content.block.entity.AlloyFurnaceBlockEntity;
 import com.kjelbotn.redpower.content.block.entity.TimerBlockEntity;
 import com.kjelbotn.redpower.content.block.entity.SequencerBlockEntity;
 import com.kjelbotn.redpower.content.block.MicroblockCoverBlock;
+import com.kjelbotn.redpower.content.block.RedAlloyWireBlock;
 import com.kjelbotn.redpower.content.block.LogicGateBlock;
 import com.kjelbotn.redpower.content.block.ToggleLatchBlock;
 import com.kjelbotn.redpower.content.block.TimerBlock;
@@ -126,9 +127,9 @@ public final class CoreGameTests {
         helper.setBlock(redWire, ModContent.INSULATED_RED_ALLOY_WIRE_BLOCKS.get(DyeColor.RED).get().defaultBlockState());
 
         helper.runAfterDelay(5, () -> {
-            helper.assertTrue(helper.getBlockState(whiteFirst).getValue(BlockStateProperties.POWER) == 15,
+            helper.assertTrue(helper.getBlockState(whiteFirst).getValue(RedAlloyWireBlock.POWER) == 255,
                     "A white insulated wire must receive the adjacent redstone source");
-            helper.assertTrue(helper.getBlockState(whiteSecond).getValue(BlockStateProperties.POWER) == 14,
+            helper.assertTrue(helper.getBlockState(whiteSecond).getValue(RedAlloyWireBlock.POWER) == 254,
                     "Wires of the same color must transmit and attenuate signal");
             helper.assertTrue(helper.getBlockState(redWire).getValue(RedAlloyWireBlock.POWER) == 0,
                     "A different wire color must not conduct across an insulated crossing");
@@ -278,7 +279,7 @@ public final class CoreGameTests {
         BlockPos machinePos = new BlockPos(3, 1, 2);
         helper.setBlock(new BlockPos(2, 0, 2), Blocks.STONE);
         helper.setBlock(wirePos, ModContent.RED_ALLOY_WIRE.get().defaultBlockState()
-                .setValue(BlockStateProperties.POWER, 12));
+                .setValue(RedAlloyWireBlock.POWER, 204));
         helper.setBlock(machinePos, Blocks.IRON_BLOCK);
 
         helper.runAfterDelay(2, () -> {
@@ -578,6 +579,42 @@ public final class CoreGameTests {
         });
     }
 
+    @GameTest(template = "empty", templateNamespace = "minecraft")
+    public static void redAlloyWireMapsItsInternal255RangeToVanillaSignal(GameTestHelper helper) {
+        helper.assertTrue(RedAlloyWireBlock.toVanillaSignal(0) == 0, "Zero internal power must expose zero vanilla signal");
+        helper.assertTrue(RedAlloyWireBlock.toVanillaSignal(17) == 1, "Seventeen internal power must map to one vanilla level");
+        helper.assertTrue(RedAlloyWireBlock.toVanillaSignal(204) == 12, "Internal power 204 must map to vanilla signal 12");
+        helper.assertTrue(RedAlloyWireBlock.toVanillaSignal(255) == 15, "Full internal power must map to vanilla signal 15");
+        int remaining = 255;
+        for (int cell = 1; cell < 255; cell++) {
+            remaining = RedAlloyWireBlock.attenuate(remaining);
+        }
+        helper.assertTrue(remaining == 1, "The 255th wire cell must retain one internal signal level");
+        helper.assertTrue(RedAlloyWireBlock.attenuate(remaining) == 0, "Signal must not reach a 256th wire cell");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", templateNamespace = "minecraft", timeoutTicks = 80)
+    public static void insulatedAndUninsulatedRedAlloyWireConnectCorrectly(GameTestHelper helper) {
+        BlockPos sourcePos = new BlockPos(1, 1, 2);
+        BlockPos plainWirePos = new BlockPos(2, 1, 2);
+        BlockPos whiteWirePos = new BlockPos(3, 1, 2);
+        BlockPos secondWhiteWirePos = new BlockPos(4, 1, 2);
+        BlockPos redWirePos = new BlockPos(5, 1, 2);
+        for (int x = 2; x <= 5; x++) helper.setBlock(new BlockPos(x, 0, 2), Blocks.STONE);
+        helper.setBlock(sourcePos, Blocks.REDSTONE_BLOCK);
+        helper.setBlock(plainWirePos, ModContent.RED_ALLOY_WIRE.get().defaultBlockState());
+        helper.setBlock(whiteWirePos, ModContent.INSULATED_RED_ALLOY_WIRE_BLOCKS.get(DyeColor.WHITE).get().defaultBlockState());
+        helper.setBlock(secondWhiteWirePos, ModContent.INSULATED_RED_ALLOY_WIRE_BLOCKS.get(DyeColor.WHITE).get().defaultBlockState());
+        helper.setBlock(redWirePos, ModContent.INSULATED_RED_ALLOY_WIRE_BLOCKS.get(DyeColor.RED).get().defaultBlockState());
+        helper.runAfterDelay(6, () -> {
+            helper.assertTrue(helper.getBlockState(plainWirePos).getValue(RedAlloyWireBlock.POWER) == 255, "Uninsulated wire must receive full internal power");
+            helper.assertTrue(helper.getBlockState(whiteWirePos).getValue(RedAlloyWireBlock.POWER) == 254, "Uninsulated wire must connect to an insulated color");
+            helper.assertTrue(helper.getBlockState(secondWhiteWirePos).getValue(RedAlloyWireBlock.POWER) == 253, "Matching insulated colors must continue the circuit");
+            helper.assertTrue(helper.getBlockState(redWirePos).getValue(RedAlloyWireBlock.POWER) == 0, "A different insulated color must remain isolated");
+            helper.succeed();
+        });
+    }
     @GameTest(template = "empty", templateNamespace = "minecraft", timeoutTicks = 300)
     public static void alloyFurnaceProcessesBrassRecipe(GameTestHelper helper) {
         BlockPos relativePos = new BlockPos(1, 1, 1);

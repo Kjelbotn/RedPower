@@ -110,3 +110,9 @@ Resource IDs use the `redpower` namespace.
 - The output toggles only on a rising edge (unpowered → powered); a falling edge only rearms the input detector.
 - Both the output state and previous input state are stored in block state, so they persist through chunk unload and save/reload.
 - Output uses the vanilla 0–15 redstone signal contract, including direct signal, and can drive Mekanism machine redstone control.
+
+## Red Alloy Wire extended range
+- Internal cable strength is stored from 0 to 255. Each connected cable cell consumes one internal level.
+- Vanilla redstone consumers receive a 0–15 value using the 17:1 conversion scale, preserving Minecraft and Mekanism interoperability.
+- Uninsulated wire can connect to any insulated color. Insulated wires connect to uninsulated wire or a matching insulated color, but do not bridge different insulated colors.
+- Tests cover full-range attenuation, signal conversion and a mixed uninsulated/insulated cable run.

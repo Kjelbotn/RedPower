@@ -20,7 +20,8 @@
 
 ## Phase 2 — Digital
 - [x] Red Alloy Wire (floor-mounted runs, 0–255 internal signal range, vanilla 0–15 output scaling, one-step attenuation and source-removal regression test)
-- [x] Sixteen insulated wire colors with cross-color signal isolation
+- [x] Sixteen insulated wire colors with cross-color signal isolation and mixed uninsulated connections
+- [x] 0–255 internal signal range with 255-cell attenuation budget
 - [ ] Bundled and jacketed cable
 - [x] Basic Red Alloy Wire signal propagation and update semantics
 - [ ] Network topology, chunk-boundary reconciliation and persistence

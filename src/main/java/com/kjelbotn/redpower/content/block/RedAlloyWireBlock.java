@@ -114,8 +114,18 @@ public class RedAlloyWireBlock extends Block {
 
     @Override
     public int getSignal(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-        int internalPower = state.getValue(POWER);
-        return internalPower <= 0 ? 0 : Math.min(15, (internalPower + 16) / 17);
+        return toVanillaSignal(state.getValue(POWER));
+    }
+
+    /** Maps internal cable strength 0–255 to vanilla redstone strength 0–15. */
+    public static int toVanillaSignal(int internalPower) {
+        int clamped = Math.max(0, Math.min(255, internalPower));
+        return clamped == 0 ? 0 : Math.min(15, (clamped + 16) / 17);
+    }
+
+    /** Each wire cell consumes one internal signal level. */
+    public static int attenuate(int internalPower) {
+        return Math.max(0, Math.min(255, internalPower) - 1);
     }
     /**
      * Expose the same strength as a direct signal as well as a neighbor signal.
@@ -154,7 +164,7 @@ public class RedAlloyWireBlock extends Block {
             int candidate;
             if (neighbor.getBlock() instanceof RedAlloyWireBlock neighborWire) {
                 candidate = connectsTo(neighbor) && neighborWire.connectsTo(state)
-                        ? Math.max(0, neighbor.getValue(POWER) - 1)
+                        ? attenuate(neighbor.getValue(POWER))
                         : 0;
             } else {
                 candidate = level.getSignal(neighborPos, direction) * 17;
