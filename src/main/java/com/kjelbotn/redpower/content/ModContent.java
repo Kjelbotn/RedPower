@@ -8,6 +8,7 @@ import com.kjelbotn.redpower.content.block.RedAlloyWireBlock;
 import com.kjelbotn.redpower.content.block.LogicGateBlock;
 import com.kjelbotn.redpower.content.block.TimerBlock;
 import com.kjelbotn.redpower.content.item.HandsawItem;
+import com.kjelbotn.redpower.content.item.ScrewdriverItem;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.BlockItem;
@@ -60,6 +61,8 @@ public final class ModContent {
     public static final DeferredItem<Item> BRASS_INGOT = item("brass_ingot");
     public static final DeferredItem<Item> TINPLATE = item("tinplate");
     public static final DeferredItem<Item> HANDSAW = ITEMS.register("handsaw", () -> new HandsawItem(new Item.Properties().durability(128)));
+    public static final DeferredItem<Item> SCREWDRIVER = ITEMS.register(
+            "screwdriver", () -> new ScrewdriverItem(new Item.Properties().stacksTo(1)));
 
     // Ores. Deepslate variants are a 1.21.1 world-generation adaptation.
     public static final DeferredBlock<Block> COPPER_ORE = ore("copper_ore", MapColor.STONE, 3.0F);
@@ -177,6 +180,7 @@ public final class ModContent {
                         output.accept(SAPPHIRE_BLOCK.get());
                         output.accept(ALLOY_FURNACE_ITEM.get());
                         output.accept(HANDSAW.get());
+                        output.accept(SCREWDRIVER.get());
                         output.accept(MICROBLOCK_COVER_ITEM.get());
                         output.accept(RED_ALLOY_WIRE_ITEM.get());
                         output.accept(AND_GATE_ITEM.get());

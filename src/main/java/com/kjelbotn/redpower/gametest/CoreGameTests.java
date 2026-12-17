@@ -2,6 +2,7 @@ package com.kjelbotn.redpower.gametest;
 
 import com.kjelbotn.redpower.RedPowerMod;
 import com.kjelbotn.redpower.content.ModContent;
+import com.kjelbotn.redpower.content.item.ScrewdriverItem;
 import com.kjelbotn.redpower.content.block.entity.AlloyFurnaceBlockEntity;
 import com.kjelbotn.redpower.content.block.entity.TimerBlockEntity;
 import com.kjelbotn.redpower.content.block.MicroblockCoverBlock;
@@ -337,6 +338,26 @@ public final class CoreGameTests {
                 });
             });
         });
+    }
+
+
+    @GameTest(template = "empty", templateNamespace = "minecraft")
+    public static void screwdriverRotatesDirectionalMachinesBothWays(GameTestHelper helper) {
+        var timerState = ModContent.TIMER.get().defaultBlockState()
+                .setValue(TimerBlock.FACING, Direction.NORTH);
+        var rotated = ScrewdriverItem.rotateState(timerState, false);
+        helper.assertTrue(rotated.getValue(TimerBlock.FACING) == Direction.EAST,
+                "A normal screwdriver use must rotate a directional block clockwise");
+        var reversed = ScrewdriverItem.rotateState(rotated, true);
+        helper.assertTrue(reversed.getValue(TimerBlock.FACING) == Direction.NORTH,
+                "Sneak-use must rotate a directional block counter-clockwise");
+
+        var gateState = ModContent.AND_GATE.get().defaultBlockState()
+                .setValue(LogicGateBlock.FACING, Direction.WEST);
+        var rotatedGate = ScrewdriverItem.rotateState(gateState, false);
+        helper.assertTrue(rotatedGate.getValue(LogicGateBlock.FACING) == Direction.NORTH,
+                "The screwdriver must rotate logic gates as well as machines");
+        helper.succeed();
     }
 
     @GameTest(template = "empty", templateNamespace = "minecraft", timeoutTicks = 300)

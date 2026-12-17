@@ -75,3 +75,9 @@ Resource IDs use the `redpower` namespace.
 - Interval, remaining time to the next pulse and active pulse duration are stored in block-entity data.
 - Output uses the same vanilla redstone signal methods as the other RedPower digital components, so adjacent Mekanism redstone-control inputs can detect it.
 - Sequencers, latches, pulse shaping and GUI-based fine-grained interval configuration remain planned.
+
+ 
+## Screwdriver
+- The reusable screwdriver rotates any horizontal-facing RedPower machine or logic component in place.
+- Normal use rotates clockwise; sneak-use rotates counter-clockwise.
+- The rotation is applied through the block state, preserving the block entity and triggering normal neighbor updates. Components without a horizontal facing are intentionally unaffected.

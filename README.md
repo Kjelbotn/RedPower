@@ -20,6 +20,7 @@ This is a community project and is not affiliated with or endorsed by the origin
 - Datapack-driven shapeless recipes for Brass, Red Alloy and Blue Alloy. Alloy recipes are deliberately isolated under the `redpower:alloy/` recipe ID path so unrelated vanilla crafting recipes cannot run in the machine.
 - Alloy Furnace crafting recipe: eight bricks in a ring.
 - Durable Handsaw with one durability consumed per crafting cut and a breakable crafting remainder.
+- Reusable Screwdriver that rotates horizontal-facing machines and logic gates in place; sneak-use rotates counter-clockwise.
 - First placeable stone microblock cover: six face orientations, one-eighth-block collision geometry, face-count-aware drops and a Handsaw recipe producing eight covers.
 - Red Alloy Wire: floor-mounted connections, server-authoritative 0–15 signal storage, vanilla redstone input/output and one-level attenuation per connected wire cell.
 - Sixteen insulated Red Alloy Wire colors: matching colors form independent circuits, with a cross-color isolation regression test.
