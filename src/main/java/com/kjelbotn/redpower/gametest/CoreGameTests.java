@@ -264,7 +264,7 @@ public final class CoreGameTests {
                 "The Timer must start with a twenty-tick interval");
 
         helper.runAfterDelay(21, () -> {
-            BlockState poweredState = helper.getBlockState(timerPos);
+            var poweredState = helper.getBlockState(timerPos);
             helper.assertTrue(poweredState.getValue(BlockStateProperties.POWERED),
                     "The Timer must enter its pulse state after one period");
             helper.assertTrue(helper.getLevel().hasNeighborSignal(helper.absolutePos(machinePos)),
