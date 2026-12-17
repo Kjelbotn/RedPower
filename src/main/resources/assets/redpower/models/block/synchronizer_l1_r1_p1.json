@@ -1,0 +1,131 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "base": "minecraft:block/iron_block",
+    "left": "minecraft:block/redstone_block",
+    "right": "minecraft:block/redstone_block",
+    "output": "minecraft:block/redstone_block",
+    "particle": "minecraft:block/iron_block"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        0,
+        2
+      ],
+      "to": [
+        14,
+        4,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#base"
+        },
+        "south": {
+          "texture": "#base"
+        },
+        "east": {
+          "texture": "#base"
+        },
+        "west": {
+          "texture": "#base"
+        },
+        "up": {
+          "texture": "#base"
+        },
+        "down": {
+          "texture": "#base"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        3,
+        6
+      ],
+      "to": [
+        2,
+        5,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#left"
+        },
+        "south": {
+          "texture": "#left"
+        },
+        "west": {
+          "texture": "#left"
+        },
+        "up": {
+          "texture": "#left"
+        },
+        "down": {
+          "texture": "#left"
+        }
+      }
+    },
+    {
+      "from": [
+        14,
+        3,
+        6
+      ],
+      "to": [
+        16,
+        5,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#right"
+        },
+        "south": {
+          "texture": "#right"
+        },
+        "east": {
+          "texture": "#right"
+        },
+        "up": {
+          "texture": "#right"
+        },
+        "down": {
+          "texture": "#right"
+        }
+      }
+    },
+    {
+      "from": [
+        6,
+        4,
+        0
+      ],
+      "to": [
+        10,
+        6,
+        2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#output"
+        },
+        "up": {
+          "texture": "#output"
+        },
+        "down": {
+          "texture": "#output"
+        },
+        "east": {
+          "texture": "#output"
+        },
+        "west": {
+          "texture": "#output"
+        }
+      }
+    }
+  ]
+}

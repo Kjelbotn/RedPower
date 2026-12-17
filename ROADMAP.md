@@ -30,6 +30,7 @@
 - [x] State Cell with configurable hold interval, sustained output and completion pulse
 - [x] RS Latch with persistent Set/Reset state and Reset priority
 - [x] Pulse Former with rising-edge detection, two-tick output and Mekanism-compatible signal
+- [x] Synchronizer with two remembered inputs, rear lock/reset and two-tick output pulse
 - [ ] Compact gate integration and edge-case circuit tests
 - [x] Vanilla redstone interoperability for Mekanism machine control (neighbor signal APIs)
 - [x] Timer with six intervals, two-tick pulses on three sides and rear stop input

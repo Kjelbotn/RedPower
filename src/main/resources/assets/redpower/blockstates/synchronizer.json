@@ -1,0 +1,124 @@
+{
+  "variants": {
+    "facing=north,left_seen=false,right_seen=false,powered=false": {
+      "model": "redpower:block/synchronizer_l0_r0_p0"
+    },
+    "facing=east,left_seen=false,right_seen=false,powered=false": {
+      "model": "redpower:block/synchronizer_l0_r0_p0",
+      "y": 90
+    },
+    "facing=south,left_seen=false,right_seen=false,powered=false": {
+      "model": "redpower:block/synchronizer_l0_r0_p0",
+      "y": 180
+    },
+    "facing=west,left_seen=false,right_seen=false,powered=false": {
+      "model": "redpower:block/synchronizer_l0_r0_p0",
+      "y": 270
+    },
+    "facing=north,left_seen=false,right_seen=false,powered=true": {
+      "model": "redpower:block/synchronizer_l0_r0_p1"
+    },
+    "facing=east,left_seen=false,right_seen=false,powered=true": {
+      "model": "redpower:block/synchronizer_l0_r0_p1",
+      "y": 90
+    },
+    "facing=south,left_seen=false,right_seen=false,powered=true": {
+      "model": "redpower:block/synchronizer_l0_r0_p1",
+      "y": 180
+    },
+    "facing=west,left_seen=false,right_seen=false,powered=true": {
+      "model": "redpower:block/synchronizer_l0_r0_p1",
+      "y": 270
+    },
+    "facing=north,left_seen=false,right_seen=true,powered=false": {
+      "model": "redpower:block/synchronizer_l0_r1_p0"
+    },
+    "facing=east,left_seen=false,right_seen=true,powered=false": {
+      "model": "redpower:block/synchronizer_l0_r1_p0",
+      "y": 90
+    },
+    "facing=south,left_seen=false,right_seen=true,powered=false": {
+      "model": "redpower:block/synchronizer_l0_r1_p0",
+      "y": 180
+    },
+    "facing=west,left_seen=false,right_seen=true,powered=false": {
+      "model": "redpower:block/synchronizer_l0_r1_p0",
+      "y": 270
+    },
+    "facing=north,left_seen=false,right_seen=true,powered=true": {
+      "model": "redpower:block/synchronizer_l0_r1_p1"
+    },
+    "facing=east,left_seen=false,right_seen=true,powered=true": {
+      "model": "redpower:block/synchronizer_l0_r1_p1",
+      "y": 90
+    },
+    "facing=south,left_seen=false,right_seen=true,powered=true": {
+      "model": "redpower:block/synchronizer_l0_r1_p1",
+      "y": 180
+    },
+    "facing=west,left_seen=false,right_seen=true,powered=true": {
+      "model": "redpower:block/synchronizer_l0_r1_p1",
+      "y": 270
+    },
+    "facing=north,left_seen=true,right_seen=false,powered=false": {
+      "model": "redpower:block/synchronizer_l1_r0_p0"
+    },
+    "facing=east,left_seen=true,right_seen=false,powered=false": {
+      "model": "redpower:block/synchronizer_l1_r0_p0",
+      "y": 90
+    },
+    "facing=south,left_seen=true,right_seen=false,powered=false": {
+      "model": "redpower:block/synchronizer_l1_r0_p0",
+      "y": 180
+    },
+    "facing=west,left_seen=true,right_seen=false,powered=false": {
+      "model": "redpower:block/synchronizer_l1_r0_p0",
+      "y": 270
+    },
+    "facing=north,left_seen=true,right_seen=false,powered=true": {
+      "model": "redpower:block/synchronizer_l1_r0_p1"
+    },
+    "facing=east,left_seen=true,right_seen=false,powered=true": {
+      "model": "redpower:block/synchronizer_l1_r0_p1",
+      "y": 90
+    },
+    "facing=south,left_seen=true,right_seen=false,powered=true": {
+      "model": "redpower:block/synchronizer_l1_r0_p1",
+      "y": 180
+    },
+    "facing=west,left_seen=true,right_seen=false,powered=true": {
+      "model": "redpower:block/synchronizer_l1_r0_p1",
+      "y": 270
+    },
+    "facing=north,left_seen=true,right_seen=true,powered=false": {
+      "model": "redpower:block/synchronizer_l1_r1_p0"
+    },
+    "facing=east,left_seen=true,right_seen=true,powered=false": {
+      "model": "redpower:block/synchronizer_l1_r1_p0",
+      "y": 90
+    },
+    "facing=south,left_seen=true,right_seen=true,powered=false": {
+      "model": "redpower:block/synchronizer_l1_r1_p0",
+      "y": 180
+    },
+    "facing=west,left_seen=true,right_seen=true,powered=false": {
+      "model": "redpower:block/synchronizer_l1_r1_p0",
+      "y": 270
+    },
+    "facing=north,left_seen=true,right_seen=true,powered=true": {
+      "model": "redpower:block/synchronizer_l1_r1_p1"
+    },
+    "facing=east,left_seen=true,right_seen=true,powered=true": {
+      "model": "redpower:block/synchronizer_l1_r1_p1",
+      "y": 90
+    },
+    "facing=south,left_seen=true,right_seen=true,powered=true": {
+      "model": "redpower:block/synchronizer_l1_r1_p1",
+      "y": 180
+    },
+    "facing=west,left_seen=true,right_seen=true,powered=true": {
+      "model": "redpower:block/synchronizer_l1_r1_p1",
+      "y": 270
+    }
+  }
+}

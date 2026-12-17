@@ -8,11 +8,13 @@ import com.kjelbotn.redpower.content.block.entity.TimerBlockEntity;
 import com.kjelbotn.redpower.content.block.entity.SequencerBlockEntity;
 import com.kjelbotn.redpower.content.block.entity.StateCellBlockEntity;
 import com.kjelbotn.redpower.content.block.entity.PulseFormerBlockEntity;
+import com.kjelbotn.redpower.content.block.entity.SynchronizerBlockEntity;
 import com.kjelbotn.redpower.content.block.MicroblockCoverBlock;
 import com.kjelbotn.redpower.content.block.LogicGateBlock;
 import com.kjelbotn.redpower.content.block.ToggleLatchBlock;
 import com.kjelbotn.redpower.content.block.RSLatchBlock;
 import com.kjelbotn.redpower.content.block.PulseFormerBlock;
+import com.kjelbotn.redpower.content.block.SynchronizerBlock;
 import com.kjelbotn.redpower.content.block.StateCellBlock;
 import com.kjelbotn.redpower.content.block.TimerBlock;
 import com.kjelbotn.redpower.content.block.SequencerBlock;
@@ -701,6 +703,78 @@ public final class CoreGameTests {
                                 "A new rising edge after an input reset must trigger another pulse");
                         helper.succeed();
                     });
+                });
+            });
+        });
+    }
+    @GameTest(template = "empty", templateNamespace = "minecraft", timeoutTicks = 80)
+    public static void synchronizerPulsesWhenBothInputsHaveFired(GameTestHelper helper) {
+        BlockPos syncPos = new BlockPos(3, 1, 3);
+        BlockPos leftPos = syncPos.relative(Direction.WEST);
+        BlockPos rightPos = syncPos.relative(Direction.EAST);
+        BlockPos outputMachinePos = syncPos.relative(Direction.NORTH);
+        helper.setBlock(new BlockPos(3, 0, 3), Blocks.STONE);
+        helper.setBlock(syncPos, ModContent.SYNCHRONIZER.get().defaultBlockState()
+                .setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.NORTH));
+        helper.setBlock(outputMachinePos, Blocks.IRON_BLOCK);
+        helper.setBlock(leftPos, Blocks.REDSTONE_BLOCK);
+        BlockEntity entity = helper.getLevel().getBlockEntity(helper.absolutePos(syncPos));
+        helper.assertTrue(entity instanceof SynchronizerBlockEntity, "The Synchronizer must create its block entity");
+        helper.runAfterDelay(2, () -> {
+            var state = helper.getBlockState(syncPos);
+            helper.assertTrue(state.getValue(SynchronizerBlock.LEFT_SEEN) && !state.getValue(SynchronizerBlock.RIGHT_SEEN),
+                    "The first input must be remembered without producing an output pulse");
+            helper.assertTrue(!state.getValue(BlockStateProperties.POWERED),
+                    "The Synchronizer must wait for its second input");
+            helper.setBlock(leftPos, Blocks.AIR);
+            helper.runAfterDelay(2, () -> {
+                helper.setBlock(rightPos, Blocks.REDSTONE_BLOCK);
+                helper.runAfterDelay(2, () -> {
+                    var pulsingState = helper.getBlockState(syncPos);
+                    helper.assertTrue(pulsingState.getValue(BlockStateProperties.POWERED),
+                            "The second input event must trigger a short output pulse");
+                    helper.assertTrue(!pulsingState.getValue(SynchronizerBlock.LEFT_SEEN)
+                                    && !pulsingState.getValue(SynchronizerBlock.RIGHT_SEEN),
+                            "Both remembered input states must clear when the pulse is triggered");
+                    helper.assertTrue(helper.getLevel().hasNeighborSignal(helper.absolutePos(outputMachinePos))
+                                    && helper.getLevel().getBestNeighborSignal(helper.absolutePos(outputMachinePos)) == 15,
+                            "The output pulse must be visible to Mekanism-style machine redstone control");
+                    helper.runAfterDelay(3, () -> {
+                        helper.assertTrue(!helper.getBlockState(syncPos).getValue(BlockStateProperties.POWERED),
+                                "The Synchronizer output pulse must finish after two ticks");
+                        helper.succeed();
+                    });
+                });
+            });
+        });
+    }
+
+    @GameTest(template = "empty", templateNamespace = "minecraft", timeoutTicks = 80)
+    public static void synchronizerBackInputLocksAndClearsRememberedEvents(GameTestHelper helper) {
+        BlockPos syncPos = new BlockPos(3, 1, 3);
+        BlockPos leftPos = syncPos.relative(Direction.WEST);
+        BlockPos rightPos = syncPos.relative(Direction.EAST);
+        BlockPos lockPos = syncPos.relative(Direction.SOUTH);
+        helper.setBlock(new BlockPos(3, 0, 3), Blocks.STONE);
+        helper.setBlock(syncPos, ModContent.SYNCHRONIZER.get().defaultBlockState()
+                .setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.NORTH));
+        helper.setBlock(leftPos, Blocks.REDSTONE_BLOCK);
+        helper.runAfterDelay(2, () -> {
+            helper.assertTrue(helper.getBlockState(syncPos).getValue(SynchronizerBlock.LEFT_SEEN),
+                    "The first input should be remembered before locking");
+            helper.setBlock(lockPos, Blocks.REDSTONE_BLOCK);
+            helper.setBlock(rightPos, Blocks.REDSTONE_BLOCK);
+            helper.runAfterDelay(3, () -> {
+                var lockedState = helper.getBlockState(syncPos);
+                helper.assertTrue(!lockedState.getValue(SynchronizerBlock.LEFT_SEEN)
+                                && !lockedState.getValue(SynchronizerBlock.RIGHT_SEEN)
+                                && !lockedState.getValue(BlockStateProperties.POWERED),
+                        "The rear Lock input must clear both remembered events and suppress output");
+                helper.setBlock(lockPos, Blocks.AIR);
+                helper.runAfterDelay(2, () -> {
+                    helper.assertTrue(!helper.getBlockState(syncPos).getValue(SynchronizerBlock.RIGHT_SEEN),
+                            "An input held high during Lock must not be counted on unlock");
+                    helper.succeed();
                 });
             });
         });

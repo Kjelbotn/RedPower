@@ -6,6 +6,7 @@ import com.kjelbotn.redpower.content.block.entity.TimerBlockEntity;
 import com.kjelbotn.redpower.content.block.entity.SequencerBlockEntity;
 import com.kjelbotn.redpower.content.block.entity.StateCellBlockEntity;
 import com.kjelbotn.redpower.content.block.entity.PulseFormerBlockEntity;
+import com.kjelbotn.redpower.content.block.entity.SynchronizerBlockEntity;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.bus.api.IEventBus;
@@ -39,6 +40,11 @@ public final class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PulseFormerBlockEntity>> PULSE_FORMER =
             TYPES.register("pulse_former", () -> BlockEntityType.Builder
                     .of(PulseFormerBlockEntity::new, ModContent.PULSE_FORMER.get())
+                    .build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SynchronizerBlockEntity>> SYNCHRONIZER =
+            TYPES.register("synchronizer", () -> BlockEntityType.Builder
+                    .of(SynchronizerBlockEntity::new, ModContent.SYNCHRONIZER.get())
                     .build(null));
 
     private ModBlockEntities() {

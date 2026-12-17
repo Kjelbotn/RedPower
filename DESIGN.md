@@ -132,3 +132,8 @@ Resource IDs use the `redpower` namespace.
 - Each rising input edge emits one two-tick full-strength output pulse.
 - Holding the input high does not repeat the pulse; the input must return low before another rising edge can fire.
 - The two-tick pulse and last input state are persisted in the block entity. Output uses vanilla neighbor and direct redstone signals, including Mekanism machine control.
+## Synchronizer
+- The left and right horizontal sides are event inputs, the facing side is the output, and the rear side is Lock/Reset.
+- A rising edge on either input is remembered independently. When both inputs have fired, the block emits one two-tick output pulse and clears both remembered states.
+- While the rear Lock/Reset input is active, both remembered inputs and any output pulse are cleared. Inputs held high during lock are not counted until they return low and rise again.
+- The output is exposed through vanilla 0–15 direct and neighbor redstone signals for Mekanism machine control.

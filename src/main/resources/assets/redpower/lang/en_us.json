@@ -56,6 +56,7 @@
   "block.redpower.state_cell": "State Cell",
   "block.redpower.rs_latch": "RS Latch",
   "block.redpower.pulse_former": "Pulse Former",
+  "block.redpower.synchronizer": "Synchronizer",
   "message.redpower.state_cell_interval": "State Cell hold interval: %s ticks",
   "block.redpower.timer": "RedPower Timer",
   "block.redpower.sequencer": "Sequencer",
