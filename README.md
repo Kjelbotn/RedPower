@@ -30,6 +30,7 @@ This is a community project and is not affiliated with or endorsed by the origin
 - RS Latch: persistent Set/Reset memory with a defined Reset priority and a Mekanism-compatible front output.
 - Pulse Former: one two-tick pulse on each rising input edge, with re-arming only after the input returns low.
 - Synchronizer: remembers independent left/right input events, pulses when both have arrived and supports a rear Lock/Reset input.
+- Counter: configurable positive/negative pulse counter with independent increment/decrement steps and separate limit outputs.
 - Adjustable RedPower Timer with six saved interval presets, two-tick pulses on three sides and a rear redstone stop input.
 - World-time-synchronised four-output Sequencer with adjustable step interval, clockwise/counter-clockwise direction and a single active redstone output.
 - Sixteen standard and sixteen inverted RedPower lamps using Lumar, each with white level-15 block light while illuminated.

@@ -9,12 +9,14 @@ import com.kjelbotn.redpower.content.block.entity.SequencerBlockEntity;
 import com.kjelbotn.redpower.content.block.entity.StateCellBlockEntity;
 import com.kjelbotn.redpower.content.block.entity.PulseFormerBlockEntity;
 import com.kjelbotn.redpower.content.block.entity.SynchronizerBlockEntity;
+import com.kjelbotn.redpower.content.block.entity.CounterBlockEntity;
 import com.kjelbotn.redpower.content.block.MicroblockCoverBlock;
 import com.kjelbotn.redpower.content.block.LogicGateBlock;
 import com.kjelbotn.redpower.content.block.ToggleLatchBlock;
 import com.kjelbotn.redpower.content.block.RSLatchBlock;
 import com.kjelbotn.redpower.content.block.PulseFormerBlock;
 import com.kjelbotn.redpower.content.block.SynchronizerBlock;
+import com.kjelbotn.redpower.content.block.CounterBlock;
 import com.kjelbotn.redpower.content.block.StateCellBlock;
 import com.kjelbotn.redpower.content.block.TimerBlock;
 import com.kjelbotn.redpower.content.block.SequencerBlock;
@@ -778,6 +780,73 @@ public final class CoreGameTests {
                 });
             });
         });
+    }
+    @GameTest(template = "empty", templateNamespace = "minecraft", timeoutTicks = 100)
+    public static void counterCountsPlusAndMinusEdgesAndDrivesMekanismOutputs(GameTestHelper helper) {
+        BlockPos counterPos = new BlockPos(3, 1, 3);
+        BlockPos plusPos = counterPos.relative(Direction.WEST);
+        BlockPos minusPos = counterPos.relative(Direction.EAST);
+        BlockPos positiveMachinePos = counterPos.relative(Direction.NORTH);
+        BlockPos negativeMachinePos = counterPos.relative(Direction.SOUTH);
+        helper.setBlock(new BlockPos(3, 0, 3), Blocks.STONE);
+        helper.setBlock(counterPos, ModContent.COUNTER.get().defaultBlockState().setValue(CounterBlock.FACING, Direction.NORTH));
+        helper.setBlock(positiveMachinePos, Blocks.IRON_BLOCK);
+        helper.setBlock(negativeMachinePos, Blocks.IRON_BLOCK);
+        BlockEntity entity = helper.getLevel().getBlockEntity(helper.absolutePos(counterPos));
+        helper.assertTrue(entity instanceof CounterBlockEntity, "The Counter must create its block entity");
+        CounterBlockEntity counter = (CounterBlockEntity) entity;
+        counter.setMaximum(2);
+        helper.setBlock(plusPos, Blocks.REDSTONE_BLOCK);
+        helper.runAfterDelay(2, () -> {
+            helper.assertTrue(counter.getCount() == 1, "A rising plus input must increase the count by the increment");
+            helper.setBlock(plusPos, Blocks.AIR);
+            helper.runAfterDelay(2, () -> {
+                helper.setBlock(plusPos, Blocks.REDSTONE_BLOCK);
+                helper.runAfterDelay(2, () -> {
+                    helper.assertTrue(counter.getCount() == 2, "A second plus pulse must reach the positive maximum");
+                    helper.assertTrue(helper.getBlockState(counterPos).getValue(CounterBlock.POSITIVE_ACTIVE),
+                            "The positive output must turn on at the positive maximum");
+                    helper.assertTrue(helper.getLevel().hasNeighborSignal(helper.absolutePos(positiveMachinePos))
+                                    && helper.getLevel().getBestNeighborSignal(helper.absolutePos(positiveMachinePos)) == 15,
+                            "The positive output must be visible to Mekanism-style redstone control");
+                    helper.setBlock(plusPos, Blocks.AIR);
+                    helper.runAfterDelay(2, () -> {
+                        helper.setBlock(minusPos, Blocks.REDSTONE_BLOCK);
+                        helper.runAfterDelay(2, () -> {
+                            helper.assertTrue(counter.getCount() == 1, "A rising minus input must decrease the count");
+                            helper.assertTrue(!helper.getBlockState(counterPos).getValue(CounterBlock.POSITIVE_ACTIVE),
+                                    "The positive output must clear when the count leaves its positive limit");
+                            counter.setCount(-2);
+                            helper.assertTrue(helper.getBlockState(counterPos).getValue(CounterBlock.NEGATIVE_ACTIVE),
+                                    "The negative output must activate at the negative maximum");
+                            helper.assertTrue(helper.getLevel().hasNeighborSignal(helper.absolutePos(negativeMachinePos))
+                                            && helper.getLevel().getBestNeighborSignal(helper.absolutePos(negativeMachinePos)) == 15,
+                                    "The negative output must be visible to Mekanism-style redstone control");
+                            helper.succeed();
+                        });
+                    });
+                });
+            });
+        });
+    }
+
+    @GameTest(template = "empty", templateNamespace = "minecraft")
+    public static void counterSettingsCycleAndRemainWithinValidRanges(GameTestHelper helper) {
+        BlockPos counterPos = new BlockPos(2, 1, 2);
+        helper.setBlock(new BlockPos(2, 0, 2), Blocks.STONE);
+        helper.setBlock(counterPos, ModContent.COUNTER.get().defaultBlockState());
+        BlockEntity entity = helper.getLevel().getBlockEntity(helper.absolutePos(counterPos));
+        helper.assertTrue(entity instanceof CounterBlockEntity, "The Counter must create its block entity");
+        CounterBlockEntity counter = (CounterBlockEntity) entity;
+        helper.assertTrue(counter.getMaximum() == 10 && counter.getIncrement() == 1 && counter.getDecrement() == 1,
+                "The Counter must start with maximum ten and unit step sizes");
+        counter.cycleSetting();
+        counter.adjustSelectedSetting();
+        helper.assertTrue(counter.getIncrement() == 2, "The increment setting must be adjustable");
+        counter.cycleSetting();
+        counter.adjustSelectedSetting();
+        helper.assertTrue(counter.getDecrement() == 2, "The decrement setting must be adjustable independently");
+        helper.succeed();
     }
     @GameTest(template = "empty", templateNamespace = "minecraft", timeoutTicks = 300)
     public static void alloyFurnaceProcessesBrassRecipe(GameTestHelper helper) {

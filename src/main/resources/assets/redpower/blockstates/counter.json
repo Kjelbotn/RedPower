@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "facing=north,positive_active=false,negative_active=false": {
+      "model": "redpower:block/counter_p0_n0"
+    },
+    "facing=east,positive_active=false,negative_active=false": {
+      "model": "redpower:block/counter_p0_n0",
+      "y": 90
+    },
+    "facing=south,positive_active=false,negative_active=false": {
+      "model": "redpower:block/counter_p0_n0",
+      "y": 180
+    },
+    "facing=west,positive_active=false,negative_active=false": {
+      "model": "redpower:block/counter_p0_n0",
+      "y": 270
+    },
+    "facing=north,positive_active=false,negative_active=true": {
+      "model": "redpower:block/counter_p0_n1"
+    },
+    "facing=east,positive_active=false,negative_active=true": {
+      "model": "redpower:block/counter_p0_n1",
+      "y": 90
+    },
+    "facing=south,positive_active=false,negative_active=true": {
+      "model": "redpower:block/counter_p0_n1",
+      "y": 180
+    },
+    "facing=west,positive_active=false,negative_active=true": {
+      "model": "redpower:block/counter_p0_n1",
+      "y": 270
+    },
+    "facing=north,positive_active=true,negative_active=false": {
+      "model": "redpower:block/counter_p1_n0"
+    },
+    "facing=east,positive_active=true,negative_active=false": {
+      "model": "redpower:block/counter_p1_n0",
+      "y": 90
+    },
+    "facing=south,positive_active=true,negative_active=false": {
+      "model": "redpower:block/counter_p1_n0",
+      "y": 180
+    },
+    "facing=west,positive_active=true,negative_active=false": {
+      "model": "redpower:block/counter_p1_n0",
+      "y": 270
+    },
+    "facing=north,positive_active=true,negative_active=true": {
+      "model": "redpower:block/counter_p1_n1"
+    },
+    "facing=east,positive_active=true,negative_active=true": {
+      "model": "redpower:block/counter_p1_n1",
+      "y": 90
+    },
+    "facing=south,positive_active=true,negative_active=true": {
+      "model": "redpower:block/counter_p1_n1",
+      "y": 180
+    },
+    "facing=west,positive_active=true,negative_active=true": {
+      "model": "redpower:block/counter_p1_n1",
+      "y": 270
+    }
+  }
+}

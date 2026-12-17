@@ -32,6 +32,7 @@ public final class PulseFormerBlockEntity extends BlockEntity {
         Direction inputDirection = state.getValue(PulseFormerBlock.FACING);
         BlockPos inputPos = pos.relative(inputDirection);
         boolean inputPowered = level.getSignal(inputPos, inputDirection) > 0;
+        boolean inputChanged = inputPowered != pulseFormer.inputPreviouslyPowered;
         boolean risingEdge = inputPowered && !pulseFormer.inputPreviouslyPowered;
         pulseFormer.inputPreviouslyPowered = inputPowered;
 
@@ -46,7 +47,7 @@ public final class PulseFormerBlockEntity extends BlockEntity {
             level.setBlock(pos, state.setValue(BlockStateProperties.POWERED, powered), 3);
         }
 
-        if (risingEdge || pulseFormer.pulseTicksRemaining > 0 || level.getGameTime() % 20 == 0) {
+        if (inputChanged || pulseFormer.pulseTicksRemaining > 0 || level.getGameTime() % 20 == 0) {
             pulseFormer.setChanged();
         }
     }

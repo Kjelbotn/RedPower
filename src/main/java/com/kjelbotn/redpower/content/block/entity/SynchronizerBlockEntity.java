@@ -36,6 +36,8 @@ public final class SynchronizerBlockEntity extends BlockEntity {
         boolean leftPowered = level.getSignal(pos.relative(leftDirection), leftDirection) > 0;
         boolean rightPowered = level.getSignal(pos.relative(rightDirection), rightDirection) > 0;
         boolean resetPowered = level.getSignal(pos.relative(resetDirection), resetDirection) > 0;
+        boolean inputStateChanged = leftPowered != synchronizer.leftInputPreviouslyPowered
+                || rightPowered != synchronizer.rightInputPreviouslyPowered;
 
         if (resetPowered) {
             synchronizer.leftSeen = false;
@@ -61,7 +63,7 @@ public final class SynchronizerBlockEntity extends BlockEntity {
         synchronizer.leftInputPreviouslyPowered = leftPowered;
         synchronizer.rightInputPreviouslyPowered = rightPowered;
         synchronizer.updateOutputs();
-        if (resetPowered || leftPowered || rightPowered || synchronizer.leftSeen || synchronizer.rightSeen
+        if (inputStateChanged || resetPowered || leftPowered || rightPowered || synchronizer.leftSeen || synchronizer.rightSeen
                 || synchronizer.pulseTicksRemaining > 0 || level.getGameTime() % 20 == 0) {
             synchronizer.setChanged();
         }

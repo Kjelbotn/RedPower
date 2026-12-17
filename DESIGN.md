@@ -137,3 +137,9 @@ Resource IDs use the `redpower` namespace.
 - A rising edge on either input is remembered independently. When both inputs have fired, the block emits one two-tick output pulse and clears both remembered states.
 - While the rear Lock/Reset input is active, both remembered inputs and any output pulse are cleared. Inputs held high during lock are not counted until they return low and rise again.
 - The output is exposed through vanilla 0–15 direct and neighbor redstone signals for Mekanism machine control.
+## Counter
+- The left side is the plus input and the right side is the minus input, relative to the facing direction.
+- Each rising edge changes the signed count by its configured increment or decrement; a held input is counted only once until it returns low.
+- Count is clamped from negative maximum to positive maximum. The front output activates at the positive limit and the rear output at the negative limit.
+- Maximum, increment and decrement are saved in the block entity. Sneak-use cycles the selected setting; ordinary use increments that setting with wraparound.
+- Both outputs use vanilla 0–15 redstone signals for compatibility with Mekanism machine control.
